@@ -130,12 +130,6 @@ export default function Registration() {
                 </p>
                 <div className="flex items-center justify-between bg-white dark:bg-[#222] border-l-4 border-riverton-purple p-6 rounded-xl shadow-lg border border-gray-100 dark:border-[#333] border-l-riverton-purple dark:border-l-riverton-purple">
                   <span className="text-3xl font-extrabold text-gray-900 dark:text-white">{divisionResult.name}</span>
-                  <a 
-                    href="#registration"
-                    className="hidden sm:inline-flex items-center justify-center bg-riverton-purple text-white px-5 py-2 rounded-lg font-bold hover:bg-purple-600 transition-colors text-sm"
-                  >
-                    Register Now
-                  </a>
                 </div>
               </div>
             )}
