@@ -1,6 +1,6 @@
 import React from 'react';
 import { SEASON } from '../data/importantDates';
-import { GraduationCap, Calendar, Clock, AlertCircle, ExternalLink, MapPin } from 'lucide-react';
+import { GraduationCap, Calendar, Clock, AlertCircle } from 'lucide-react';
 
 export default function CoachsCorner() {
   return (
@@ -72,22 +72,10 @@ export default function CoachsCorner() {
                 </li>
                 <li className="flex gap-2">
                   <span className="text-riverton-purple font-black">3.</span>
-                  If you cannot edit the form, please use the alternate link below.
+                  Contact a board member for the sign-up sheet.
                 </li>
               </ul>
             </div>
-          </div>
-
-          <div className="pt-4 flex flex-col sm:flex-row gap-4">
-            <a 
-              href="https://docs.google.com/spreadsheets/d/1OnNQYpMs_ESvBDPH9XiI9V6tOluLFqa1MF51x2oUdCY/edit?pli=1&gid=0#gid=0"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-1 bg-riverton-purple text-white px-8 py-4 rounded-2xl font-black text-center hover:bg-purple-700 transition-all shadow-lg shadow-riverton-purple/20 flex items-center justify-center gap-2 group"
-            >
-              Access Practice Schedule
-              <ExternalLink className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-            </a>
           </div>
         </div>
       </section>

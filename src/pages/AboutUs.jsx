@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { SEASON } from '../data/importantDates';
 import { Routes, Route, Link, useLocation } from 'react-router-dom';
+import NotFound from './NotFound';
 import { FileText, Navigation, Users, HelpCircle, MapPin, BadgeDollarSign, Mail, Copy, CheckCircle2, BookOpen, TrendingUp, CalendarClock, DollarSign, ExternalLink } from 'lucide-react';
 
 const BoardMemberCard = ({ member }) => {
@@ -18,17 +19,28 @@ const BoardMemberCard = ({ member }) => {
         <h4 className="font-bold text-lg text-gray-900 dark:text-white">{member.name}</h4>
         <p className="text-riverton-purple text-sm font-semibold mb-3">{member.role}</p>
       </div>
-      <button 
-        onClick={handleCopy}
-        className="mt-2 flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors cursor-pointer text-left group"
-        title="Click to copy email"
-      >
-        {copied ? (
-          <><CheckCircle2 className="w-3.5 h-3.5 text-green-600 dark:text-green-500" /> <span className="text-green-600 dark:text-green-500 font-bold">Copied!</span></>
-        ) : (
-          <><Copy className="w-3.5 h-3.5 opacity-50 group-hover:opacity-100" /> <span className="break-all font-medium">{member.email}</span></>
-        )}
-      </button>
+      <div className="mt-2 flex items-center gap-2 text-xs">
+        <a
+          href={`mailto:${member.email}`}
+          className="flex-1 min-w-0 break-words font-medium text-gray-500 dark:text-gray-400 hover:text-riverton-purple dark:hover:text-white transition-colors"
+        >
+          {/* Lets a long address wrap before the @ instead of mid-word */}
+          {member.email.split('@')[0]}<wbr />@{member.email.split('@')[1]}
+        </a>
+        <button
+          type="button"
+          onClick={handleCopy}
+          className="shrink-0 p-1 rounded text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors cursor-pointer"
+          title="Copy email"
+          aria-label={copied ? `Copied ${member.email}` : `Copy ${member.name}'s email`}
+        >
+          {copied ? (
+            <CheckCircle2 className="w-3.5 h-3.5 text-green-600 dark:text-green-500" />
+          ) : (
+            <Copy className="w-3.5 h-3.5" />
+          )}
+        </button>
+      </div>
     </div>
   );
 };
@@ -36,7 +48,7 @@ const BoardMemberCard = ({ member }) => {
 const Board = () => (
   <div className="space-y-6">
     <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-6">Riverton Baseball Board</h2>
-    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div className="grid sm:grid-cols-2 2xl:grid-cols-3 gap-6">
       {/* Sample Board Members Based on the Web View */}
       {[
         { name: "Randy Smith", role: "League President", email: "randy.smith@rivertonbaseball.org" },
@@ -47,7 +59,7 @@ const Board = () => (
         { name: "Jeff Warner", role: "Rules Manager", email: "jeff.warner@rivertonbaseball.org" },
         { name: "Zach Bawden", role: "AAA Commissioner", email: "zach.bawden@rivertonbaseball.org" },
         { name: "Kelsie Bawden", role: "Social Media Manager", email: "kelsie.bawden@rivertonbaseball.org" },
-        { name: "Mitch Wanlass", role: "Umpire In Chief", email: "mitch.wanless@rivertonbaseball.org" },
+        { name: "Mitch Wanlass", role: "Umpire In Chief", email: "mitch.wanlass@rivertonbaseball.org" },
         { name: "Amber Christensen", role: "Community Partner Manager", email: "amber.christensen@rivertonbaseball.org" },
         { name: "Scott Mullins", role: "Commissioner 7-12yr", email: "scott.mullins@rivertonbaseball.org" },
         { name: "Dustin Tycksen", role: "Asst. Commissioner 7-12yr", email: "dustin.tycksen@rivertonbaseball.org" },
@@ -189,30 +201,34 @@ const Umpires = () => (
           title: "Learning Opportunity", 
           text: "Umpiring allows you to learn more about the rules of the sport and gain a deeper understanding of the game.",
           icon: BookOpen,
-          color: "blue"
+          iconBg: "bg-blue-500/10",
+          iconColor: "text-blue-500"
         },
         { 
           title: "Personal Growth", 
           text: "Umpiring requires good decision making skills, quick thinking, and the ability to handle difficult situations.",
           icon: TrendingUp,
-          color: "green"
+          iconBg: "bg-green-500/10",
+          iconColor: "text-green-500"
         },
         { 
           title: "Flexibility", 
           text: "You indicate the days or times you are available to work games.",
           icon: CalendarClock,
-          color: "purple"
+          iconBg: "bg-purple-500/10",
+          iconColor: "text-purple-500"
         },
         { 
           title: "Financial Gain", 
           text: "Umpires typically make $35-60 per game, depending on level and experience.",
           icon: DollarSign,
-          color: "amber"
+          iconBg: "bg-amber-500/10",
+          iconColor: "text-amber-500"
         }
       ].map((benefit, idx) => (
         <div key={idx} className="bg-white dark:bg-[#151515] p-6 rounded-2xl border border-gray-200 dark:border-[#2a2a2a] shadow-sm hover:shadow-md transition-all">
-          <div className={`w-12 h-12 rounded-xl bg-${benefit.color}-500/10 flex items-center justify-center mb-4`}>
-            <benefit.icon className={`w-6 h-6 text-${benefit.color}-500`} />
+          <div className={`w-12 h-12 rounded-xl ${benefit.iconBg} flex items-center justify-center mb-4`}>
+            <benefit.icon className={`w-6 h-6 ${benefit.iconColor}`} />
           </div>
           <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">{benefit.title}</h3>
           <p className="text-gray-600 dark:text-riverton-silver text-sm leading-relaxed">
@@ -325,7 +341,7 @@ export default function AboutUs() {
   ];
 
   return (
-    <div className="max-w-6xl mx-auto flex flex-col md:flex-row gap-8 animate-in fade-in duration-500">
+    <div className="max-w-screen-2xl mx-auto flex flex-col md:flex-row gap-8 lg:gap-12 animate-in fade-in duration-500">
       {/* Sidebar Navigation for About Section */}
       <div className="w-full md:w-64 shrink-0">
         <div className="sticky top-24 space-y-2">
@@ -358,6 +374,7 @@ export default function AboutUs() {
           <Route path="/umpires" element={<Umpires />} />
           <Route path="/fields" element={<FieldLocations />} />
           <Route path="/contact" element={<ContactInfo />} />
+        <Route path="*" element={<NotFound />} />
         </Routes>
       </div>
     </div>

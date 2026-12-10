@@ -16,7 +16,7 @@ export default function Sponsors() {
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText('amberc@rivertonbaseball.org');
+    navigator.clipboard.writeText('amber.christensen@rivertonbaseball.org');
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -48,7 +48,7 @@ export default function Sponsors() {
             },
             {
               name: "Utah Marshall's Baseball",
-              logo: "/images/mgf-marshalls.png",
+              logo: "/images/mgf-marshalls.webp",
               website: "https://www.mgfmarshalls.com/",
               description: `Riverton Baseball is thrilled to share an exciting partnership between Riverton Baseball and the MGF Marshalls for the upcoming ${SEASON} season. This collaboration opens up amazing opportunities for our community, giving us exceptional access to high-level baseball and fun-filled events.`
             }
@@ -299,7 +299,7 @@ export default function Sponsors() {
                   : 'bg-white dark:bg-riverton-purple/10 text-gray-900 dark:text-white hover:bg-gray-100 dark:hover:bg-riverton-purple/20 border-gray-200 dark:border-riverton-purple/30'
               } shadow-sm`}
             >
-              <span className="font-semibold tracking-wide">amberc@rivertonbaseball.org</span>
+              <span className="font-semibold tracking-wide">amber.christensen@rivertonbaseball.org</span>
               {copied ? <Check className="w-4 h-4 ml-1" /> : <Copy className="w-4 h-4 ml-1 opacity-70" />}
             </button>
           </div>

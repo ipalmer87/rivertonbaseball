@@ -11,6 +11,7 @@ import AAACentral from './pages/AAACentral';
 import FAQ from './pages/FAQ';
 import CoachsCorner from './pages/CoachsCorner';
 import SocialMedia from './pages/SocialMedia';
+import NotFound from './pages/NotFound';
 
 function App() {
   return (
@@ -28,6 +29,7 @@ function App() {
         <Route path="/social-media" element={<SocialMedia />} />
         <Route path="/faq" element={<FAQ />} />
         <Route path="/about/*" element={<AboutUs />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </Layout>
     </HashRouter>

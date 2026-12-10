@@ -25,8 +25,8 @@ export default function Registration() {
     if (baseballAge >= 7 && baseballAge <= 8) return { name: "PeeWee", ageGroup: "7-8" };
     if (baseballAge === 6) return { name: "Rookie 6", ageGroup: "6" };
     if (baseballAge === 5) return { name: "Coach Pitch 5", ageGroup: "5" };
-    if (baseballAge === 4) return { name: "Coach Pitch / T-Ball 4", ageGroup: "4" };
-    if (baseballAge === 3) return { name: "Tee-Ball 3", ageGroup: "3" };
+    if (baseballAge === 4) return { name: "Tee Ball 4", ageGroup: "4" };
+    if (baseballAge === 3) return { name: "Tee Ball 3", ageGroup: "3" };
     
     return { name: "Not Eligible", error: "Player age is outside of standard divisions (3-18)" };
   };
@@ -48,7 +48,7 @@ export default function Registration() {
         <div className="flex-1 space-y-4 text-center md:text-left">
           <h3 className="text-2xl font-bold text-gray-900 dark:text-white uppercase tracking-tight">Fall Ball Registration</h3>
           <p className="text-gray-700 dark:text-riverton-silver leading-relaxed">
-            Riverton Baseball is proud to partner with Riverton City to offer a recreational Fall Ball league focused on skill-building and fun for players ages 3–8. Registration officially opens on <span className="text-riverton-purple font-bold">{isTBA('fallBallRegistrationCity') ? 'a date TBA' : dates.fallBallRegistrationCity.date}</span>, with a general fee of <span className="font-bold text-gray-900 dark:text-white">$55</span> that includes a full Jr. Bees uniform, hat, and two tickets to a Bees game.
+            Riverton Baseball is proud to partner with Riverton City to offer a recreational Fall Ball league focused on skill-building and fun for players ages 3–8 (8-year-olds can choose this program or Riverton Baseball's own Fall Ball for ages 8 and up). Registration officially opens on <span className="text-riverton-purple font-bold">{isTBA('fallBallRegistrationCity') ? 'a date TBA' : dates.fallBallRegistrationCity.date}</span>, with a general fee of <span className="font-bold text-gray-900 dark:text-white">$55</span> that includes a full Jr. Bees uniform, hat, and two tickets to a Bees game.
           </p>
           <p className="text-sm text-gray-500 dark:text-gray-400 italic">
             The season runs {isTBA('fallBallSeason') ? 'in August (dates TBA)' : dates.fallBallSeason.date} at the CR Hamilton Sports Complex, featuring two evening games per week. Parents are encouraged to register early to secure a spot.

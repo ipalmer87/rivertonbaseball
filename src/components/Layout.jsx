@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Home, ClipboardList, Trophy, BookOpen, Users, MapPin, Handshake, Info, Menu, HelpCircle, GraduationCap, Share2 } from 'lucide-react';
+import { Home, ClipboardList, Trophy, BookOpen, Users, MapPin, Handshake, Info, Menu, X, HelpCircle, GraduationCap, Share2 } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 import { useTheme } from '../context/ThemeContext';
 
@@ -18,17 +18,64 @@ const navItems = [
   { name: 'About Us', path: '/about', icon: Info },
 ];
 
+// Names for sub-pages, used in the breadcrumb and the browser tab title
+const subPageNames = {
+  '/about/umpires': 'Umpires',
+  '/about/fields': 'Field Locations',
+  '/about/contact': 'Contact Us',
+  '/aaacentral/free-agents': 'Free Agents',
+  '/aaacentral/tryouts': 'Team Tryouts',
+};
+
+const isActivePath = (pathname, path) =>
+  pathname === path || (path !== '/' && pathname.startsWith(path + '/'));
+
+// Breadcrumb trail for the current address, e.g. ["About Us", "Umpires"].
+// Returns null for an address that isn't a page on the site.
+function getPageTrail(pathname) {
+  if (pathname === '/') return ['Home'];
+  const section = navItems.find((item) => item.path !== '/' && isActivePath(pathname, item.path));
+  if (!section) return null;
+  if (pathname === section.path) return [section.name];
+  const sub = subPageNames[pathname];
+  return sub ? [section.name, sub] : null;
+}
+
 export default function Layout({ children }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
   const { theme } = useTheme();
 
+  const trail = getPageTrail(location.pathname) || ['Page Not Found'];
+  const pageName = trail[trail.length - 1];
+
+  // Browser tab title for each page, e.g. "Registration | Riverton Baseball"
+  useEffect(() => {
+    document.title = pageName === 'Home' ? 'Riverton Baseball' : `${pageName} | Riverton Baseball`;
+  }, [pageName]);
+
+  // Close the mobile menu with the Escape key
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKey = (e) => { if (e.key === 'Escape') setMobileMenuOpen(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [mobileMenuOpen]);
+
   const logoSrc = theme === 'dark' 
-    ? '/images/RivertonBaseballDark.png' 
-    : '/images/RivertonBaseball.png';
+    ? '/images/RivertonBaseballDark.webp' 
+    : '/images/RivertonBaseball.webp';
 
   return (
     <div className="flex flex-col md:flex-row min-h-screen w-full bg-white dark:bg-riverton-black text-gray-900 dark:text-white selection:bg-riverton-purple selection:text-white transition-colors duration-300">
+      <a
+        href="#main-content"
+        onClick={(e) => { e.preventDefault(); document.getElementById('main-content')?.focus(); }}
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-riverton-purple focus:text-white focus:font-bold"
+      >
+        Skip to content
+      </a>
+
       {/* Desktop Sidebar */}
       <nav className="hidden md:flex flex-col w-64 bg-[#f9f9f9] dark:bg-[#1a1a1a] border-r border-gray-200 dark:border-[#2a2a2a] sticky top-0 h-screen overflow-y-auto transition-colors duration-300">
         <div className="p-6 flex flex-col items-center border-b border-gray-200 dark:border-[#2a2a2a]">
@@ -42,7 +89,7 @@ export default function Layout({ children }) {
         <div className="flex-1 py-6 px-4 space-y-2">
           {navItems.map((item) => {
             const Icon = item.icon;
-            const isActive = location.pathname === item.path || (item.path !== '/' && location.pathname.startsWith(item.path));
+            const isActive = isActivePath(location.pathname, item.path);
             return (
               <Link
                 key={item.name}
@@ -71,10 +118,10 @@ export default function Layout({ children }) {
         <header className="sticky top-0 z-50 bg-[#f9f9f9]/80 dark:bg-[#1a1a1a]/80 backdrop-blur-md border-b border-gray-200 dark:border-[#2a2a2a] md:hidden transition-colors duration-300">
           {/* Mobile Nav Top Bar */}
           <div className="flex justify-between items-center p-4">
-            <Link to="/" className="flex items-center space-x-3">
+            <Link to="/" className="flex items-center space-x-3" aria-label="Riverton Baseball home">
               <img 
                 src={logoSrc} 
-                alt="Logo" 
+                alt="Riverton Baseball" 
                 className="h-8 w-auto transition-transform active:scale-95"
               />
             </Link>
@@ -87,14 +134,17 @@ export default function Layout({ children }) {
           <div className="flex items-center space-x-2">
             <span className="text-gray-400 dark:text-gray-500 font-medium">Riverton Baseball</span>
             <span className="text-gray-300 dark:text-gray-600">/</span>
-            <span className="text-gray-900 dark:text-white font-bold capitalize">
-              {location.pathname === '/' ? 'Home' : location.pathname.substring(1).replace('/', ' > ').replace('-', ' ')}
-            </span>
+            {trail.map((name, i) => (
+              <React.Fragment key={name}>
+                {i > 0 && <span className="text-gray-300 dark:text-gray-600">/</span>}
+                <span className={i === trail.length - 1 ? 'text-gray-900 dark:text-white font-bold' : 'text-gray-500 dark:text-gray-400 font-medium'}>{name}</span>
+              </React.Fragment>
+            ))}
           </div>
         </header>
 
         {/* Page Content */}
-        <main className="flex-1 overflow-x-hidden">
+        <main id="main-content" tabIndex={-1} className="flex-1 overflow-x-hidden focus:outline-none">
           <div className="container mx-auto px-4 py-8 md:px-8 md:py-12 min-h-full flex flex-col">
             <div className="flex-1">
               {children}
@@ -122,7 +172,7 @@ export default function Layout({ children }) {
           <div className="flex justify-around items-center h-16 px-4">
             {navItems.slice(0, 5).map((item) => {
               const Icon = item.icon;
-              const isActive = location.pathname === item.path;
+              const isActive = isActivePath(location.pathname, item.path);
               return (
                 <Link
                   key={item.name}
@@ -140,6 +190,7 @@ export default function Layout({ children }) {
             })}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-expanded={mobileMenuOpen}
               className="flex flex-col items-center justify-center w-12 h-12 text-gray-400 dark:text-gray-500"
             >
               <Menu className="w-6 h-6" />
@@ -151,15 +202,17 @@ export default function Layout({ children }) {
       
       {/* Mobile Full Menu Overlay */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-[100] bg-white dark:bg-riverton-black animate-in fade-in slide-in-from-bottom duration-300 md:hidden">
+        <div role="dialog" aria-modal="true" aria-label="Site menu" className="fixed inset-0 z-[100] bg-white dark:bg-riverton-black animate-in fade-in slide-in-from-bottom duration-300 md:hidden">
           <div className="flex flex-col h-full">
             <div className="flex justify-between items-center p-6 border-b border-gray-100 dark:border-[#2a2a2a]">
-              <img src={logoSrc} alt="Logo" className="h-10 w-auto" />
+              <img src={logoSrc} alt="Riverton Baseball" className="h-10 w-auto" />
               <button 
                 onClick={() => setMobileMenuOpen(false)}
                 className="p-2 bg-gray-100 dark:bg-[#2a2a2a] rounded-full"
+                aria-label="Close menu"
+                autoFocus
               >
-                <Menu className="w-6 h-6 rotate-90" />
+                <X className="w-6 h-6" />
               </button>
             </div>
             <div className="flex-1 overflow-y-auto p-6 space-y-4">
