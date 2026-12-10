@@ -51,7 +51,7 @@ export default function Tournament() {
   const allTournaments = [
     {
       title: "Spring Training / Umpire Training #1",
-      date: "March 20th & 21st, 2026",
+      date: "TBA",
       location: "Riverton Fields",
       cost: "$375",
       details: "4 games, 1:20 game time. Training focus for umpires and game reps for players. WBL League Rules.",
@@ -59,7 +59,7 @@ export default function Tournament() {
     },
     {
       title: "Spring Training / Umpire Training #2",
-      date: "March 27th & 28th, 2026",
+      date: "TBA",
       location: "Riverton Fields",
       cost: "$375",
       details: "4 games, 1:20 game time. Training focus for umpires and game reps for players. WBL League Rules.",
@@ -67,25 +67,25 @@ export default function Tournament() {
     },
     {
       title: "End of Season Tournament",
-      date: "5/30/26 - 6/9/26",
+      date: "TBA",
       location: "TBD",
       details: "League championship tournament for Rookie 6, PeeWee, Minors, and Majors divisions.",
     },
     {
       title: "AAA - End of Season Tournament",
-      date: "6/9/26 - 6/12/26 & 6/16/26 - 6/19/26",
+      date: "TBA",
       location: "TBD",
       details: "Double Elimination tournament for our AAA Intact divisions.",
     },
     {
       title: "Walk Off Tournament",
-      date: "6/12/26 - 6/16/26",
+      date: "TBA",
       location: "TBD",
       details: "Top recreation teams play against other leagues in a competitive format.",
     },
     {
       title: "All Star Tournament",
-      date: "6/23/26 - 6/28/26",
+      date: "TBA",
       location: "TBD",
       details: "Top recreation players are selected to represent Riverton against all stars from other leagues.",
     }
