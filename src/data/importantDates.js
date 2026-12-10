@@ -15,6 +15,9 @@ export const dates = {
     date: "1/1/2027",
     desc: "For Spring Season (Rec League)",
     showOnHome: true,
+    // Paste the TeamSnap spring registration form link here. Until then the
+    // Registration page shows "Registration opens <date>" instead of a button.
+    link: "",
   },
   tryouts: {
     title: "Tryouts",
