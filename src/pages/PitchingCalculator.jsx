@@ -72,8 +72,8 @@ export default function PitchingCalculator() {
               <option value="Minor">Minor (65 Max)</option>
               <option value="Major">Major (75 Max)</option>
               <option value="13U">13U (80 Max)</option>
-              <option value="14/15">14/15 (95 Max)</option>
-              <option value="16/18">16/18 (95 Max)</option>
+              <option value="14/15">14u/15u (95 Max)</option>
+              <option value="16/18">16u/18u (95 Max)</option>
             </select>
           </div>
 

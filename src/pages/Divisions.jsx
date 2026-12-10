@@ -1,58 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { Trophy, CalendarCheck, ExternalLink, X, Info } from 'lucide-react';
+import { DIVISIONS } from '../data/divisions';
 
 // GameChanger schedule and standings buttons. Set to true once the new
 // season's GameChanger widget and organization IDs are filled in below.
 const SHOW_GAMECHANGER = false;
 
-const divisionsList = [
-  { 
-    name: "Tee Ball 3 (Age 3)", 
-    desc: "Introduction to baseball fundamentals. Soft balls, hitting off a tee.",
-    comp: false 
-  },
-  { 
-    name: "Tee Ball 4 (Age 4)", 
-    desc: "Continued fundamentals with increased field awareness and team play.",
-    comp: false 
-  },
-  { 
-    name: "Coach Pitch 5 (Age 5)", 
-    desc: "Transitioning from tee to coach pitching. Building hitting mechanics.",
-    comp: false 
-  },
-  { 
-    name: "Rookie 6 (Age 6)", 
-    desc: "Faster pace coach pitch. Focus on defensive outs and base running.",
-    comp: false 
-  },
-  { 
-    name: "PeeWee (Ages 7-8)", 
-    desc: "Introduction to kid pitch. Strikeouts and walks are introduced.",
-    comp: true,
-    gcWidgetId: "bfe3285b-08bc-4f64-a936-d637cdc5e892",
-    gcOrgId: "Ad80gLupCQe8"
-  },
-  { 
-    name: "Minor (Ages 9-10)", 
-    desc: "Competitive play. Stealing bases and full defensive alignments.",
-    comp: true,
-    gcWidgetId: "57b4a099-1d93-4d76-80c4-2487b6a4437f",
-    gcOrgId: "GsSt0MLHnNXZ"
-  },
-  { 
-    name: "Major (Ages 11-12)", 
-    desc: "Preparing for full-size diamonds. Advanced baseball strategies.",
-    comp: true,
-    gcWidgetId: "38a93d18-1997-4494-ba70-7c87a26d2f7d",
-    gcOrgId: "WapNRfmI1lX0"
-  },
-  { 
-    name: "13U - 18U", 
-    desc: "Full MLB rules on full-size diamonds for teenage players.",
-    comp: false 
-  }
-];
+// Divisions come from src/data/divisions.js; ones with GameChanger IDs get schedule buttons
+const divisionsList = DIVISIONS.map((d) => ({ ...d, comp: Boolean(d.gcWidgetId) }));
 
 export default function Divisions() {
   const [activeDivision, setActiveDivision] = useState(null);
