@@ -1,17 +1,10 @@
 import React, { useState, useMemo } from 'react';
 import { Calculator, Calendar, AlertTriangle, ArrowRight, Info, ShieldAlert } from 'lucide-react';
+import { PITCH_LIMITS, restDaysFor } from '../data/pitchCounts';
 
-const PITCH_DATA = {
-  "PeeWee": { max: 50, r0: 19, r1: 35 },
-  "Minor": { max: 65, r0: 29, r1: 45 },
-  "Major": { max: 75, r0: 34, r1: 55 },
-  "13U": { max: 80, r0: 44, r1: 59 },
-  "14/15": { max: 95, r0: 49, r1: 65 },
-  "16/18": { max: 95, r0: 49, r1: 65 }
-};
 
 export default function PitchingCalculator() {
-  const [division, setDivision] = useState('Minor');
+  const [division, setDivision] = useState('10U');
   const [datePitched, setDatePitched] = useState('');
   const [pitchesThrown, setPitchesThrown] = useState('');
 
@@ -21,16 +14,8 @@ export default function PitchingCalculator() {
     const p = Math.max(0, Number(pitchesThrown));
     if (p === 0) return null;
 
-    const data = PITCH_DATA[division];
-    
-    let requiredRest = 0;
-    if (p <= data.r0) {
-      requiredRest = 0;
-    } else if (p <= data.r1) {
-      requiredRest = 1;
-    } else {
-      requiredRest = 2;
-    }
+    const data = PITCH_LIMITS.find((l) => l.age === division);
+    const requiredRest = restDaysFor(data, p);
 
     const [year, month, day] = datePitched.split('-');
     const pitchedDate = new Date(year, month - 1, day);
@@ -62,18 +47,15 @@ export default function PitchingCalculator() {
           <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Game Details</h2>
           
           <div className="flex flex-col gap-2">
-            <label className="text-gray-500 dark:text-gray-400 font-medium">Age Division</label>
+            <label className="text-gray-500 dark:text-gray-400 font-medium">Age Group</label>
             <select
               value={division}
               onChange={(e) => setDivision(e.target.value)}
               className="bg-gray-50 dark:bg-[#1a1a1a] border border-gray-300 dark:border-[#333] text-gray-900 dark:text-white rounded-lg p-3 xl:p-4 focus:ring-2 focus:ring-riverton-purple focus:border-transparent transition-all outline-none"
             >
-              <option value="PeeWee">PeeWee (50 Max)</option>
-              <option value="Minor">Minor (65 Max)</option>
-              <option value="Major">Major (75 Max)</option>
-              <option value="13U">13U (80 Max)</option>
-              <option value="14/15">14u/15u (95 Max)</option>
-              <option value="16/18">16u/18u (95 Max)</option>
+              {PITCH_LIMITS.map((l) => (
+                <option key={l.age} value={l.age}>{l.age} ({l.division}, {l.max} max)</option>
+              ))}
             </select>
           </div>
 
@@ -131,7 +113,7 @@ export default function PitchingCalculator() {
                 </span>
                 <span className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">{result.nextEligibleDate}</span>
                 <span className="text-sm text-gray-500 dark:text-gray-400 italic mt-1 leading-snug">
-                  (Pitched on {result.pitchedWeekday}. {result.requiredRest} full days of rest logic = {result.requiredRest === 1 ? 'Next eligible pitch date is 2 days later' : result.requiredRest === 2 ? 'Next eligible pitch date is 3 days later' : 'Next eligible pitch date is tomorrow'})
+                  (Pitched on {result.pitchedWeekday}. {result.requiredRest === 0 ? 'No rest needed, so the next eligible day is tomorrow' : `${result.requiredRest} full day${result.requiredRest === 1 ? '' : 's'} of rest, so the next eligible day is ${result.requiredRest + 1} days later`}.)
                 </span>
               </div>
 
@@ -139,7 +121,7 @@ export default function PitchingCalculator() {
                 <div className="bg-red-500/10 border border-red-500/20 p-4 rounded-xl flex items-start gap-3 mt-4 text-red-600 dark:text-red-400">
                   <ShieldAlert className="w-5 h-5 flex-shrink-0 mt-0.5" />
                   <p className="text-sm">
-                    <strong>Daily Max Exceeded:</strong> A pitcher throwing {pitchesThrown} pitches exceeds the {result.dailyMax} pitch limit for the {division} division.
+                    <strong>Daily Max Exceeded:</strong> A pitcher throwing {pitchesThrown} pitches exceeds the {result.dailyMax} pitch limit for {division}.
                   </p>
                 </div>
               )}
@@ -153,7 +135,7 @@ export default function PitchingCalculator() {
         <div className="bg-gray-50 dark:bg-[#111]/80 border border-gray-200 dark:border-[#2a2a2a] p-5 rounded-xl flex items-start gap-4 transition-colors duration-300">
           <AlertTriangle className="w-6 h-6 text-yellow-500 flex-shrink-0 mt-1" />
           <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
-            <strong>Consecutive Rule Note:</strong> This tool cannot enforce "no pitching 3 consecutive days" because it does not track pitch history across multiple games. Please track consecutive days pitched independently.
+            <strong>Consecutive Days:</strong> A player who pitches 2 days in a row must rest, regardless of pitch count, and no one may pitch 3 or more days in a row. This tool only looks at one day, so track consecutive days yourself.
           </p>
         </div>
 
