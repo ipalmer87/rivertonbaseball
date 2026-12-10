@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { PITCH_LIMITS, PITCH_SOURCE_URL, tierRanges } from '../data/pitchCounts';
 import { divisionName } from '../data/divisions';
 import { Link } from 'react-router-dom';
 import { Search, ChevronDown, ChevronUp, BookOpen, Shield, ShieldCheck, Table, Check, X, Calculator, CheckSquare } from 'lucide-react';
@@ -80,16 +81,20 @@ Penalty: the umpire shall warn the offender unless the offense is judged to be m
     content: `**Pitch Count Limits and Rest Periods**
 
 **Daily Maximum**
-Represents the highest number of pitches allowed per day for a pitcher. Reaching this limit requires a mandatory 2-day rest period before pitching again.
+Represents the highest number of pitches allowed per day for a pitcher. Limits follow the Wasatch Baseball League (WBL rule 4.1) and are set by age group. Reaching the daily maximum requires 4 days of rest (2 days for 8U).
 
 **Rest Period Guidelines:**
-Even if the daily maximum isn't reached, certain pitch counts still require rest. Rest periods vary based on the number of pitches thrown and player's age division. Refer to the table below for specific pitch count ranges and corresponding rest days.
+Even if the daily maximum isn't reached, certain pitch counts still require rest. Rest periods vary based on the number of pitches thrown and the player's age group. Refer to the table below for specific pitch count ranges and corresponding rest days.
 
 **No Rest Required (0 Days Rest):**
-If a pitcher throws fewer than the specified amount for 0 Days Rest in their age division, they may pitch again the next day without rest. A day rest is a full day, not 24 hours from the last pitch.
+If a pitcher stays within the 0 Days Rest range for their age group, they may pitch again the next day without rest. A day rest is a full day, not 24 hours from the last pitch.
 *Example: if a pitcher throws on Monday and is required one day of rest, they are not eligible to pitch again until Wednesday.*
 
-Coaches must remove a pitcher when they reach the daily maximum pitch count for their age division. The pitcher may continue playing at another position. 
+**Consecutive Days:**
+- A player who has pitched 2 days in a row must rest, regardless of pitch count.
+- No pitcher may pitch on 3 or more consecutive days at any age.
+
+Coaches must remove a pitcher when they reach the daily maximum pitch count for their age group. The pitcher may continue playing at another position. 
 
 Note: If the daily maximum pitch limit is reached mid-batter, the pitcher may continue until:
 - The batter reaches base, or
@@ -109,40 +114,43 @@ In the event of a dispute regarding a player’s pitch count, the following poli
 
 **Scorekeeper Discrepancy:** If the official scorekeeper does not correctly record a pitch count and there is a disagreement about the number of pitches thrown by a player, the burden of proof lies with the coach or team of the player in question.
 
-**Failure to Provide Proof:** If the coach or team is unable to verify the pitch count, the player will be deemed to have reached the maximum threshold requiring rest, and will not be eligible to pitch again until the full required rest period is completed based on the maximum pitch count for that age division.
+**Failure to Provide Proof:** If the coach or team is unable to verify the pitch count, the player will be deemed to have reached the maximum threshold requiring rest, and will not be eligible to pitch again until the full required rest period is completed based on the maximum pitch count for that age group.
 
 This rule is in place to prioritize player safety and maintain fair play for all teams involved.`,
     component: (
-      <div className="mt-4 overflow-x-auto border border-gray-200 dark:border-[#2a2a2a] rounded-xl bg-white dark:bg-[#151515] shadow-sm">
-        <table className="w-full text-center border-collapse whitespace-nowrap">
-          <thead>
-            <tr className="bg-gray-50 dark:bg-[#111] border-b border-gray-200 dark:border-[#2a2a2a]">
-              <th className="py-3 px-4 font-bold text-gray-900 dark:text-white border-r border-gray-200 dark:border-[#2a2a2a] text-left">Age Division</th>
-              <th className="py-3 px-4 font-bold text-gray-500 dark:text-gray-400 border-r border-gray-200 dark:border-[#2a2a2a]">Daily Max</th>
-              <th className="py-3 px-4 font-bold text-gray-500 dark:text-gray-400 border-r border-gray-200 dark:border-[#2a2a2a]">0 Days Rest</th>
-              <th className="py-3 px-4 font-bold text-gray-500 dark:text-gray-400 border-r border-gray-200 dark:border-[#2a2a2a]">1 Days Rest</th>
-              <th className="py-3 px-4 font-bold text-gray-500 dark:text-gray-400">2 Days Rest</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-gray-200 dark:divide-[#2a2a2a]">
-            {[
-              { div: "PeeWee", max: "50", r0: "1-19", r1: "20-35", r2: "36+" },
-              { div: "Minor", max: "65", r0: "1-29", r1: "30-45", r2: "46+" },
-              { div: "Major", max: "75", r0: "1-34", r1: "35-55", r2: "56+" },
-              { div: "13U", max: "80", r0: "1-44", r1: "45-59", r2: "60+" },
-              { div: "14u/15u", max: "95", r0: "1-49", r1: "50-65", r2: "66+" },
-              { div: "16u/18u", max: "95", r0: "1-49", r1: "50-65", r2: "66+" }
-            ].map((row, idx) => (
-              <tr key={idx} className="hover:bg-gray-50 dark:hover:bg-[#1a1a1a]/50 transition-colors">
-                <td className="py-2 px-4 font-bold text-gray-900 dark:text-white text-left border-r border-gray-200 dark:border-[#2a2a2a] bg-riverton-purple/5 dark:bg-riverton-purple/10">{row.div}</td>
-                <td className="py-2 px-4 text-gray-600 dark:text-gray-300 font-medium border-r border-gray-200 dark:border-[#2a2a2a]">{row.max}</td>
-                <td className="py-2 px-4 text-gray-600 dark:text-gray-300 font-medium border-r border-gray-200 dark:border-[#2a2a2a]">{row.r0}</td>
-                <td className="py-2 px-4 text-gray-600 dark:text-gray-300 font-medium border-r border-gray-200 dark:border-[#2a2a2a]">{row.r1}</td>
-                <td className="py-2 px-4 text-gray-600 dark:text-gray-300 font-medium">{row.r2}</td>
+      <div className="mt-4 space-y-2">
+        <div className="overflow-x-auto border border-gray-200 dark:border-[#2a2a2a] rounded-xl bg-white dark:bg-[#151515] shadow-sm">
+          <table className="w-full text-center border-collapse text-sm">
+            <thead>
+              <tr className="bg-gray-50 dark:bg-[#111] border-b border-gray-200 dark:border-[#2a2a2a]">
+                <th className="py-3 px-2 font-bold text-gray-900 dark:text-white border-r border-gray-200 dark:border-[#2a2a2a] text-left">Age Group</th>
+                <th className="py-3 px-2 font-bold text-gray-500 dark:text-gray-400 border-r border-gray-200 dark:border-[#2a2a2a]">Daily Max</th>
+                {[0, 1, 2, 3, 4].map((d) => (
+                  <th key={d} className="py-3 px-2 font-bold text-gray-500 dark:text-gray-400">{d} Day{d === 1 ? '' : 's'} Rest</th>
+                ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody className="divide-y divide-gray-200 dark:divide-[#2a2a2a]">
+              {PITCH_LIMITS.map((limit) => {
+                const tiers = tierRanges(limit);
+                return (
+                  <tr key={limit.age} className="hover:bg-gray-50 dark:hover:bg-[#1a1a1a]/50 transition-colors">
+                    <td className="py-2 px-2 font-bold text-gray-900 dark:text-white text-left border-r border-gray-200 dark:border-[#2a2a2a] bg-riverton-purple/5 dark:bg-riverton-purple/10 whitespace-nowrap">
+                      {limit.age} <span className="font-normal text-gray-500 dark:text-gray-400">({limit.division})</span>
+                    </td>
+                    <td className="py-2 px-2 text-gray-600 dark:text-gray-300 font-medium border-r border-gray-200 dark:border-[#2a2a2a]">{limit.max}</td>
+                    {[0, 1, 2, 3, 4].map((d) => (
+                      <td key={d} className="py-2 px-2 text-gray-600 dark:text-gray-300 font-medium whitespace-nowrap">{tiers.find((t) => t.days === d)?.range ?? '–'}</td>
+                    ))}
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <p className="text-xs text-gray-500 dark:text-gray-400">
+          Source: <a href={PITCH_SOURCE_URL} target="_blank" rel="noopener noreferrer" className="text-riverton-purple hover:underline">WBL Arm Safety, 2027 limits</a>
+        </p>
       </div>
     )
   },
