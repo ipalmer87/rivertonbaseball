@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Trophy, CalendarCheck, ExternalLink, X, Info } from 'lucide-react';
 
 // GameChanger schedule and standings buttons. Set to true once the new
@@ -67,6 +67,14 @@ export default function Divisions() {
     document.body.style.overflow = 'unset';
   };
 
+  // Close the schedule pop-up with the Escape key
+  useEffect(() => {
+    if (!activeDivision) return;
+    const onKey = (e) => { if (e.key === 'Escape') closeSchedule(); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [activeDivision]);
+
   return (
     <div className="max-w-6xl mx-auto space-y-12 animate-in fade-in duration-500 pb-12">
       <div className="text-center mb-16">
@@ -117,7 +125,7 @@ export default function Divisions() {
 
       {/* GameChanger Schedule Modal */}
       {activeDivision && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm animate-in fade-in duration-300">
+        <div role="dialog" aria-modal="true" aria-label={`${activeDivision.name} schedule`} className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm animate-in fade-in duration-300">
           <div className="bg-white dark:bg-[#151515] w-full max-w-5xl rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] border border-gray-200 dark:border-[#2a2a2a] animate-in zoom-in-95 duration-300">
             <div className="p-4 sm:p-6 border-b border-gray-200 dark:border-[#2a2a2a] flex justify-between items-center bg-gray-50 dark:bg-[#1a1a1a]">
               <div>
@@ -130,6 +138,8 @@ export default function Divisions() {
               </div>
               <button 
                 onClick={closeSchedule}
+                aria-label="Close schedule"
+                autoFocus
                 className="p-2 hover:bg-gray-200 dark:hover:bg-[#2a2a2a] rounded-full transition-colors group"
               >
                 <X className="w-6 h-6 text-gray-500 group-hover:text-red-500 transition-colors" />

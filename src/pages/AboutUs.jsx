@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { SEASON } from '../data/importantDates';
 import { Routes, Route, Link, useLocation } from 'react-router-dom';
+import NotFound from './NotFound';
 import { FileText, Navigation, Users, HelpCircle, MapPin, BadgeDollarSign, Mail, Copy, CheckCircle2, BookOpen, TrendingUp, CalendarClock, DollarSign, ExternalLink } from 'lucide-react';
 
 const BoardMemberCard = ({ member }) => {
@@ -21,9 +22,10 @@ const BoardMemberCard = ({ member }) => {
       <div className="mt-2 flex items-center gap-2 text-xs">
         <a
           href={`mailto:${member.email}`}
-          className="flex-1 min-w-0 break-all font-medium text-gray-500 dark:text-gray-400 hover:text-riverton-purple dark:hover:text-white transition-colors"
+          className="flex-1 min-w-0 break-words font-medium text-gray-500 dark:text-gray-400 hover:text-riverton-purple dark:hover:text-white transition-colors"
         >
-          {member.email}
+          {/* Lets a long address wrap before the @ instead of mid-word */}
+          {member.email.split('@')[0]}<wbr />@{member.email.split('@')[1]}
         </a>
         <button
           type="button"
@@ -46,7 +48,7 @@ const BoardMemberCard = ({ member }) => {
 const Board = () => (
   <div className="space-y-6">
     <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-6">Riverton Baseball Board</h2>
-    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div className="grid sm:grid-cols-2 2xl:grid-cols-3 gap-6">
       {/* Sample Board Members Based on the Web View */}
       {[
         { name: "Randy Smith", role: "League President", email: "randy.smith@rivertonbaseball.org" },
@@ -339,7 +341,7 @@ export default function AboutUs() {
   ];
 
   return (
-    <div className="max-w-6xl mx-auto flex flex-col md:flex-row gap-8 animate-in fade-in duration-500">
+    <div className="max-w-screen-2xl mx-auto flex flex-col md:flex-row gap-8 lg:gap-12 animate-in fade-in duration-500">
       {/* Sidebar Navigation for About Section */}
       <div className="w-full md:w-64 shrink-0">
         <div className="sticky top-24 space-y-2">
@@ -372,6 +374,7 @@ export default function AboutUs() {
           <Route path="/umpires" element={<Umpires />} />
           <Route path="/fields" element={<FieldLocations />} />
           <Route path="/contact" element={<ContactInfo />} />
+        <Route path="*" element={<NotFound />} />
         </Routes>
       </div>
     </div>

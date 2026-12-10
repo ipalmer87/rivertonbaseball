@@ -249,6 +249,7 @@ const FAQItem = ({ faq }) => {
     <div className="border border-gray-200 dark:border-[#2a2a2a] bg-white dark:bg-[#151515] rounded-xl overflow-hidden mb-4 transition-all duration-300 shadow-sm hover:shadow-md">
       <button
         onClick={() => setIsOpen(!isOpen)}
+        aria-expanded={isOpen}
         className="w-full flex justify-between items-center p-5 text-left hover:bg-gray-50 dark:hover:bg-[#1a1a1a] transition-colors"
       >
         <span className="text-lg font-bold text-gray-900 dark:text-white pr-4">{faq.question}</span>

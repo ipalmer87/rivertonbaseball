@@ -1,5 +1,6 @@
 import { Routes, Route, Link, useLocation } from 'react-router-dom';
 import { Users, UserPlus } from 'lucide-react';
+import NotFound from './NotFound';
 
 const AAADashboard = () => (
   <div className="grid md:grid-cols-2 gap-8">
@@ -49,6 +50,7 @@ export default function AAACentral() {
         <Route path="/" element={<AAADashboard />} />
         <Route path="/free-agents" element={<Placeholder title="Free Agent Registration & Listings" />} />
         <Route path="/tryouts" element={<Placeholder title="Open Team Tryouts" />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </div>
   )
