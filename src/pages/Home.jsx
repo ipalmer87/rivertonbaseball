@@ -1,19 +1,7 @@
 import { Calendar, Users, Trophy, MapPin, ExternalLink, CalendarDays, FileText, HelpCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { SEASON, homeDates, gamesBeginText } from '../data/importantDates';
 
-const specialEvents = [
-  { date: "1/1/2027", title: "Open Registration", desc: "For Spring Season (Rec League)" },
-  { date: "2/27/2027 or 3/06/2027", title: "Tryouts", desc: "Weather depending" },
-  { date: "TBA", title: "Fall Ball Registration (Riverton City)", desc: "For all children ages 7 and under" },
-  { date: "TBA", title: "Opening Week", desc: "Opening Week of Games" },
-  { date: "TBA", title: "Opening Day", desc: "Official Opening Day Ceremonies" },
-  { date: "TBA", title: "Picture Day", desc: "Riverton Baseball Team and Individual picture day" },
-  { date: "TBA", title: "Riverton End of Season Tournament", desc: "Divisions: Rookie 6, PeeWee, Minors, Majors (dates may change)" },
-  { date: "TBA", title: "Fall Ball Registration (Riverton Baseball)", desc: "For all children ages 8+" },
-  { date: "TBA", title: "AAA End of Season Tournament", desc: "Double Elimination (dates may change)" },
-  { date: "TBA", title: "Walk Off Tournament", desc: "Top recreation teams play other leagues (dates may change)" },
-  { date: "TBA", title: "All Star Tournament", desc: "Top recreation players are selected and play all stars from other leagues (dates may change)" }
-];
 
 const sponsors = [
   {
@@ -77,7 +65,7 @@ export default function Home() {
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {[
-              { title: "Registration", icon: Users, desc: "Join us for the 2027 season", path: "/registration" },
+              { title: "Registration", icon: Users, desc: `Join us for the ${SEASON} season`, path: "/registration" },
               { title: "Rules", icon: FileText, desc: "League rules & code of conduct", path: "/rules" },
               { title: "Field Locations", icon: MapPin, desc: "Find practice and game fields", path: "/about/fields" },
               { title: "FAQ", icon: HelpCircle, desc: "Commonly asked questions", path: "/faq" }
@@ -104,8 +92,8 @@ export default function Home() {
             </h2>
             <div className="bg-white dark:bg-[#151515] rounded-2xl border border-gray-200 dark:border-[#2a2a2a] p-6 shadow-sm">
               <div className="border-l-4 border-riverton-purple pl-4 py-2">
-                <h3 className="text-lg font-bold text-gray-900 dark:text-white">2027 Season Schedule</h3>
-                <p className="text-gray-600 dark:text-riverton-silver mt-2">Season Schedule and Games will be available Mid-March. You can plan on two games per week between Monday and Saturday. Practices will be organized by the individual teams. Games will begin in early April (exact date TBA) and run through the end of June.</p>
+                <h3 className="text-lg font-bold text-gray-900 dark:text-white">{SEASON} Season Schedule</h3>
+                <p className="text-gray-600 dark:text-riverton-silver mt-2">Season Schedule and Games will be available Mid-March. You can plan on two games per week between Monday and Saturday. Practices will be organized by the individual teams. Games will begin {gamesBeginText()} and run through the end of June.</p>
               </div>
             </div>
           </div>
@@ -187,11 +175,11 @@ export default function Home() {
             <div className="p-6 relative z-10 space-y-6">
               <div className="flex items-center gap-3 mb-2">
                 <CalendarDays className="w-6 h-6 text-riverton-purple" />
-                <h3 className="text-lg font-bold text-gray-900 dark:text-white uppercase tracking-wider">2027 Season</h3>
+                <h3 className="text-lg font-bold text-gray-900 dark:text-white uppercase tracking-wider">{SEASON} Season</h3>
               </div>
 
               <div className="space-y-5">
-                {specialEvents.map((event, idx) => (
+                {homeDates.map((event, idx) => (
                   <div key={idx} className="relative pl-6 before:absolute before:left-0 before:top-2 before:bottom-[-20px] before:w-[2px] before:bg-gray-200 dark:before:bg-[#2a2a2a] last:before:hidden">
                     <div className="absolute left-[-4px] top-1.5 w-2.5 h-2.5 rounded-full bg-riverton-purple ring-4 ring-white dark:ring-[#151515]"></div>
                     <div className="text-riverton-purple font-bold text-sm tracking-wide mb-1 flex items-center gap-2">

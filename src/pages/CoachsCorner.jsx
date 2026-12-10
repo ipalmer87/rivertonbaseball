@@ -1,4 +1,5 @@
 import React from 'react';
+import { SEASON } from '../data/importantDates';
 import { GraduationCap, Calendar, Clock, AlertCircle, ExternalLink, MapPin } from 'lucide-react';
 
 export default function CoachsCorner() {
@@ -28,7 +29,7 @@ export default function CoachsCorner() {
                 <div>
                   <h4 className="font-bold text-gray-900 dark:text-white">Active Dates</h4>
                   <p className="text-sm text-gray-600 dark:text-riverton-silver mt-1">
-                    Practices can start <span className="font-bold text-gray-900 dark:text-white">right after tryouts have finished</span> and run until the <span className="font-bold text-gray-900 dark:text-white">start of the 2027 season</span>.
+                    Practices can start <span className="font-bold text-gray-900 dark:text-white">right after tryouts have finished</span> and run until the <span className="font-bold text-gray-900 dark:text-white">start of the {SEASON} season</span>.
                   </p>
                 </div>
               </div>

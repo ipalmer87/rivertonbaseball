@@ -1,5 +1,6 @@
 import React from 'react';
 import { Trophy, CalendarDays, MapPin, ExternalLink, CalendarPlus, Users } from 'lucide-react';
+import { dates } from '../data/importantDates';
 
 const TournamentCard = ({ title, date, location, cost, details, link }) => (
   <div className="bg-white dark:bg-gradient-to-br dark:from-[#151515] dark:to-[#111] p-6 rounded-3xl border border-gray-200 dark:border-[#2a2a2a] shadow-sm hover:shadow-md group hover:border-riverton-purple/50 transition-all duration-300 flex flex-col h-full">
@@ -51,7 +52,7 @@ export default function Tournament() {
   const allTournaments = [
     {
       title: "Spring Training / Umpire Training #1",
-      date: "TBA",
+      date: dates.umpireTraining1.date,
       location: "Riverton Fields",
       cost: "$375",
       details: "4 games, 1:20 game time. Training focus for umpires and game reps for players. WBL League Rules.",
@@ -59,7 +60,7 @@ export default function Tournament() {
     },
     {
       title: "Spring Training / Umpire Training #2",
-      date: "TBA",
+      date: dates.umpireTraining2.date,
       location: "Riverton Fields",
       cost: "$375",
       details: "4 games, 1:20 game time. Training focus for umpires and game reps for players. WBL League Rules.",
@@ -67,25 +68,25 @@ export default function Tournament() {
     },
     {
       title: "End of Season Tournament",
-      date: "TBA",
+      date: dates.endOfSeasonTournament.date,
       location: "TBD",
       details: "League championship tournament for Rookie 6, PeeWee, Minors, and Majors divisions.",
     },
     {
       title: "AAA - End of Season Tournament",
-      date: "TBA",
+      date: dates.aaaEndOfSeasonTournament.date,
       location: "TBD",
       details: "Double Elimination tournament for our AAA Intact divisions.",
     },
     {
       title: "Walk Off Tournament",
-      date: "TBA",
+      date: dates.walkOffTournament.date,
       location: "TBD",
       details: "Top recreation teams play against other leagues in a competitive format.",
     },
     {
       title: "All Star Tournament",
-      date: "TBA",
+      date: dates.allStarTournament.date,
       location: "TBD",
       details: "Top recreation players are selected to represent Riverton against all stars from other leagues.",
     }

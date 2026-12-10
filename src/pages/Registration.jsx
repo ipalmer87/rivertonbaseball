@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { AlertCircle, CalendarClock, Users, CheckCircle2, Calculator } from 'lucide-react';
+import { dates, isTBA, gamesBeginText } from '../data/importantDates';
 
 // Registration for next spring opens over the summer, so July onward targets next year's season
 const today = new Date();
@@ -47,10 +48,10 @@ export default function Registration() {
         <div className="flex-1 space-y-4 text-center md:text-left">
           <h3 className="text-2xl font-bold text-gray-900 dark:text-white uppercase tracking-tight">Fall Ball Registration</h3>
           <p className="text-gray-700 dark:text-riverton-silver leading-relaxed">
-            Riverton Baseball is proud to partner with Riverton City to offer a recreational Fall Ball league focused on skill-building and fun for players ages 3–8. Registration officially opens on <span className="text-riverton-purple font-bold">a date TBA</span>, with a general fee of <span className="font-bold text-gray-900 dark:text-white">$55</span> that includes a full Jr. Bees uniform, hat, and two tickets to a Bees game.
+            Riverton Baseball is proud to partner with Riverton City to offer a recreational Fall Ball league focused on skill-building and fun for players ages 3–8. Registration officially opens on <span className="text-riverton-purple font-bold">{isTBA('fallBallRegistrationCity') ? 'a date TBA' : dates.fallBallRegistrationCity.date}</span>, with a general fee of <span className="font-bold text-gray-900 dark:text-white">$55</span> that includes a full Jr. Bees uniform, hat, and two tickets to a Bees game.
           </p>
           <p className="text-sm text-gray-500 dark:text-gray-400 italic">
-            The season runs in August (dates TBA) at the CR Hamilton Sports Complex, featuring two evening games per week. Parents are encouraged to register early to secure a spot.
+            The season runs {isTBA('fallBallSeason') ? 'in August (dates TBA)' : dates.fallBallSeason.date} at the CR Hamilton Sports Complex, featuring two evening games per week. Parents are encouraged to register early to secure a spot.
           </p>
           <div className="pt-2">
             <a 
@@ -77,7 +78,7 @@ export default function Registration() {
         <div className="bg-white dark:bg-[#151515] p-6 rounded-2xl border border-gray-200 dark:border-[#2a2a2a] shadow-sm hover:shadow-md transition-shadow">
           <CheckCircle2 className="w-8 h-8 text-riverton-purple mb-4" />
           <h4 className="text-lg font-bold text-gray-900 dark:text-white mb-2">Opening Day</h4>
-          <p className="text-gray-600 dark:text-riverton-silver text-sm">Games will begin in early April (exact date TBA) and run through the end of June.</p>
+          <p className="text-gray-600 dark:text-riverton-silver text-sm">Games will begin {gamesBeginText()} and run through the end of June.</p>
         </div>
 
         <div className="bg-white dark:bg-[#151515] p-6 rounded-2xl border border-gray-200 dark:border-[#2a2a2a] shadow-sm hover:shadow-md transition-shadow">

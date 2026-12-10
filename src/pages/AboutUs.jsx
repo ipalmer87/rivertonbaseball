@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { SEASON } from '../data/importantDates';
 import { Routes, Route, Link, useLocation } from 'react-router-dom';
 import { FileText, Navigation, Users, HelpCircle, MapPin, BadgeDollarSign, Mail, Copy, CheckCircle2, BookOpen, TrendingUp, CalendarClock, DollarSign, ExternalLink } from 'lucide-react';
 
@@ -224,7 +225,7 @@ const Umpires = () => (
     <div className="bg-gray-900 dark:bg-black p-8 rounded-3xl border border-gray-800 shadow-2xl relative overflow-hidden">
       <div className="flex flex-col md:flex-row items-center justify-between gap-8 relative z-10 text-center md:text-left">
         <div className="space-y-4">
-          <h3 className="text-2xl font-bold text-white uppercase tracking-tight">2027 Spring Season</h3>
+          <h3 className="text-2xl font-bold text-white uppercase tracking-tight">{SEASON} Spring Season</h3>
           <div className="flex items-center justify-center md:justify-start gap-4 text-purple-200">
              <div className="flex items-center gap-2">
                <CheckCircle2 className="w-5 h-5 text-green-500" />
