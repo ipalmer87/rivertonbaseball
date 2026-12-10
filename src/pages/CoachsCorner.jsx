@@ -52,7 +52,7 @@ export default function CoachsCorner() {
                 <div>
                   <h4 className="font-bold text-gray-900 dark:text-white">Tournament Closures</h4>
                   <p className="text-sm text-gray-600 dark:text-riverton-silver mt-1 italic">
-                    Fields will be closed <span className="font-bold">March 20th & 21st</span> and <span className="font-bold">27th & 28th</span> for a tournament.
+                    Fields will be closed when Riverton hosts their umpire training tournaments.
                   </p>
                 </div>
               </div>
