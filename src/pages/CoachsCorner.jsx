@@ -1,4 +1,5 @@
 import React from 'react';
+import { SEASON } from '../data/importantDates';
 import { GraduationCap, Calendar, Clock, AlertCircle, ExternalLink, MapPin } from 'lucide-react';
 
 export default function CoachsCorner() {
@@ -28,7 +29,7 @@ export default function CoachsCorner() {
                 <div>
                   <h4 className="font-bold text-gray-900 dark:text-white">Active Dates</h4>
                   <p className="text-sm text-gray-600 dark:text-riverton-silver mt-1">
-                    Practice times are available from <span className="font-bold text-gray-900 dark:text-white">March 2nd to April 4th</span>.
+                    Practices can start <span className="font-bold text-gray-900 dark:text-white">right after tryouts have finished</span> and run until the <span className="font-bold text-gray-900 dark:text-white">start of the {SEASON} season</span>.
                   </p>
                 </div>
               </div>
@@ -52,7 +53,7 @@ export default function CoachsCorner() {
                 <div>
                   <h4 className="font-bold text-gray-900 dark:text-white">Tournament Closures</h4>
                   <p className="text-sm text-gray-600 dark:text-riverton-silver mt-1 italic">
-                    Fields will be closed <span className="font-bold">March 20th & 21st</span> and <span className="font-bold">27th & 28th</span> for a tournament.
+                    Fields will be closed when Riverton hosts their umpire training tournaments.
                   </p>
                 </div>
               </div>

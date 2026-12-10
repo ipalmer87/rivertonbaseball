@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { SEASON } from '../data/importantDates';
 import { 
   HeartHandshake, 
   Crown, 
@@ -49,7 +50,7 @@ export default function Sponsors() {
               name: "Utah Marshall's Baseball",
               logo: "/images/mgf-marshalls.png",
               website: "https://www.mgfmarshalls.com/",
-              description: "Riverton Baseball is thrilled to share an exciting partnership between Riverton Baseball and the MGF Marshalls for the upcoming 2026 season. This collaboration opens up amazing opportunities for our community, giving us exceptional access to high-level baseball and fun-filled events."
+              description: `Riverton Baseball is thrilled to share an exciting partnership between Riverton Baseball and the MGF Marshalls for the upcoming ${SEASON} season. This collaboration opens up amazing opportunities for our community, giving us exceptional access to high-level baseball and fun-filled events.`
             }
           ].map((sponsor, idx) => (
             <div key={idx} className="bg-white dark:bg-[#151515] rounded-3xl border border-gray-200 dark:border-[#2a2a2a] p-8 flex flex-col md:flex-row gap-8 items-center md:items-start group hover:border-riverton-purple/30 transition-all duration-300 shadow-sm">
