@@ -56,7 +56,7 @@ export default function Tournament() {
       location: "Riverton Fields",
       cost: "$375",
       details: "4 games, 1:20 game time. Training focus for umpires and game reps for players. WBL League Rules.",
-      link: "https://registration.teamsnap.com/form/42021",
+      link: "", // Paste the TeamSnap form link here to show the Register / Details button
     },
     {
       title: "Spring Training / Umpire Training #2",
@@ -64,31 +64,35 @@ export default function Tournament() {
       location: "Riverton Fields",
       cost: "$375",
       details: "4 games, 1:20 game time. Training focus for umpires and game reps for players. WBL League Rules.",
-      link: "https://registration.teamsnap.com/form/42030",
+      link: "", // Paste the TeamSnap form link here to show the Register / Details button
     },
     {
       title: "End of Season Tournament",
       date: dates.endOfSeasonTournament.date,
       location: "TBD",
       details: "League championship tournament for Rookie 6, PeeWee, Minors, and Majors divisions.",
+      link: "", // Paste the registration link here to show the Register / Details button
     },
     {
       title: "AAA - End of Season Tournament",
       date: dates.aaaEndOfSeasonTournament.date,
       location: "TBD",
       details: "Double Elimination tournament for our AAA Intact divisions.",
+      link: "", // Paste the registration link here to show the Register / Details button
     },
     {
       title: "Walk Off Tournament",
       date: dates.walkOffTournament.date,
       location: "TBD",
       details: "Top recreation teams play against other leagues in a competitive format.",
+      link: "", // Paste the registration link here to show the Register / Details button
     },
     {
       title: "All Star Tournament",
       date: dates.allStarTournament.date,
       location: "TBD",
       details: "Top recreation players are selected to represent Riverton against all stars from other leagues.",
+      link: "", // Paste the registration link here to show the Register / Details button
     }
   ];
 
