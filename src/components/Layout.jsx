@@ -4,18 +4,19 @@ import { Home, ClipboardList, Trophy, BookOpen, Users, MapPin, Handshake, Info, 
 import ThemeToggle from './ThemeToggle';
 import { useTheme } from '../context/ThemeContext';
 
+// Sidebar and "More" menu order: Home first, then alphabetical
 const navItems = [
   { name: 'Home', path: '/', icon: Home },
-  { name: 'Registration', path: '/registration', icon: ClipboardList },
-  { name: 'Tournaments', path: '/tournament', icon: Trophy },
-  { name: 'Rules', path: '/rules', icon: BookOpen },
-  { name: 'Divisions', path: '/divisions', icon: Users },
-  { name: 'Sponsors', path: '/sponsors', icon: Handshake },
   { name: 'AAA Central', path: '/aaacentral', icon: MapPin },
-  { name: "Coach's Corner", path: '/coachs-corner', icon: GraduationCap },
-  { name: 'Social Media', path: '/social-media', icon: Share2 },
-  { name: 'FAQ', path: '/faq', icon: HelpCircle },
   { name: 'About Us', path: '/about', icon: Info },
+  { name: "Coach's Corner", path: '/coachs-corner', icon: GraduationCap },
+  { name: 'Divisions', path: '/divisions', icon: Users },
+  { name: 'FAQ', path: '/faq', icon: HelpCircle },
+  { name: 'Registration', path: '/registration', icon: ClipboardList },
+  { name: 'Rules', path: '/rules', icon: BookOpen },
+  { name: 'Social Media', path: '/social-media', icon: Share2 },
+  { name: 'Sponsors', path: '/sponsors', icon: Handshake },
+  { name: 'Tournaments', path: '/tournament', icon: Trophy },
 ];
 
 // Pages on the phone's bottom tab bar (everything else is under "More")
