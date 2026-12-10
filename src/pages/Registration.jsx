@@ -1,11 +1,16 @@
 import { useState } from 'react';
 import { divisionForAge } from '../data/divisions';
-import { AlertCircle, CalendarClock, Users, CheckCircle2, Calculator } from 'lucide-react';
-import { dates, isTBA, gamesBeginText } from '../data/importantDates';
+import { AlertCircle, CalendarClock, Users, CheckCircle2, Calculator, ExternalLink } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { SEASON, dates, isTBA, gamesBeginText } from '../data/importantDates';
 
 // Registration for next spring opens over the summer, so July onward targets next year's season
 const today = new Date();
 const SEASON_YEAR = today.getMonth() >= 6 ? today.getFullYear() + 1 : today.getFullYear();
+
+const registrationOpens = isTBA('openRegistration') ? 'a date TBA' : dates.openRegistration.date;
+const registrationLink = dates.openRegistration.link;
+const tryoutsText = isTBA('tryouts') ? 'dates TBA' : dates.tryouts.date;
 
 export default function Registration() {
   const [birthDate, setBirthDate] = useState('');
@@ -36,29 +41,39 @@ export default function Registration() {
         <p className="text-gray-600 dark:text-riverton-silver text-lg">Join Riverton Baseball for the upcoming {SEASON_YEAR} season!</p>
       </div>
 
-      {/* Fall Ball Registration Info */}
+      {/* Spring Registration */}
       <div className="bg-white dark:bg-[#151515] border border-gray-200 dark:border-[#2a2a2a] rounded-3xl p-8 flex flex-col md:flex-row items-center gap-8 shadow-xl transition-all duration-300 group hover:border-riverton-purple/30">
         <div className="bg-riverton-purple/10 dark:bg-riverton-purple/20 p-5 rounded-2xl shrink-0 group-hover:scale-105 transition-transform duration-500">
           <Users className="w-10 h-10 text-riverton-purple" />
         </div>
         <div className="flex-1 space-y-4 text-center md:text-left">
-          <h3 className="text-2xl font-bold text-gray-900 dark:text-white uppercase tracking-tight">Fall Ball Registration</h3>
+          <h3 className="text-2xl font-bold text-gray-900 dark:text-white uppercase tracking-tight">Spring {SEASON} Registration</h3>
           <p className="text-gray-700 dark:text-riverton-silver leading-relaxed">
-            Riverton Baseball is proud to partner with Riverton City to offer a recreational Fall Ball league focused on skill-building and fun for players ages 3–8 (8-year-olds can choose this program or Riverton Baseball's own Fall Ball for ages 8 and up). Registration officially opens on <span className="text-riverton-purple font-bold">{isTBA('fallBallRegistrationCity') ? 'a date TBA' : dates.fallBallRegistrationCity.date}</span>, with a general fee of <span className="font-bold text-gray-900 dark:text-white">$55</span> that includes a full Jr. Bees uniform, hat, and two tickets to a Bees game.
+            Registration for the Spring {SEASON} recreation season opens on <span className="text-riverton-purple font-bold">{registrationOpens}</span>. Riverton Baseball has divisions for players ages 3 to 18, from Tee Ball through 16u/18u. Not sure which division your player belongs in? Use the division finder below.
           </p>
-          <p className="text-sm text-gray-500 dark:text-gray-400 italic">
-            The season runs {isTBA('fallBallSeason') ? 'in August (dates TBA)' : dates.fallBallSeason.date} at the CR Hamilton Sports Complex, featuring two evening games per week. Parents are encouraged to register early to secure a spot.
+          <p className="text-sm text-gray-500 dark:text-gray-400">
+            Fees are $125 for Tee Ball 3 through Rookie 6, $200 for PeeWee through Major, and $215 for 13U and older. A $10 late fee applies after registration closes. PeeWee and older divisions hold tryouts ({tryoutsText}), and teams are formed through a coaches' draft.
           </p>
-          <div className="pt-2">
-            <a 
-              href="https://www.rivertonutah.gov/recreation/index.php" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-riverton-purple text-white px-8 py-3 rounded-full font-bold hover:bg-purple-700 transition-all shadow-lg shadow-purple-500/20"
-            >
-              Riverton City Recreation
-              <CheckCircle2 className="w-5 h-5" />
-            </a>
+          <div className="pt-2 flex flex-col sm:flex-row items-center gap-4 justify-center md:justify-start">
+            {registrationLink ? (
+              <a
+                href={registrationLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-riverton-purple text-white px-8 py-3 rounded-full font-bold hover:bg-purple-700 transition-all shadow-lg shadow-purple-500/20"
+              >
+                Register Now
+                <ExternalLink className="w-5 h-5" />
+              </a>
+            ) : (
+              <span className="inline-flex items-center gap-2 bg-gray-100 dark:bg-[#222] text-gray-700 dark:text-gray-200 px-8 py-3 rounded-full font-bold">
+                <CalendarClock className="w-5 h-5 text-riverton-purple" />
+                Registration opens {registrationOpens}
+              </span>
+            )}
+            <Link to="/faq" className="text-sm font-semibold text-riverton-purple hover:underline">
+              Fees and refund policy
+            </Link>
           </div>
         </div>
       </div>
