@@ -1,6 +1,10 @@
 import React, { useState } from 'react';
 import { Trophy, CalendarCheck, ExternalLink, X, Info } from 'lucide-react';
 
+// GameChanger schedule and standings buttons. Set to true once the new
+// season's GameChanger widget and organization IDs are filled in below.
+const SHOW_GAMECHANGER = false;
+
 const divisionsList = [
   { 
     name: "Tee Ball 3 (Age 3)", 
@@ -82,7 +86,11 @@ export default function Divisions() {
               </div>
             </div>
 
-            {div.comp && (
+            {div.comp && !SHOW_GAMECHANGER && (
+              <p className="mt-6 text-sm text-gray-500 dark:text-gray-400 italic">Schedules and standings will be posted when the season starts.</p>
+            )}
+
+            {div.comp && SHOW_GAMECHANGER && (
               <div className="space-y-3 mt-6">
                 <button 
                   onClick={() => openSchedule(div)}

@@ -199,30 +199,34 @@ const Umpires = () => (
           title: "Learning Opportunity", 
           text: "Umpiring allows you to learn more about the rules of the sport and gain a deeper understanding of the game.",
           icon: BookOpen,
-          color: "blue"
+          iconBg: "bg-blue-500/10",
+          iconColor: "text-blue-500"
         },
         { 
           title: "Personal Growth", 
           text: "Umpiring requires good decision making skills, quick thinking, and the ability to handle difficult situations.",
           icon: TrendingUp,
-          color: "green"
+          iconBg: "bg-green-500/10",
+          iconColor: "text-green-500"
         },
         { 
           title: "Flexibility", 
           text: "You indicate the days or times you are available to work games.",
           icon: CalendarClock,
-          color: "purple"
+          iconBg: "bg-purple-500/10",
+          iconColor: "text-purple-500"
         },
         { 
           title: "Financial Gain", 
           text: "Umpires typically make $35-60 per game, depending on level and experience.",
           icon: DollarSign,
-          color: "amber"
+          iconBg: "bg-amber-500/10",
+          iconColor: "text-amber-500"
         }
       ].map((benefit, idx) => (
         <div key={idx} className="bg-white dark:bg-[#151515] p-6 rounded-2xl border border-gray-200 dark:border-[#2a2a2a] shadow-sm hover:shadow-md transition-all">
-          <div className={`w-12 h-12 rounded-xl bg-${benefit.color}-500/10 flex items-center justify-center mb-4`}>
-            <benefit.icon className={`w-6 h-6 text-${benefit.color}-500`} />
+          <div className={`w-12 h-12 rounded-xl ${benefit.iconBg} flex items-center justify-center mb-4`}>
+            <benefit.icon className={`w-6 h-6 ${benefit.iconColor}`} />
           </div>
           <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">{benefit.title}</h3>
           <p className="text-gray-600 dark:text-riverton-silver text-sm leading-relaxed">
