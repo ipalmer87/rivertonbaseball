@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 const faqs = [
   {
     question: "Rainouts",
-    answer: "The fastest possible way to learn if there is a rainout is to follow Riverton Baseball on Instagram or Facebook. Coaches will try to inform their team at the earliest convience."
+    answer: "The fastest possible way to learn if there is a rainout is to follow Riverton Baseball on Instagram or Facebook. Coaches will try to inform their team at the earliest convenience."
   },
   {
     question: "Can I install the Riverton Baseball app on my phone?",
@@ -49,7 +49,7 @@ const faqs = [
             Teams are comprised of 100% league-boundary approved players. This includes all of our traditional age divisions:
           </p>
           <ul className="list-disc pl-5 space-y-1 text-gray-600 dark:text-riverton-silver">
-            <li><strong className="text-gray-900 dark:text-white">Younger Teams</strong> (T-Ball, Quickball 4 & 5, Rookie 6): Organized directly by the Riverton Baseball Board.</li>
+            <li><strong className="text-gray-900 dark:text-white">Younger Teams</strong> (Tee Ball 3, Tee Ball 4, Coach Pitch 5, Rookie 6): Organized directly by the Riverton Baseball Board.</li>
             <li><strong className="text-gray-900 dark:text-white">Older Teams:</strong> Created through a coaches' draft following division tryouts.</li>
           </ul>
           <p className="mt-3 text-sm italic text-riverton-purple/90">
@@ -83,8 +83,9 @@ const faqs = [
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-200 dark:divide-[#2a2a2a]">
-              <tr className="hover:bg-gray-50 dark:hover:bg-[#1a1a1a]/50"><td className="py-2 px-4 text-gray-600 dark:text-gray-300">T-Ball</td><td className="py-2 px-4 font-medium text-gray-900 dark:text-white">$125</td></tr>
-              <tr className="hover:bg-gray-50 dark:hover:bg-[#1a1a1a]/50"><td className="py-2 px-4 text-gray-600 dark:text-gray-300">Coach Pitch 4-5</td><td className="py-2 px-4 font-medium text-gray-900 dark:text-white">$125</td></tr>
+              <tr className="hover:bg-gray-50 dark:hover:bg-[#1a1a1a]/50"><td className="py-2 px-4 text-gray-600 dark:text-gray-300">Tee Ball 3</td><td className="py-2 px-4 font-medium text-gray-900 dark:text-white">$125</td></tr>
+              <tr className="hover:bg-gray-50 dark:hover:bg-[#1a1a1a]/50"><td className="py-2 px-4 text-gray-600 dark:text-gray-300">Tee Ball 4</td><td className="py-2 px-4 font-medium text-gray-900 dark:text-white">$125</td></tr>
+              <tr className="hover:bg-gray-50 dark:hover:bg-[#1a1a1a]/50"><td className="py-2 px-4 text-gray-600 dark:text-gray-300">Coach Pitch 5</td><td className="py-2 px-4 font-medium text-gray-900 dark:text-white">$125</td></tr>
               <tr className="hover:bg-gray-50 dark:hover:bg-[#1a1a1a]/50"><td className="py-2 px-4 text-gray-600 dark:text-gray-300">Rookie 6</td><td className="py-2 px-4 font-medium text-gray-900 dark:text-white">$125</td></tr>
               <tr className="hover:bg-gray-50 dark:hover:bg-[#1a1a1a]/50"><td className="py-2 px-4 text-gray-600 dark:text-gray-300">PeeWee (7&8)</td><td className="py-2 px-4 font-medium text-gray-900 dark:text-white">$200</td></tr>
               <tr className="hover:bg-gray-50 dark:hover:bg-[#1a1a1a]/50"><td className="py-2 px-4 text-gray-600 dark:text-gray-300">Minor (9-10)</td><td className="py-2 px-4 font-medium text-gray-900 dark:text-white">$200</td></tr>
@@ -179,7 +180,7 @@ const faqs = [
   },
   {
     question: "Do you offer any kind of employment opportunities?",
-    answer: "Short answer: Absolutely!\nWe have the following positions available:\n- Snack Shack & Grill - Please apply online on our Snack Shack page.\n- Umpire - If you are at least 12 years old please email Mitch Wanless, our Umpire in Chief - mitch@rivertonbaseball.org."
+    answer: "Short answer: Absolutely!\nWe have the following positions available:\n- Snack Shack & Grill - Please apply online on our Snack Shack page.\n- Umpire - If you are at least 12 years old please email Mitch Wanlass, our Umpire in Chief - mitch.wanlass@rivertonbaseball.org."
   },
   {
     question: "Refund Policy",
@@ -202,7 +203,7 @@ const faqs = [
             </li>
             <li className="flex gap-2">
               <span className="text-riverton-purple font-bold">•</span>
-              <span>Appeals can be made to the Elect Board after that date.</span>
+              <span>Appeals can be made to the Riverton Baseball board after that date.</span>
             </li>
             <li className="flex gap-2 text-xs italic opacity-80">
               <span className="text-riverton-purple font-bold">•</span>
@@ -228,7 +229,7 @@ const faqs = [
             </li>
             <li className="flex gap-2">
               <span className="text-riverton-purple font-bold">•</span>
-              <span>Appeals can be made to the Elect Board after that date.</span>
+              <span>Appeals can be made to the Riverton Baseball board after that date.</span>
             </li>
             <li className="flex gap-2 text-xs italic opacity-80">
               <span className="text-riverton-purple font-bold">•</span>

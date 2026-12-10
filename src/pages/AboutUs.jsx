@@ -18,17 +18,27 @@ const BoardMemberCard = ({ member }) => {
         <h4 className="font-bold text-lg text-gray-900 dark:text-white">{member.name}</h4>
         <p className="text-riverton-purple text-sm font-semibold mb-3">{member.role}</p>
       </div>
-      <button 
-        onClick={handleCopy}
-        className="mt-2 flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors cursor-pointer text-left group"
-        title="Click to copy email"
-      >
-        {copied ? (
-          <><CheckCircle2 className="w-3.5 h-3.5 text-green-600 dark:text-green-500" /> <span className="text-green-600 dark:text-green-500 font-bold">Copied!</span></>
-        ) : (
-          <><Copy className="w-3.5 h-3.5 opacity-50 group-hover:opacity-100" /> <span className="break-all font-medium">{member.email}</span></>
-        )}
-      </button>
+      <div className="mt-2 flex items-center gap-2 text-xs">
+        <a
+          href={`mailto:${member.email}`}
+          className="flex-1 min-w-0 break-all font-medium text-gray-500 dark:text-gray-400 hover:text-riverton-purple dark:hover:text-white transition-colors"
+        >
+          {member.email}
+        </a>
+        <button
+          type="button"
+          onClick={handleCopy}
+          className="shrink-0 p-1 rounded text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors cursor-pointer"
+          title="Copy email"
+          aria-label={copied ? `Copied ${member.email}` : `Copy ${member.name}'s email`}
+        >
+          {copied ? (
+            <CheckCircle2 className="w-3.5 h-3.5 text-green-600 dark:text-green-500" />
+          ) : (
+            <Copy className="w-3.5 h-3.5" />
+          )}
+        </button>
+      </div>
     </div>
   );
 };
@@ -47,7 +57,7 @@ const Board = () => (
         { name: "Jeff Warner", role: "Rules Manager", email: "jeff.warner@rivertonbaseball.org" },
         { name: "Zach Bawden", role: "AAA Commissioner", email: "zach.bawden@rivertonbaseball.org" },
         { name: "Kelsie Bawden", role: "Social Media Manager", email: "kelsie.bawden@rivertonbaseball.org" },
-        { name: "Mitch Wanlass", role: "Umpire In Chief", email: "mitch.wanless@rivertonbaseball.org" },
+        { name: "Mitch Wanlass", role: "Umpire In Chief", email: "mitch.wanlass@rivertonbaseball.org" },
         { name: "Amber Christensen", role: "Community Partner Manager", email: "amber.christensen@rivertonbaseball.org" },
         { name: "Scott Mullins", role: "Commissioner 7-12yr", email: "scott.mullins@rivertonbaseball.org" },
         { name: "Dustin Tycksen", role: "Asst. Commissioner 7-12yr", email: "dustin.tycksen@rivertonbaseball.org" },

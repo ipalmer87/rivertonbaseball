@@ -35,7 +35,7 @@ export const dates = {
   fallBallRegistrationCity: {
     title: "Fall Ball Registration (Riverton City)",
     date: "TBA",
-    desc: "For all children ages 7 and under",
+    desc: "Ages 3–8 (8-year-olds can choose either program)",
     showOnHome: true,
   },
   openingWeek: {
@@ -65,7 +65,7 @@ export const dates = {
   fallBallRegistrationRiverton: {
     title: "Fall Ball Registration (Riverton Baseball)",
     date: "TBA",
-    desc: "For all children ages 8+",
+    desc: "Ages 8 and up (8-year-olds can choose either program)",
     showOnHome: true,
   },
   aaaEndOfSeasonTournament: {
