@@ -470,6 +470,20 @@ Coaches are allowed on the field for machine pitch and developmental games ONLY.
   }
 ];
 
+// Columns of the Division Matrix, in order
+const matrixColumns = [
+  { key: 'bases', label: 'Bases' },
+  { key: 'mound', label: 'Mound' },
+  { key: 'innings', label: 'Innings' },
+  { key: 'runs', label: 'Runs' },
+  { key: 'drop3', label: 'Drop 3rd' },
+  { key: 'lead', label: 'Lead Offs' },
+  { key: 'balks', label: 'Balks' },
+  { key: 'slash', label: 'Slash' },
+  { key: 'speedUp', label: 'Speed Up' },
+  { key: 'metal', label: 'Metal Cleats' },
+];
+
 const quickRefData = [
   { division: "PeeWee", bases: "60'", mound: "42'", innings: "6", runs: "6", drop3: false, lead: false, balks: false, slash: false, speedUp: "C ONLY", metal: false },
   { division: "Minor", bases: "60'", mound: "46'", innings: "6", runs: "6", drop3: false, lead: false, balks: false, slash: false, speedUp: "C ONLY", metal: false },
@@ -627,44 +641,52 @@ export default function Rules() {
               title: "Division Matrix",
               content: "A quick reference matrix for all Riverton Baseball divisions including field dimensions, base paths, run limits, and more.",
               component: (
-                <div className="overflow-x-auto border border-gray-200 dark:border-[#2a2a2a] rounded-xl bg-white dark:bg-[#151515] mt-4 shadow-sm">
+                <div className="mt-4">
                   {filteredQuickRef.length > 0 ? (
-                    <table className="w-full text-left border-collapse whitespace-nowrap">
-                      <thead>
-                        <tr className="bg-gray-50 dark:bg-[#111] border-b border-gray-200 dark:border-[#2a2a2a]">
-                          <th className="py-4 px-4 font-bold text-gray-900 dark:text-white text-center border-r border-gray-200 dark:border-[#2a2a2a]">Division</th>
-                          <th className="py-4 px-3 font-bold text-gray-500 dark:text-gray-400 text-center">Bases</th>
-                          <th className="py-4 px-3 font-bold text-gray-500 dark:text-gray-400 text-center">Mound</th>
-                          <th className="py-4 px-3 font-bold text-gray-500 dark:text-gray-400 text-center">Innings</th>
-                          <th className="py-4 px-3 font-bold text-gray-500 dark:text-gray-400 text-center">Runs</th>
-                          <th className="py-4 px-3 font-bold text-gray-500 dark:text-gray-400 text-center">Drop 3rd</th>
-                          <th className="py-4 px-3 font-bold text-gray-500 dark:text-gray-400 text-center">Lead Offs</th>
-                          <th className="py-4 px-3 font-bold text-gray-500 dark:text-gray-400 text-center">Balks</th>
-                          <th className="py-4 px-3 font-bold text-gray-500 dark:text-gray-400 text-center">Slash</th>
-                          <th className="py-4 px-3 font-bold text-gray-500 dark:text-gray-400 text-center">Speed Up</th>
-                          <th className="py-4 px-3 font-bold text-gray-500 dark:text-gray-400 text-center">Metal Cleats</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-gray-200 dark:divide-[#2a2a2a]">
+                    <>
+                      {/* Desktop and tablet: one table that fits the width, no sideways scrolling */}
+                      <div className="hidden lg:block border border-gray-200 dark:border-[#2a2a2a] rounded-xl bg-white dark:bg-[#151515] shadow-sm overflow-hidden">
+                        <table className="w-full table-fixed text-center border-collapse text-sm">
+                          <thead>
+                            <tr className="bg-gray-50 dark:bg-[#111] border-b border-gray-200 dark:border-[#2a2a2a]">
+                              <th className="w-[11%] py-3 px-1 font-bold text-gray-900 dark:text-white border-r border-gray-200 dark:border-[#2a2a2a]">Division</th>
+                              {matrixColumns.map((col) => (
+                                <th key={col.key} className="py-3 px-1 font-bold text-gray-500 dark:text-gray-400 leading-tight align-middle">{col.label}</th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-gray-200 dark:divide-[#2a2a2a]">
+                            {filteredQuickRef.map((row, idx) => (
+                              <tr key={idx} className="hover:bg-gray-50 dark:hover:bg-[#1a1a1a]/50 transition-colors">
+                                <td className="py-3 px-1 font-bold text-gray-900 dark:text-white border-r border-gray-200 dark:border-[#2a2a2a] bg-riverton-purple/5 dark:bg-riverton-purple/10">{row.division}</td>
+                                {matrixColumns.map((col) => (
+                                  <td key={col.key} className="py-3 px-1 text-gray-600 dark:text-gray-300 whitespace-nowrap"><RenderCheckX value={row[col.key]} /></td>
+                                ))}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+
+                      {/* Phones: one card per division */}
+                      <div className="lg:hidden grid gap-4">
                         {filteredQuickRef.map((row, idx) => (
-                          <tr key={idx} className="hover:bg-gray-50 dark:hover:bg-[#1a1a1a]/50 transition-colors">
-                            <td className="py-3 px-4 font-bold text-gray-900 dark:text-white text-center border-r border-gray-200 dark:border-[#2a2a2a] bg-riverton-purple/5 dark:bg-riverton-purple/10">{row.division}</td>
-                            <td className="py-3 px-3 text-center text-gray-600 dark:text-gray-300"><RenderCheckX value={row.bases} /></td>
-                            <td className="py-3 px-3 text-center text-gray-600 dark:text-gray-300"><RenderCheckX value={row.mound} /></td>
-                            <td className="py-3 px-3 text-center text-gray-600 dark:text-gray-300"><RenderCheckX value={row.innings} /></td>
-                            <td className="py-3 px-3 text-center text-gray-600 dark:text-gray-300"><RenderCheckX value={row.runs} /></td>
-                            <td className="py-3 px-3 text-center text-gray-600 dark:text-gray-300"><RenderCheckX value={row.drop3} /></td>
-                            <td className="py-3 px-3 text-center text-gray-600 dark:text-gray-300"><RenderCheckX value={row.lead} /></td>
-                            <td className="py-3 px-3 text-center text-gray-600 dark:text-gray-300"><RenderCheckX value={row.balks} /></td>
-                            <td className="py-3 px-3 text-center text-gray-600 dark:text-gray-300"><RenderCheckX value={row.slash} /></td>
-                            <td className="py-3 px-3 text-center text-gray-600 dark:text-gray-300"><RenderCheckX value={row.speedUp} /></td>
-                            <td className="py-3 px-3 text-center text-gray-600 dark:text-gray-300"><RenderCheckX value={row.metal} /></td>
-                          </tr>
+                          <div key={idx} className="border border-gray-200 dark:border-[#2a2a2a] rounded-xl bg-white dark:bg-[#151515] shadow-sm overflow-hidden">
+                            <div className="px-4 py-2 font-bold text-gray-900 dark:text-white bg-riverton-purple/5 dark:bg-riverton-purple/10 border-b border-gray-200 dark:border-[#2a2a2a]">{row.division}</div>
+                            <dl className="grid grid-cols-2 gap-x-4 gap-y-2 px-4 py-3 text-sm">
+                              {matrixColumns.map((col) => (
+                                <div key={col.key} className="flex items-center justify-between gap-2">
+                                  <dt className="text-gray-500 dark:text-gray-400">{col.label}</dt>
+                                  <dd className="font-medium text-gray-900 dark:text-white"><RenderCheckX value={row[col.key]} /></dd>
+                                </div>
+                              ))}
+                            </dl>
+                          </div>
                         ))}
-                      </tbody>
-                    </table>
+                      </div>
+                    </>
                   ) : (
-                    <div className="text-center text-gray-400 py-12">No quick reference data matching your search.</div>
+                    <div className="text-center text-gray-400 py-12 border border-gray-200 dark:border-[#2a2a2a] rounded-xl">No quick reference data matching your search.</div>
                   )}
                 </div>
               )
