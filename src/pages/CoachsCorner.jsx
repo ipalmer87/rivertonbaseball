@@ -28,7 +28,7 @@ export default function CoachsCorner() {
                 <div>
                   <h4 className="font-bold text-gray-900 dark:text-white">Active Dates</h4>
                   <p className="text-sm text-gray-600 dark:text-riverton-silver mt-1">
-                    Practices can start <span className="font-bold text-gray-900 dark:text-white">right after tryouts have finished</span> and run until the <span className="font-bold text-gray-900 dark:text-white">start of the season</span>.
+                    Practices can start <span className="font-bold text-gray-900 dark:text-white">right after tryouts have finished</span> and run until the <span className="font-bold text-gray-900 dark:text-white">start of the 2027 season</span>.
                   </p>
                 </div>
               </div>
