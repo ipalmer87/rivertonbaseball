@@ -91,8 +91,8 @@ const faqs = [
               <tr className="hover:bg-gray-50 dark:hover:bg-[#1a1a1a]/50"><td className="py-2 px-4 text-gray-600 dark:text-gray-300">Minor (9-10)</td><td className="py-2 px-4 font-medium text-gray-900 dark:text-white">$200</td></tr>
               <tr className="hover:bg-gray-50 dark:hover:bg-[#1a1a1a]/50"><td className="py-2 px-4 text-gray-600 dark:text-gray-300">Major (11-12)</td><td className="py-2 px-4 font-medium text-gray-900 dark:text-white">$200</td></tr>
               <tr className="hover:bg-gray-50 dark:hover:bg-[#1a1a1a]/50"><td className="py-2 px-4 text-gray-600 dark:text-gray-300">13U</td><td className="py-2 px-4 font-medium text-gray-900 dark:text-white">$215</td></tr>
-              <tr className="hover:bg-gray-50 dark:hover:bg-[#1a1a1a]/50"><td className="py-2 px-4 text-gray-600 dark:text-gray-300">14/15</td><td className="py-2 px-4 font-medium text-gray-900 dark:text-white">$215</td></tr>
-              <tr className="hover:bg-gray-50 dark:hover:bg-[#1a1a1a]/50"><td className="py-2 px-4 text-gray-600 dark:text-gray-300">16/18</td><td className="py-2 px-4 font-medium text-gray-900 dark:text-white">$215</td></tr>
+              <tr className="hover:bg-gray-50 dark:hover:bg-[#1a1a1a]/50"><td className="py-2 px-4 text-gray-600 dark:text-gray-300">14u/15u</td><td className="py-2 px-4 font-medium text-gray-900 dark:text-white">$215</td></tr>
+              <tr className="hover:bg-gray-50 dark:hover:bg-[#1a1a1a]/50"><td className="py-2 px-4 text-gray-600 dark:text-gray-300">16u/18u</td><td className="py-2 px-4 font-medium text-gray-900 dark:text-white">$215</td></tr>
             </tbody>
           </table>
         </div>
@@ -139,7 +139,7 @@ const faqs = [
           <span className="text-riverton-purple mr-3 text-xl leading-none">•</span>
           <div>
             <strong className="text-gray-900 dark:text-white text-base">Awards & Trophies</strong>
-            <p className="text-sm text-gray-600 dark:text-riverton-silver">Participation trophies for younger divisions (T-Ball, Rookie 5 & 6), and 1st place awards for older drafted divisions.</p>
+            <p className="text-sm text-gray-600 dark:text-riverton-silver">Participation trophies for younger divisions (Tee Ball, Rookie 5 & 6), and 1st place awards for older drafted divisions.</p>
           </div>
         </li>
       </ul>

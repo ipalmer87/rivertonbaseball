@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { divisionForAge } from '../data/divisions';
 import { AlertCircle, CalendarClock, Users, CheckCircle2, Calculator } from 'lucide-react';
 import { dates, isTBA, gamesBeginText } from '../data/importantDates';
 
@@ -17,17 +18,12 @@ export default function Registration() {
     // If born in May or later, they haven't had their birthday by cutoff date
     const baseballAge = SEASON_YEAR - year - (month >= 5 ? 1 : 0);
 
-    if (baseballAge >= 16 && baseballAge <= 18) return { name: "16-18", ageGroup: "16-18" };
-    if (baseballAge >= 14 && baseballAge <= 15) return { name: "14-15", ageGroup: "14-15" };
-    if (baseballAge === 13) return { name: "13U", ageGroup: "13" };
-    if (baseballAge >= 11 && baseballAge <= 12) return { name: "Majors", ageGroup: "11-12" };
-    if (baseballAge >= 9 && baseballAge <= 10) return { name: "Minors", ageGroup: "9-10" };
-    if (baseballAge >= 7 && baseballAge <= 8) return { name: "PeeWee", ageGroup: "7-8" };
-    if (baseballAge === 6) return { name: "Rookie 6", ageGroup: "6" };
-    if (baseballAge === 5) return { name: "Coach Pitch 5", ageGroup: "5" };
-    if (baseballAge === 4) return { name: "Tee Ball 4", ageGroup: "4" };
-    if (baseballAge === 3) return { name: "Tee Ball 3", ageGroup: "3" };
-    
+    const division = divisionForAge(baseballAge);
+    if (division) {
+      const ageGroup = division.minAge === division.maxAge ? `${division.minAge}` : `${division.minAge}-${division.maxAge}`;
+      return { name: division.name, ageGroup };
+    }
+
     return { name: "Not Eligible", error: "Player age is outside of standard divisions (3-18)" };
   };
 

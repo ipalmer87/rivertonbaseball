@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { divisionName } from '../data/divisions';
 import { Link } from 'react-router-dom';
 import { Search, ChevronDown, ChevronUp, BookOpen, Shield, ShieldCheck, Table, Check, X, Calculator, CheckSquare } from 'lucide-react';
 import PitchingCalculator from './PitchingCalculator';
@@ -55,14 +56,14 @@ Penalty: the umpire shall warn the offender unless the offense is judged to be m
           </thead>
           <tbody className="divide-y divide-gray-200 dark:divide-[#2a2a2a]">
             {[
-              { div: "T-Ball, Coach Pitch", limit: "No Score Is Kept" },
+              { div: "Tee Ball, Coach Pitch", limit: "No Score Is Kept" },
               { div: "Rookie 6", limit: "6 Runs" },
               { div: "PeeWee", limit: "6 Runs" },
               { div: "Minors", limit: "6 Runs" },
               { div: "Majors", limit: "7 Runs" },
               { div: "13U", limit: "7 Runs" },
-              { div: "14/15", limit: "7 Runs" },
-              { div: "16/18", limit: "No Limit" }
+              { div: "14u/15u", limit: "7 Runs" },
+              { div: "16u/18u", limit: "No Limit" }
             ].map((row, idx) => (
               <tr key={idx} className="hover:bg-gray-50 dark:hover:bg-[#1a1a1a]/50 transition-colors">
                 <td className="py-2 px-4 font-bold text-gray-900 dark:text-white border-r border-gray-200 dark:border-[#2a2a2a] bg-riverton-purple/5 dark:bg-riverton-purple/10">{row.div}</td>
@@ -129,8 +130,8 @@ This rule is in place to prioritize player safety and maintain fair play for all
               { div: "Minor", max: "65", r0: "1-29", r1: "30-45", r2: "46+" },
               { div: "Major", max: "75", r0: "1-34", r1: "35-55", r2: "56+" },
               { div: "13U", max: "80", r0: "1-44", r1: "45-59", r2: "60+" },
-              { div: "14/15", max: "95", r0: "1-49", r1: "50-65", r2: "66+" },
-              { div: "16/18", max: "95", r0: "1-49", r1: "50-65", r2: "66+" }
+              { div: "14u/15u", max: "95", r0: "1-49", r1: "50-65", r2: "66+" },
+              { div: "16u/18u", max: "95", r0: "1-49", r1: "50-65", r2: "66+" }
             ].map((row, idx) => (
               <tr key={idx} className="hover:bg-gray-50 dark:hover:bg-[#1a1a1a]/50 transition-colors">
                 <td className="py-2 px-4 font-bold text-gray-900 dark:text-white text-left border-r border-gray-200 dark:border-[#2a2a2a] bg-riverton-purple/5 dark:bg-riverton-purple/10">{row.div}</td>
@@ -160,15 +161,15 @@ This rule is in place to prioritize player safety and maintain fair play for all
           </thead>
           <tbody className="divide-y divide-gray-200 dark:divide-[#2a2a2a]">
             {[
-              { div: "T-Ball - 3", base: "55'", pitch: "N/A" },
+              { div: "Tee Ball - 3", base: "55'", pitch: "N/A" },
               { div: "T- Ball or Coach Pitch - 4/5", base: "55'", pitch: "N/A" },
               { div: "Rookie 6", base: "55'/60'", pitch: "40'" },
               { div: "PeeWee – 7/8", base: "60'", pitch: "42'" },
               { div: "Minor – 9/10", base: "60'", pitch: "46'" },
               { div: "Major – 11/12", base: "70'", pitch: "50'" },
               { div: "13U", base: "80'", pitch: "54'" },
-              { div: "14/15", base: "90'", pitch: "60' 6\"" },
-              { div: "16/18", base: "90'", pitch: "60' 6\"" }
+              { div: "14u/15u", base: "90'", pitch: "60' 6\"" },
+              { div: "16u/18u", base: "90'", pitch: "60' 6\"" }
             ].map((row, idx) => (
               <tr key={idx} className="hover:bg-gray-50 dark:hover:bg-[#1a1a1a]/50 transition-colors">
                 <td className="py-2 px-4 font-bold text-gray-900 dark:text-white text-left border-r border-gray-200 dark:border-[#2a2a2a] bg-riverton-purple/5 dark:bg-riverton-purple/10">{row.div}</td>
@@ -241,15 +242,15 @@ Ruling: Delayed dead ball. The umpire awards bases to the affected runner(s) bas
               </thead>
               <tbody className="divide-y divide-gray-200 dark:divide-[#2a2a2a]">
                 {[
-                  { div: "T-Ball - 3", stamp: "USA BASEBALL", drop: "N/A" },
+                  { div: "Tee Ball - 3", stamp: "USA BASEBALL", drop: "N/A" },
                   { div: "T- Ball or Coach Pitch - 4/5", stamp: "USA BASEBALL", drop: "N/A" },
                   { div: "Rookie 6", stamp: "USA BASEBALL / USSSA", drop: "No Max" },
                   { div: "PeeWee – 7/8", stamp: "USA BASEBALL / USSSA", drop: "No Max" },
                   { div: "Minor – 9/10", stamp: "USA BASEBALL / USSSA", drop: "No Max" },
                   { div: "Major – 11/12", stamp: "USA BASEBALL / USSSA", drop: "No Max" },
                   { div: "13U", stamp: "USA BASEBALL / USSSA", drop: "-8" },
-                  { div: "14/15", stamp: "BBCOR", drop: "-3" },
-                  { div: "16/18", stamp: "BBCOR", drop: "-3" }
+                  { div: "14u/15u", stamp: "BBCOR", drop: "-3" },
+                  { div: "16u/18u", stamp: "BBCOR", drop: "-3" }
                 ].map((row, idx) => (
                   <tr key={idx} className="hover:bg-gray-50 dark:hover:bg-[#1a1a1a]/50 transition-colors">
                     <td className="py-2 px-4 font-bold text-gray-900 dark:text-white text-left border-r border-gray-200 dark:border-[#2a2a2a] bg-riverton-purple/5 dark:bg-riverton-purple/10">{row.div}</td>
@@ -316,23 +317,23 @@ Ruling: Delayed dead ball. The umpire awards bases to the affected runner(s) bas
 
 const divisionRules = [
   {
-    title: "T-Ball 3",
+    title: divisionName("teeBall3"),
     content: "1. Players must be 3 years old on or before April 30th of the current season.\n2. No score will be kept.\n3. Every kid should wear a helmet when batting.\n4. One kid with a bat in his hands at a time.\n5. Try to place players in traditional fielding positions.\n6. Every kid on each team hits – no outs are tracked.\n7. A batter will always hit off a tee. If the batter doesn't put the ball in play after 5 swings, have them drop the bat and run to 1st base on their 5th swing.\n8. Try to get in two innings at a minimum."
   },
   {
-    title: "T-Ball 4",
+    title: divisionName("teeBall4"),
     content: "1. Players must be 4 years old on or before April 30th of the current season.\n2. No score will be kept.\n3. Every kid should wear a helmet when batting.\n4. One kid with a bat in his hands at a time.\n5. Try to place players in traditional fielding positions.\n6. Every kid on each team hits – no outs are tracked.\n7. Players should use a tee for the first 6 games. After that, coach pitch is allowed and encouraged. After 5 unsuccessful swings with coach pitch, the coach should bring out the tee and let the batter hit off the tee and then run to 1st base.\n8. Try to get in two innings at a minimum."
   },
   {
-    title: "Coach Pitch 5",
+    title: divisionName("coachPitch5"),
     content: "1. Players must be 4 or 5 years old on or before April 30th of the current season.\n2. No score will be kept.\n3. Every kid should wear a helmet when batting.\n4. One kid with a bat in his hands at a time.\n5. Try to place players in traditional fielding positions.\n6. Every kid on each team hits – no outs are tracked.\n7. Coaches pitch to the players from 30-40' away. After 5 unsuccessful swings, the coach should bring out the tee and let the player hit off the tee.\n8. Try to get in two innings at a minimum."
   },
   {
-    title: "Rookie 6",
+    title: divisionName("rookie6"),
     content: "1. Players must be 5 or 6 years old on or before April 30th of the current season.\n2. The Riverton Baseball Board shall assign players to their respective teams.\n3. Teams are responsible for keeping score throughout the game and should reconcile any discrepancies as the game progresses.\n4. Standings will determine the seeding in the end of year tournament.\n5. Teams are encouraged to use a coach or a parent to umpire the game.\n6. Games will start as long as each team has a minimum of 7 players. When additional players arrive, they will be added to the end of the batting order.\n7. All players will play the field. The six infield positions will have one player per position. The remaining players will be positioned in the outfield no closer than 15 feet behind the bases.\n8. The pitching machine will be set at approximately 40 feet and at a speed between 30-35 mph.\n9. Each batter will receive a maximum of six pitches. Walks are not permitted. If the batter fails to record a hit within those six pitches, it is recorded as a strikeout. If the sixth pitch results in a foul ball, the batter will receive an additional pitch.\n10. If a ball is hit to the outfield, runners may advance until the ball is returned to the infield.\n11. No stealing bases in any situation including past balls or overthrows.\n12. Limit of 6 runs per half inning.\n13. Every player will have an at-bat each inning.\n14. No new inning after 1 hour 20 minutes.\n15. No more than 5 total coaches on the field at one time: 2 defensive, 1 pitching, 2 base coaches.\n16. Any game that has played 3 full innings or 60 minutes will be considered a complete game."
   },
   {
-    title: "PeeWee 7-8",
+    title: divisionName("peeWee"),
     content: `**Rosters & Lineups**
 1. Players must be 7 or 8 years old on or before April 30th of the current season. A player may play up one division with league approval.
 2. A player may only be on one Riverton Baseball roster and cannot roster with any other league (including AAA, tournament, or travel teams).
@@ -385,7 +386,7 @@ Coaches are allowed on the field for machine pitch and developmental games ONLY.
 - **Coaching**: Intended for real-time coaching. Coaches should be active on the field prioritizing skill development and fundamental instruction.`
   },
   {
-    title: "Minor (9-10)",
+    title: divisionName("minor"),
     content: `1. Players must be 9 or 10 years old on or before April 30th.
 2. Teams are formed through tryouts and draft.
 3. Players may only be on one Riverton Baseball roster.
@@ -403,7 +404,7 @@ Coaches are allowed on the field for machine pitch and developmental games ONLY.
 15. Only bats with USA or USSSA stamp will be allowed.`
   },
   {
-    title: "Major (11-12)",
+    title: divisionName("major"),
     content: `1. Players must be 11 or 12 years old on or before April 30th.
 2. Teams are formed through tryouts and draft.
 3. Players may only be on one Riverton Baseball roster.
@@ -421,7 +422,7 @@ Coaches are allowed on the field for machine pitch and developmental games ONLY.
 15. Only bats with USA or USSSA stamp will be allowed.`
   },
   {
-    title: "13U",
+    title: divisionName("u13"),
     content: `1. Players must be 12 or 13 years old on or before April 30th.
 2. Teams are formed through tryouts and draft.
 3. Players may only be on one Riverton Baseball roster.
@@ -438,7 +439,7 @@ Coaches are allowed on the field for machine pitch and developmental games ONLY.
 14. Games can end in ties.`
   },
   {
-    title: "14/15",
+    title: divisionName("u14u15"),
     content: `1. Players must be 13, 14 or 15 years old on or before April 30th.
 2. Teams are formed through tryouts and draft.
 3. Players may only be on one Riverton Baseball roster. Not allowed to roster in High School (Varsity/Sub-Varsity).
@@ -454,7 +455,7 @@ Coaches are allowed on the field for machine pitch and developmental games ONLY.
 13. Runners are allowed to lead off. Dropped 3rd strike rule is in play. Balks will be called.`
   },
   {
-    title: "16/18",
+    title: divisionName("u16u18"),
     content: `1. Players must be 15, 16, 17 or 18 years old on or before April 30th.
 2. Players may only be on one Riverton Baseball roster. Not allowed to roster in High School.
 3. **Metal cleats are allowed**, BUT NOT on any temporary pitching mound.
@@ -489,8 +490,8 @@ const quickRefData = [
   { division: "Minor", bases: "60'", mound: "46'", innings: "6", runs: "6", drop3: false, lead: false, balks: false, slash: false, speedUp: "C ONLY", metal: false },
   { division: "Major", bases: "70'", mound: "50'", innings: "6", runs: "7", drop3: true, lead: true, balks: true, slash: false, speedUp: "C ONLY", metal: false },
   { division: "13U", bases: "80'", mound: "54'", innings: "7", runs: "7", drop3: true, lead: true, balks: true, slash: true, speedUp: "P & C", metal: true },
-  { division: "15U", bases: "90'", mound: "60' 6\"", innings: "7", runs: "7", drop3: true, lead: true, balks: true, slash: true, speedUp: "P & C", metal: true },
-  { division: "18U", bases: "90'", mound: "60' 6\"", innings: "7", runs: false, drop3: true, lead: true, balks: true, slash: true, speedUp: "P & C", metal: true }
+  { division: "14u/15u", bases: "90'", mound: "60' 6\"", innings: "7", runs: "7", drop3: true, lead: true, balks: true, slash: true, speedUp: "P & C", metal: true },
+  { division: "16u/18u", bases: "90'", mound: "60' 6\"", innings: "7", runs: false, drop3: true, lead: true, balks: true, slash: true, speedUp: "P & C", metal: true }
 ];
 
 const RenderCheckX = ({ value }) => {
