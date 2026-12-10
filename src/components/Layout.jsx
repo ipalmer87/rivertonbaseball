@@ -18,6 +18,10 @@ const navItems = [
   { name: 'About Us', path: '/about', icon: Info },
 ];
 
+// Pages on the phone's bottom tab bar (everything else is under "More")
+const mobileTabPaths = ['/', '/rules', '/faq', '/divisions'];
+const mobileTabs = mobileTabPaths.map((path) => navItems.find((item) => item.path === path));
+
 // Names for sub-pages, used in the breadcrumb and the browser tab title
 const subPageNames = {
   '/about/umpires': 'Umpires',
@@ -170,7 +174,7 @@ export default function Layout({ children }) {
         {/* Mobile Bottom Navigation */}
         <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/90 dark:bg-[#1a1a1a]/90 backdrop-blur-lg border-t border-gray-200 dark:border-[#2a2a2a] transition-colors duration-300">
           <div className="flex justify-around items-center h-16 px-4">
-            {navItems.slice(0, 5).map((item) => {
+            {mobileTabs.map((item) => {
               const Icon = item.icon;
               const isActive = isActivePath(location.pathname, item.path);
               return (
