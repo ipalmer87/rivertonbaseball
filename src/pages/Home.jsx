@@ -3,16 +3,16 @@ import { Link } from 'react-router-dom';
 
 const specialEvents = [
   { date: "1/1/2027", title: "Open Registration", desc: "For Spring Season (Rec League)" },
-  { date: "2/28/2026 or 3/07/2026", title: "Tryouts", desc: "Weather depending" },
-  { date: "4/01/2026", title: "Fall Ball Registration (Riverton City)", desc: "For all children ages 7 and under" },
-  { date: "4/06/2026", title: "Opening Week", desc: "Opening Week of Games" },
-  { date: "4/11/2026", title: "Opening Day", desc: "Official Opening Day Ceremonies" },
-  { date: "4/11/2026", title: "Picture Day", desc: "Riverton Baseball Team and Individual picture day" },
-  { date: "5/30/2026 - 6/9/2026", title: "Riverton End of Season Tournament", desc: "Divisions: Rookie 6, PeeWee, Minors, Majors (dates may change)" },
-  { date: "6/02/2026", title: "Fall Ball Registration (Riverton Baseball)", desc: "For all children ages 8+" },
-  { date: "6/9/2026 - 6/19/2026", title: "AAA End of Season Tournament", desc: "6/9-6/12 & 6/16-6/19. Double Elimination (dates may change)" },
-  { date: "6/12/2026 - 6/16/2026", title: "Walk Off Tournament", desc: "Top recreation teams play other leagues (dates may change)" },
-  { date: "6/23/2026 - 6/28/2026", title: "All Star Tournament", desc: "Top recreation players are selected and play all stars from other leagues (dates may change)" }
+  { date: "2/27/2027 or 3/06/2027", title: "Tryouts", desc: "Weather depending" },
+  { date: "TBA", title: "Fall Ball Registration (Riverton City)", desc: "For all children ages 7 and under" },
+  { date: "TBA", title: "Opening Week", desc: "Opening Week of Games" },
+  { date: "TBA", title: "Opening Day", desc: "Official Opening Day Ceremonies" },
+  { date: "TBA", title: "Picture Day", desc: "Riverton Baseball Team and Individual picture day" },
+  { date: "TBA", title: "Riverton End of Season Tournament", desc: "Divisions: Rookie 6, PeeWee, Minors, Majors (dates may change)" },
+  { date: "TBA", title: "Fall Ball Registration (Riverton Baseball)", desc: "For all children ages 8+" },
+  { date: "TBA", title: "AAA End of Season Tournament", desc: "Double Elimination (dates may change)" },
+  { date: "TBA", title: "Walk Off Tournament", desc: "Top recreation teams play other leagues (dates may change)" },
+  { date: "TBA", title: "All Star Tournament", desc: "Top recreation players are selected and play all stars from other leagues (dates may change)" }
 ];
 
 const sponsors = [
@@ -104,8 +104,8 @@ export default function Home() {
             </h2>
             <div className="bg-white dark:bg-[#151515] rounded-2xl border border-gray-200 dark:border-[#2a2a2a] p-6 shadow-sm">
               <div className="border-l-4 border-riverton-purple pl-4 py-2">
-                <h3 className="text-lg font-bold text-gray-900 dark:text-white">2026 Season Schedule</h3>
-                <p className="text-gray-600 dark:text-riverton-silver mt-2">Season Schedule and Games will be available Mid-March. You can plan on two games per week between Monday and Saturday. Practices will be organized by the individual teams. Games will begin the week of April 6th and run through the end of June.</p>
+                <h3 className="text-lg font-bold text-gray-900 dark:text-white">2027 Season Schedule</h3>
+                <p className="text-gray-600 dark:text-riverton-silver mt-2">Season Schedule and Games will be available Mid-March. You can plan on two games per week between Monday and Saturday. Practices will be organized by the individual teams. Games will begin in early April (exact date TBA) and run through the end of June.</p>
               </div>
             </div>
           </div>
@@ -187,7 +187,7 @@ export default function Home() {
             <div className="p-6 relative z-10 space-y-6">
               <div className="flex items-center gap-3 mb-2">
                 <CalendarDays className="w-6 h-6 text-riverton-purple" />
-                <h3 className="text-lg font-bold text-gray-900 dark:text-white uppercase tracking-wider">2026 Season</h3>
+                <h3 className="text-lg font-bold text-gray-900 dark:text-white uppercase tracking-wider">2027 Season</h3>
               </div>
 
               <div className="space-y-5">
