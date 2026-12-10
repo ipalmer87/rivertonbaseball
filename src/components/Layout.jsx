@@ -63,8 +63,8 @@ export default function Layout({ children }) {
   }, [mobileMenuOpen]);
 
   const logoSrc = theme === 'dark' 
-    ? '/images/RivertonBaseballDark.png' 
-    : '/images/RivertonBaseball.png';
+    ? '/images/RivertonBaseballDark.webp' 
+    : '/images/RivertonBaseball.webp';
 
   return (
     <div className="flex flex-col md:flex-row min-h-screen w-full bg-white dark:bg-riverton-black text-gray-900 dark:text-white selection:bg-riverton-purple selection:text-white transition-colors duration-300">

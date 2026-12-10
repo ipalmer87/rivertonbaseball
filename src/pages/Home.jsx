@@ -16,7 +16,7 @@ const sponsors = [
   },
   {
     name: "Utah Marshall's Baseball",
-    logo: "/images/mgf-marshalls.png",
+    logo: "/images/mgf-marshalls.webp",
     url: "https://www.mgfmarshalls.com/"
   }
 ];

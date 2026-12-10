@@ -48,7 +48,7 @@ export default function Sponsors() {
             },
             {
               name: "Utah Marshall's Baseball",
-              logo: "/images/mgf-marshalls.png",
+              logo: "/images/mgf-marshalls.webp",
               website: "https://www.mgfmarshalls.com/",
               description: `Riverton Baseball is thrilled to share an exciting partnership between Riverton Baseball and the MGF Marshalls for the upcoming ${SEASON} season. This collaboration opens up amazing opportunities for our community, giving us exceptional access to high-level baseball and fun-filled events.`
             }
