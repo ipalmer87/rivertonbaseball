@@ -3,6 +3,7 @@
 //
 // - SEASON is the season year shown in headings across the site.
 // - For any date you don't know yet, use "TBA".
+// - Entries are listed in date order; keep them that way.
 // - showOnHome: true lists the date in the Home page's "Special Dates"
 //   panel, in the order it appears below.
 // ============================================================
@@ -12,7 +13,7 @@ export const SEASON = "2027";
 export const dates = {
   openRegistration: {
     title: "Open Registration",
-    date: "1/1/2027",
+    date: "1/1/2027 at 10 AM",
     desc: "For Spring Season (Rec League)",
     showOnHome: true,
     // Paste the TeamSnap spring registration form link here. Until then the
@@ -21,71 +22,73 @@ export const dates = {
   },
   tryouts: {
     title: "Tryouts",
-    date: "2/27/2027 or 3/06/2027",
+    date: "TBA",
     desc: "Weather depending",
     showOnHome: true,
   },
   umpireTraining1: {
     title: "Spring Training / Umpire Training #1",
-    date: "TBA",
-    showOnHome: false,
+    date: "3/12 – 3/13/2027",
+    desc: "Umpire training tournament at Riverton Fields",
+    showOnHome: true,
   },
   umpireTraining2: {
     title: "Spring Training / Umpire Training #2",
-    date: "TBA",
-    showOnHome: false,
+    date: "3/19 – 3/20/2027",
+    desc: "Umpire training tournament at Riverton Fields",
+    showOnHome: true,
   },
   fallBallRegistrationCity: {
     title: "Fall Ball Registration (Riverton City)",
-    date: "TBA",
+    date: "4/1/2027",
     desc: "Ages 3–8 (8-year-olds can choose either program)",
     showOnHome: true,
   },
   openingWeek: {
-    title: "Opening Week",
-    date: "TBA",
-    desc: "Opening Week of Games",
+    title: "Games Begin",
+    date: "4/5/2027",
+    desc: "First week of regular season games",
     showOnHome: true,
   },
   openingDay: {
-    title: "Opening Day",
-    date: "TBA",
+    title: "Opening Day Celebration",
+    date: "4/10/2027",
     desc: "Official Opening Day Ceremonies",
     showOnHome: true,
   },
   pictureDay: {
     title: "Picture Day",
-    date: "TBA",
+    date: "4/10/2027",
     desc: "Riverton Baseball Team and Individual picture day",
-    showOnHome: true,
-  },
-  endOfSeasonTournament: {
-    title: "Riverton End of Season Tournament",
-    date: "TBA",
-    desc: "Divisions: Rookie 6, PeeWee, Minors, Majors (dates may change)",
     showOnHome: true,
   },
   fallBallRegistrationRiverton: {
     title: "Fall Ball Registration (Riverton Baseball)",
-    date: "TBA",
+    date: "6/1/2027",
     desc: "Ages 8 and up (8-year-olds can choose either program)",
+    showOnHome: true,
+  },
+  endOfSeasonTournament: {
+    title: "Riverton Baseball End of Season Tournament",
+    date: "June (dates TBA)",
+    desc: "Divisions: Rookie 6, PeeWee, Minors, Majors (dates may change)",
     showOnHome: true,
   },
   aaaEndOfSeasonTournament: {
     title: "AAA End of Season Tournament",
-    date: "TBA",
+    date: "6/8 – 6/18/2027",
     desc: "Double Elimination (dates may change)",
     showOnHome: true,
   },
   walkOffTournament: {
-    title: "Walk Off Tournament",
-    date: "TBA",
+    title: "Wasatch Walkoff",
+    date: "6/11 – 6/15/2027",
     desc: "Top recreation teams play other leagues (dates may change)",
     showOnHome: true,
   },
   allStarTournament: {
     title: "All Star Tournament",
-    date: "TBA",
+    date: "6/22 – 6/27/2027",
     desc: "Top recreation players are selected and play all stars from other leagues (dates may change)",
     showOnHome: true,
   },
@@ -99,10 +102,10 @@ export const dates = {
 
 // ---- Helpers used by the pages (no need to edit below) ----
 
-export const isTBA = (key) => !dates[key].date || dates[key].date.trim().toUpperCase() === "TBA";
+export const isTBA = (key) => ["", "TBA", "TBD"].includes((dates[key].date || "").trim().toUpperCase());
 
 export const homeDates = Object.values(dates).filter((d) => d.showOnHome);
 
 // "Games will begin ___ and run through the end of June."
 export const gamesBeginText = () =>
-  isTBA("openingWeek") ? "in early April (exact date TBA)" : `the week of ${dates.openingWeek.date}`;
+  isTBA("openingWeek") ? "in early April (exact date TBA)" : `on ${dates.openingWeek.date}`;
