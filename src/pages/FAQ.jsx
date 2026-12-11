@@ -181,7 +181,13 @@ const faqs = [
   },
   {
     question: "Do you offer any kind of employment opportunities?",
-    answer: "Short answer: Absolutely!\nWe have the following positions available:\n- Snack Shack & Grill - Please apply online on our Snack Shack page.\n- Umpire - If you are at least 12 years old please email Mitch Wanlass, our Umpire in Chief - mitch.wanlass@rivertonbaseball.org."
+    answer: (
+      <>
+        {"Short answer: Absolutely!\nWe have the following positions available:\n- Snack Shack & Grill - Please apply online on our Snack Shack page.\n- Umpire - If you are at least 12 years old, visit our "}
+        <Link to="/about/umpires" className="font-semibold text-riverton-purple hover:underline">Umpires page</Link>
+        {"."}
+      </>
+    )
   },
   {
     id: "refunds",
