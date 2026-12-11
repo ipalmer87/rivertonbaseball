@@ -213,32 +213,6 @@ const faqs = [
             </li>
           </ul>
         </div>
-
-        <div className="bg-white dark:bg-[#111] border border-gray-200 dark:border-[#2a2a2a] rounded-2xl p-6 shadow-sm">
-          <h4 className="font-bold text-gray-900 dark:text-white mb-4 text-lg border-b border-gray-200 dark:border-[#2a2a2a] pb-2 uppercase tracking-wide">AAA Intact Division</h4>
-          <ul className="space-y-3 text-gray-600 dark:text-riverton-silver text-sm">
-            <li className="flex gap-2">
-              <span className="text-riverton-purple font-bold">•</span>
-              <span>Full refund if request is made <span className="text-gray-900 dark:text-white font-bold">before February 15th</span>.</span>
-            </li>
-            <li className="flex gap-2">
-              <span className="text-riverton-purple font-bold">•</span>
-              <span>Requests made after February 15th: <span className="text-gray-900 dark:text-white font-bold">50% refund</span>.</span>
-            </li>
-            <li className="flex gap-2">
-              <span className="text-riverton-purple font-bold">•</span>
-              <span className="text-red-600 dark:text-red-400 font-bold">No refunds will be given starting March 1st.</span>
-            </li>
-            <li className="flex gap-2">
-              <span className="text-riverton-purple font-bold">•</span>
-              <span>Appeals can be made to the Riverton Baseball board after that date.</span>
-            </li>
-            <li className="flex gap-2 text-xs italic opacity-80">
-              <span className="text-riverton-purple font-bold">•</span>
-              <span>Refunds do not include credit card processing fees and will be made via check.</span>
-            </li>
-          </ul>
-        </div>
       </div>
     )
   }
