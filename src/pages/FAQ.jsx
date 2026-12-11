@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { HelpCircle, ChevronDown, ChevronUp } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 
 const faqs = [
   {
@@ -71,6 +71,7 @@ const faqs = [
     )
   },
   {
+    id: "fees",
     question: "How much does it cost to play?",
     answer: (
       <div className="space-y-4">
@@ -183,6 +184,7 @@ const faqs = [
     answer: "Short answer: Absolutely!\nWe have the following positions available:\n- Snack Shack & Grill - Please apply online on our Snack Shack page.\n- Umpire - If you are at least 12 years old please email Mitch Wanlass, our Umpire in Chief - mitch.wanlass@rivertonbaseball.org."
   },
   {
+    id: "refunds",
     question: "Refund Policy",
     answer: (
       <div className="space-y-6">
@@ -242,11 +244,22 @@ const faqs = [
   }
 ];
 
-const FAQItem = ({ faq }) => {
-  const [isOpen, setIsOpen] = useState(false);
+const FAQItem = ({ faq, defaultOpen = false, scrollTo = false }) => {
+  const [isOpen, setIsOpen] = useState(defaultOpen);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    if (defaultOpen) setIsOpen(true);
+  }, [defaultOpen]);
+
+  useEffect(() => {
+    if (scrollTo && ref.current) {
+      ref.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [scrollTo]);
 
   return (
-    <div className="border border-gray-200 dark:border-[#2a2a2a] bg-white dark:bg-[#151515] rounded-xl overflow-hidden mb-4 transition-all duration-300 shadow-sm hover:shadow-md">
+    <div ref={ref} id={faq.id} className="scroll-mt-24 border border-gray-200 dark:border-[#2a2a2a] bg-white dark:bg-[#151515] rounded-xl overflow-hidden mb-4 transition-all duration-300 shadow-sm hover:shadow-md">
       <button
         onClick={() => setIsOpen(!isOpen)}
         aria-expanded={isOpen}
@@ -270,6 +283,10 @@ const FAQItem = ({ faq }) => {
 };
 
 export default function FAQ() {
+  // Links like /faq?open=fees,refunds open those entries and scroll to the first one.
+  const [searchParams] = useSearchParams();
+  const openIds = (searchParams.get('open') || '').split(',').filter(Boolean);
+
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500">
       <div className="text-center mb-12 flex flex-col items-center">
@@ -284,7 +301,12 @@ export default function FAQ() {
 
       <div className="space-y-4">
         {faqs.map((faq, index) => (
-          <FAQItem key={index} faq={faq} />
+          <FAQItem
+            key={faq.id || index}
+            faq={faq}
+            defaultOpen={!!faq.id && openIds.includes(faq.id)}
+            scrollTo={!!faq.id && faq.id === openIds[0]}
+          />
         ))}
       </div>
       

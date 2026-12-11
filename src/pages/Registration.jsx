@@ -71,7 +71,7 @@ export default function Registration() {
                 Registration opens {registrationOpens}
               </span>
             )}
-            <Link to="/faq" className="text-sm font-semibold text-riverton-purple hover:underline">
+            <Link to="/faq?open=fees,refunds" className="text-sm font-semibold text-riverton-purple hover:underline">
               Fees and refund policy
             </Link>
           </div>
