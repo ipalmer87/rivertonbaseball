@@ -40,7 +40,7 @@ export default function Divisions() {
         </p>
       </div>
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 auto-rows-fr gap-6">
         {divisionsList.map((div, idx) => (
           <div key={idx} className="flex flex-col bg-white dark:bg-gradient-to-br dark:from-[#151515] dark:to-[#111] p-6 rounded-2xl border border-gray-200 dark:border-[#2a2a2a] shadow-sm hover:shadow-xl hover:border-riverton-purple/50 transition-all duration-500 group relative overflow-hidden h-full">
             <div className="flex-1">
