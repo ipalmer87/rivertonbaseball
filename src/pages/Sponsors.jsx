@@ -20,6 +20,7 @@ import {
 // Sponsorship contact shown at the bottom of the page.
 const CONTACT = {
   name: 'Laurel Penman',
+  role: 'Community Partner Manager',
   email: 'laurel.penman@rivertonbaseball.org',
 };
 
@@ -328,7 +329,10 @@ export default function Sponsors() {
         <div className="flex flex-col lg:flex-row items-center justify-center gap-4 lg:gap-8 text-gray-600 dark:text-gray-300 font-medium bg-gray-50 dark:bg-[#1a1a1a] py-6 px-4 rounded-2xl mb-8 border border-gray-100 dark:border-transparent">
           <div className="flex flex-col sm:flex-row items-center gap-2">
             <Mail className="w-5 h-5 text-riverton-purple mt-0.5" />
-            <span>{CONTACT.name}</span>
+            <span className="text-center sm:text-left">
+              <span className="font-semibold text-gray-900 dark:text-white">{CONTACT.name}</span>
+              <span className="block text-xs uppercase tracking-widest text-gray-500 dark:text-riverton-silver">{CONTACT.role}</span>
+            </span>
             <button
               onClick={handleCopyEmail}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl transition-all duration-300 border ${
