@@ -185,6 +185,10 @@ const FieldLocations = () => (
   </div>
 );
 
+// Paste the TeamSnap umpire registration form link here when it's ready.
+// While empty, the Umpires page shows "Coming Soon" instead of a button.
+const UMPIRE_REGISTRATION_LINK = "";
+
 const Umpires = () => (
   <div className="space-y-8 animate-in slide-in-from-bottom-4 duration-500">
     <div className="bg-riverton-purple text-white p-8 md:p-10 rounded-3xl shadow-2xl relative overflow-hidden">
@@ -250,17 +254,23 @@ const Umpires = () => (
                <span className="font-semibold">Minimum Age: 12</span>
              </div>
           </div>
-          <p className="text-gray-400 max-w-md">Register now on TeamSnap to join our officiating team for the upcoming season.</p>
+          <p className="text-gray-400 max-w-md">{UMPIRE_REGISTRATION_LINK ? "Register now on TeamSnap to join our officiating team for the upcoming season." : "Umpire registration for the upcoming season is coming soon."}</p>
         </div>
-        <a 
-          href="https://registration.teamsnap.com/form/49178"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="bg-riverton-purple text-white px-8 py-4 rounded-2xl font-black text-center hover:bg-purple-700 transition-all shadow-lg flex items-center gap-2"
-        >
-          Register to Umpire
-          <ExternalLink className="w-5 h-5" />
-        </a>
+        {UMPIRE_REGISTRATION_LINK ? (
+          <a
+            href={UMPIRE_REGISTRATION_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-riverton-purple text-white px-8 py-4 rounded-2xl font-black text-center hover:bg-purple-700 transition-all shadow-lg flex items-center gap-2"
+          >
+            Register to Umpire
+            <ExternalLink className="w-5 h-5" />
+          </a>
+        ) : (
+          <span className="bg-gray-700 text-gray-200 px-8 py-4 rounded-2xl font-black text-center shadow-lg cursor-default">
+            Coming Soon
+          </span>
+        )}
       </div>
     </div>
   </div>
