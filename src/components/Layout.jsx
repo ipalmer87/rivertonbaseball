@@ -4,10 +4,15 @@ import { Home, ClipboardList, Trophy, BookOpen, Users, MapPin, Handshake, Info, 
 import ThemeToggle from './ThemeToggle';
 import { useTheme } from '../context/ThemeContext';
 
+// AAA Central is hidden from the sidebar and "More" menu while its pages are
+// being filled in. Set to true to show it again. The page still works if you
+// go to its address directly (#/aaacentral).
+const SHOW_AAA_CENTRAL = false;
+
 // Sidebar and "More" menu order: Home first, then alphabetical
 const navItems = [
   { name: 'Home', path: '/', icon: Home },
-  { name: 'AAA Central', path: '/aaacentral', icon: MapPin },
+  { name: 'AAA Central', path: '/aaacentral', icon: MapPin, hidden: !SHOW_AAA_CENTRAL },
   { name: 'About Us', path: '/about', icon: Info },
   { name: "Coach's Corner", path: '/coachs-corner', icon: GraduationCap },
   { name: 'Divisions', path: '/divisions', icon: Users },
@@ -18,6 +23,9 @@ const navItems = [
   { name: 'Sponsors', path: '/sponsors', icon: Handshake },
   { name: 'Tournaments', path: '/tournament', icon: Trophy },
 ];
+
+// Items actually listed in the sidebar and "More" menu
+const visibleNavItems = navItems.filter((item) => !item.hidden);
 
 // Pages on the phone's bottom tab bar (everything else is under "More")
 const mobileTabPaths = ['/', '/rules', '/faq', '/divisions'];
@@ -92,7 +100,7 @@ export default function Layout({ children }) {
         </div>
         
         <div className="flex-1 py-6 px-4 space-y-2">
-          {navItems.map((item) => {
+          {visibleNavItems.map((item) => {
             const Icon = item.icon;
             const isActive = isActivePath(location.pathname, item.path);
             return (
@@ -221,7 +229,7 @@ export default function Layout({ children }) {
               </button>
             </div>
             <div className="flex-1 overflow-y-auto p-6 space-y-4">
-              {navItems.map((item) => {
+              {visibleNavItems.map((item) => {
                 const Icon = item.icon;
                 return (
                   <Link
