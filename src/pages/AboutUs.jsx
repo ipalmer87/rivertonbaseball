@@ -17,7 +17,7 @@ const BoardMemberCard = ({ member }) => {
     <div className="bg-white dark:bg-[#151515] p-5 rounded-xl border border-gray-200 dark:border-[#2a2a2a] flex flex-col justify-between shadow-sm hover:shadow-md transition-all duration-300">
       <div>
         <h4 className="font-bold text-lg text-gray-900 dark:text-white">{member.name}</h4>
-        <p className="text-riverton-purple text-sm font-semibold mb-3">{member.role}</p>
+        {member.role && <p className="text-riverton-purple text-sm font-semibold mb-3">{member.role}</p>}
       </div>
       <div className="mt-2 flex items-center gap-2 text-xs">
         <a
@@ -54,31 +54,33 @@ const Board = () => (
         { name: "Randy Smith", role: "League President", email: "randy.smith@rivertonbaseball.org" },
         { name: "Jenny Hendricks", role: "General Manager", email: "jenny.hendricks@rivertonbaseball.org" },
         { name: "Amber Elkins", role: "Secretary", email: "amber.elkins@rivertonbaseball.org" },
-        { name: "McKade Christensen", role: "Scheduler/Tournament Director", email: "mckade.christensen@rivertonbaseball.org" },
+        { name: "McKade Christensen", role: "Assistant Schedule/Tournament Director", email: "mckade.christensen@rivertonbaseball.org" },
         { name: "Caton Hansen", role: "Legal Counsel", email: "caton.hansen@rivertonbaseball.org" },
         { name: "Jeff Warner", role: "Rules Manager", email: "jeff.warner@rivertonbaseball.org" },
         { name: "Zach Bawden", role: "AAA Commissioner", email: "zach.bawden@rivertonbaseball.org" },
         { name: "Kelsie Bawden", role: "Social Media Manager", email: "kelsie.bawden@rivertonbaseball.org" },
         { name: "Mitch Wanlass", role: "Umpire In Chief", email: "mitch.wanlass@rivertonbaseball.org" },
-        { name: "Amber Christensen", role: "Community Partner Manager", email: "amber.christensen@rivertonbaseball.org" },
+        { name: "Amber Christensen", role: "", email: "amber.christensen@rivertonbaseball.org" },
         { name: "Scott Mullins", role: "Commissioner 7-12yr", email: "scott.mullins@rivertonbaseball.org" },
         { name: "Dustin Tycksen", role: "Asst. Commissioner 7-12yr", email: "dustin.tycksen@rivertonbaseball.org" },
-        { name: "Kayla Penman", role: "Asst. Commissioner 7-12yr", email: "kayla.penman@rivertonbaseball.org" },
+        { name: "Kayla Penman", role: "TeamSnap Registration Manager", email: "kayla.penman@rivertonbaseball.org" },
         { name: "Nate Elkins", role: "Equipment Manager", email: "nate.elkins@rivertonbaseball.org" },
         { name: "Austin Dansie", role: "Asst. Equipment Manager", email: "austin.dansie@rivertonbaseball.org" },
-        { name: "Marissa Dansie", role: "Asst. Schedule Manager", email: "marissa.dansie@rivertonbaseball.org" },
+        { name: "Marissa Dansie", role: "Schedule Manager", email: "marissa.dansie@rivertonbaseball.org" },
         { name: "Lars Lundberg", role: "Commissioner 3-6yr", email: "lars.lundberg@rivertonbaseball.org" },
         { name: "Alex Harrison", role: "Team Manager Coordinator", email: "alex.harrison@rivertonbaseball.org" },
         { name: "Scott Harrison", role: "Team Manager Coordinator", email: "scott.harrison@rivertonbaseball.org" },
         { name: "Jaime Sieverts", role: "Snack Shack Manager", email: "jamie.sieverts@rivertonbaseball.org" },
         { name: "Angelo DeJesus", role: "Fall Ball Commissioner", email: "angelo.deJesus@rivertonbaseball.org" },
-        { name: "Laurel Penman", role: "Community Partner Support", email: "laurel.penman@rivertonbaseball.org" },
+        { name: "Laurel Penman", role: "Community Partner Manager", email: "laurel.penman@rivertonbaseball.org" },
         { name: "Jenny Ambrose", role: "Apparel Manager", email: "jenny.ambrose@rivertonbaseball.org" },
         { name: "Ben Pearson", role: "13U-18U Commissioner", email: "ben.pearson@rivertonbaseball.org" },
         { name: "Brad Thorup", role: "13U-18U Asst. Commissioner", email: "brad.thorup@rivertonbaseball.org" },
         { name: "Ian Palmer", role: "Fall Ball Asst. Commissioner", email: "ian.palmer@rivertonbaseball.org" },
         { name: "Justin Whitney", role: "Fall Ball Asst. Commissioner", email: "justin.whitney@rivertonbaseball.org" },
-        { name: "Bridgette Turner", role: "Communications Manager", email: "bridgette.turner@rivertonbaseball.org" }
+        { name: "Joey Roberts", role: "Fall Ball Support", email: "joey.roberts@rivertonbaseball.org" },
+        { name: "Bridgette Turner", role: "Communications Manager", email: "bridgette.turner@rivertonbaseball.org" },
+        { name: "Mark Urry", role: "", email: "mark.urry@rivertonbaseball.org" }
       ].map((member, idx) => (
         <BoardMemberCard key={idx} member={member} />
       ))}
