@@ -51,7 +51,7 @@ const TournamentCard = ({ title, date, location, cost, details, link }) => (
 export default function Tournament() {
   const allTournaments = [
     {
-      title: "Spring Training / Umpire Training #1",
+      title: dates.umpireTraining1.title,
       date: dates.umpireTraining1.date,
       location: "Riverton Fields",
       cost: "$375",
@@ -59,7 +59,7 @@ export default function Tournament() {
       link: "", // Paste the TeamSnap form link here to show the Register / Details button
     },
     {
-      title: "Spring Training / Umpire Training #2",
+      title: dates.umpireTraining2.title,
       date: dates.umpireTraining2.date,
       location: "Riverton Fields",
       cost: "$375",
@@ -67,28 +67,28 @@ export default function Tournament() {
       link: "", // Paste the TeamSnap form link here to show the Register / Details button
     },
     {
-      title: "End of Season Tournament",
+      title: dates.endOfSeasonTournament.title,
       date: dates.endOfSeasonTournament.date,
       location: "TBD",
       details: "League championship tournament for Rookie 6, PeeWee, Minors, and Majors divisions.",
       link: "", // Paste the registration link here to show the Register / Details button
     },
     {
-      title: "AAA - End of Season Tournament",
+      title: dates.aaaEndOfSeasonTournament.title,
       date: dates.aaaEndOfSeasonTournament.date,
       location: "TBD",
       details: "Double Elimination tournament for our AAA Intact divisions.",
       link: "", // Paste the registration link here to show the Register / Details button
     },
     {
-      title: "Walk Off Tournament",
+      title: dates.walkOffTournament.title,
       date: dates.walkOffTournament.date,
       location: "TBD",
       details: "Top recreation teams play against other leagues in a competitive format.",
       link: "", // Paste the registration link here to show the Register / Details button
     },
     {
-      title: "All Star Tournament",
+      title: dates.allStarTournament.title,
       date: dates.allStarTournament.date,
       location: "TBD",
       details: "Top recreation players are selected to represent Riverton against all stars from other leagues.",
