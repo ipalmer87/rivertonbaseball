@@ -11,6 +11,7 @@ const out = '/* Riverton Baseball site script (built by wordpress/teamsnap/make-
   + 'if (!window.RB_LOADED) { window.RB_LOADED = true;\n'
   + 'window.RB_ICONS=' + JSON.stringify(icons) + ';\nwindow.RB_LOGOS=' + JSON.stringify(logos) + ';\n'
   + fs.readFileSync(here('./chrome/chrome.js'), 'utf8') + '\n'
+  + fs.readFileSync(here('./chrome/lists.js'), 'utf8') + '\n'
   + fs.readFileSync(here('../riverton-league/assets/view.js'), 'utf8') + '\n}\n';
 fs.writeFileSync(here('./build/rb.js'), out);
 console.log('rb.js', out.length);

@@ -24,6 +24,12 @@ for (const pg of pages) {
       return c.outerHTML.replace(/>\s+</g, '><').replace(/\s{2,}/g, ' ').trim();
     };
     const cls = (el) => [...el.classList].filter((x) => !/^(is-layout|wp-block|entry-content|flex-1$)/.test(x)).join(' ');
+    // Tournament cards: mark each date so the League Lists can update it (key = the card's title).
+    document.querySelectorAll('h3 + div.space-y-2 > div.text-sm.font-medium:first-child').forEach((row) => {
+      const t = row.lastChild; if (!t || t.nodeType !== 3) return;
+      const sp = document.createElement('span'); sp.dataset.rbToken = 'date'; sp.dataset.rbKey = row.parentElement.previousElementSibling.textContent.trim();
+      t.replaceWith(sp); sp.append(t);
+    });
     const main = document.querySelector('main#main-content > div');
     // The footer (added by the site script) brings its own bottom space, so the row keeps only top padding.
     const rowClass = cls(main).replace(/(^|\s)((?:\w+:)?)py-(\S+)/g, '$1$2pt-$3').replace(/\bmin-h-full\b|\bflex-col\b|(^|\s)flex(?=\s|$)/g, ' ').replace(/\s+/g, ' ').trim();
