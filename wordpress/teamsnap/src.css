@@ -117,3 +117,11 @@ html.rb-chrome body.admin-bar .fl-page { min-height: calc(100vh - 32px); }
   html.rb-chrome .fl-page { min-height: calc(100vh - 5rem); }
   html.rb-chrome body.admin-bar .fl-page { min-height: calc(100vh - 5rem - 46px); }
 }
+
+/* Keep the theme's "Skip to content" link hidden until it gets keyboard focus, even when
+   the theme's own stylesheet is missing (its file name changes each time the Customizer is
+   published, so a cached page can point at a deleted file for a short while). */
+.fl-screen-reader-text:not(:focus), .screen-reader-text:not(:focus) {
+  position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important;
+  margin: -1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; border: 0 !important;
+}
