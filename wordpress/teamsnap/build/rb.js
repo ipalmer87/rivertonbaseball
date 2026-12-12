@@ -32,8 +32,11 @@ window.RB_LOGOS={"light":"/wp-content/uploads/sites/1781/2026/12/rb-logo.png","d
 			return { title: a.textContent.trim(), url: a.href, icon: ic, tab, active, subs };
 		} ) : [];
 
-		const toggle = '<button type="button" data-rb-theme-toggle class="p-2 rounded-lg transition-colors hover:bg-gray-200 dark:hover:bg-[#2a2a2a] text-riverton-silver hover:text-riverton-purple dark:hover:text-white" aria-label="Switch between light and dark mode" title="Switch between light and dark mode">'
-			+ icon( 'moon', 'w-5 h-5 dark:hidden transition-transform hover:rotate-12' ) + icon( 'sun', 'w-5 h-5 hidden dark:block transition-transform hover:rotate-90' ) + '</button>';
+		// Phone views use a smaller button (toggleSm); the sidebar keeps the full size.
+		const mkToggle = ( pad, sz ) => '<button type="button" data-rb-theme-toggle class="' + pad + ' rounded-lg transition-colors hover:bg-gray-200 dark:hover:bg-[#2a2a2a] text-riverton-silver hover:text-riverton-purple dark:hover:text-white" aria-label="Switch between light and dark mode" title="Switch between light and dark mode">'
+			+ icon( 'moon', sz + ' dark:hidden transition-transform hover:rotate-12' ) + icon( 'sun', sz + ' hidden dark:block transition-transform hover:rotate-90' ) + '</button>';
+		const toggle = mkToggle( 'p-2', 'w-5 h-5' );
+		const toggleSm = mkToggle( 'p-1.5', 'w-4 h-4' );
 
 		// Sidebar (tablet and up).
 		const links = items.map( ( i ) => {
@@ -55,7 +58,7 @@ window.RB_LOGOS={"light":"/wp-content/uploads/sites/1781/2026/12/rb-logo.png","d
 		else trail.push( document.title.replace( /^DRAFT \(new site\) [–-] /, '' ).split( / [–|] / )[ 0 ] );
 		const crumbs = trail.map( ( n, k ) => ( k ? '<span class="text-gray-300 dark:text-gray-600">/</span>' : '' ) + '<span class="' + ( k === trail.length - 1 ? 'text-gray-900 dark:text-white font-bold' : 'text-gray-500 dark:text-gray-400 font-medium' ) + '">' + esc( n ) + '</span>' ).join( '' );
 		const headers = '<div class="rb-root"><header class="rb-mhead sticky top-0 z-50 bg-[#f9f9f9]/80 dark:bg-[#1a1a1a]/80 backdrop-blur-md border-b border-gray-200 dark:border-[#2a2a2a] md:hidden transition-colors duration-300">'
-			+ '<div class="flex justify-between items-center p-4"><a href="' + esc( home ) + '" class="flex items-center gap-3" aria-label="Riverton Baseball home">' + logo( 'h-8 w-auto transition-transform active:scale-95' ) + '</a>' + toggle + '</div></header>'
+			+ '<div class="flex justify-between items-center p-4"><a href="' + esc( home ) + '" class="flex items-center gap-3" aria-label="Riverton Baseball home">' + logo( 'h-8 w-auto transition-transform active:scale-95' ) + '</a>' + toggleSm + '</div></header>'
 			+ '<header class="hidden md:flex h-16 items-center justify-between px-8 bg-white dark:bg-riverton-black border-b border-gray-200 dark:border-[#2a2a2a] transition-colors duration-300">'
 			+ '<div class="flex items-center gap-2"><span class="text-gray-400 dark:text-gray-500 font-medium">Riverton Baseball</span><span class="text-gray-300 dark:text-gray-600">/</span>' + crumbs + '</div></header></div>';
 
@@ -73,7 +76,7 @@ window.RB_LOGOS={"light":"/wp-content/uploads/sites/1781/2026/12/rb-logo.png","d
 			+ '<div class="flex justify-between items-center p-6 border-b border-gray-100 dark:border-[#2a2a2a]">' + logo( 'h-10 w-auto' )
 			+ '<button type="button" data-rb-menu-close class="p-2 bg-gray-100 dark:bg-[#2a2a2a] rounded-full" aria-label="Close menu">' + icon( 'x', 'w-6 h-6' ) + '</button></div>'
 			+ '<div class="flex-1 overflow-y-auto p-6 flex flex-col gap-4">' + more + '</div>'
-			+ '<div class="p-8 text-center border-t border-gray-100 dark:border-[#2a2a2a]"><div class="flex justify-center">' + toggle + '</div><p class="mt-4 text-xs text-gray-400">© ' + new Date().getFullYear() + ' Riverton Baseball</p></div></div></div></div>';
+			+ '<div class="p-8 text-center border-t border-gray-100 dark:border-[#2a2a2a]"><div class="flex justify-center">' + toggleSm + '</div><p class="mt-4 text-xs text-gray-400">© ' + new Date().getFullYear() + ' Riverton Baseball</p></div></div></div></div>';
 
 		const page = document.querySelector( '.fl-page' ) || document.body;
 		page.insertAdjacentHTML( 'afterbegin', headers );
