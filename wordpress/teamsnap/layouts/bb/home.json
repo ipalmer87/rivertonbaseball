@@ -29,7 +29,7 @@
     {
      "type": "html",
      "cls": "rb-slot-src rb-slot-home-ig",
-     "html": "<div class=\"rounded-2xl overflow-hidden border border-gray-200 dark:border-[#2a2a2a] bg-white shadow-sm\"><iframe src=\"https://www.instagram.com/riverton_baseball/embed/\" title=\"Riverton Baseball on Instagram\" loading=\"lazy\" class=\"w-full h-[480px] sm:h-[680px] border-0\"></iframe></div>",
+     "html": "<div class=\"mt-6 rounded-2xl overflow-hidden border border-gray-200 dark:border-[#2a2a2a] bg-white shadow-sm\"><iframe src=\"https://www.instagram.com/riverton_baseball/embed/\" title=\"Riverton Baseball on Instagram\" loading=\"lazy\" class=\"w-full h-[480px] sm:h-[680px] border-0\"></iframe></div>",
      "why": "Instagram feed on home"
     }
    ]
