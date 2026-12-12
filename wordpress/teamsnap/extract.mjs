@@ -28,7 +28,8 @@ for (const pg of pages) {
     const entry = main.querySelector('.entry-content');
     const column = (root) => {
       const kids = [...root.children];
-      if (kids.length === 1 && kids[0].children.length >= 2 && kids[0].tagName === 'DIV') return { cls: cls(kids[0]), modules: [...kids[0].children].map(clean) };
+      // Column stack classes (space-y-*) become a flex gap between the Beaver Builder modules.
+      if (kids.length === 1 && kids[0].children.length >= 2 && kids[0].tagName === 'DIV') return { cls: cls(kids[0]).replace(/(^|\s)((?:\w+:)?)space-y-/g, '$1$2gap-'), modules: [...kids[0].children].map(clean) };
       return { cls: '', modules: kids.map(clean) };
     };
     const nav = main.querySelector('.md\\:w-64');
