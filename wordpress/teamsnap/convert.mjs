@@ -70,6 +70,12 @@ await browser.close();
 function prep(html, slotBase) {
   const d = document.createElement('div');
   d.innerHTML = html;
+  // Leftover React-style links (#/page) -> real addresses.
+  d.querySelectorAll('a[href^="#/"]').forEach((a) => {
+    const [p, q] = a.getAttribute('href').slice(1).split('?');
+    a.setAttribute('href', p.replace(/\/?$/, '/') + (q ? '?' + q : ''));
+    a.removeAttribute('data-discover');
+  });
   const has = (sel) => d.querySelector(sel);
   let keepHtml = '';
   const slots = [];
