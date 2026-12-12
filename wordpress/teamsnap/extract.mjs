@@ -30,6 +30,8 @@ for (const pg of pages) {
       const sp = document.createElement('span'); sp.dataset.rbToken = 'date'; sp.dataset.rbKey = row.parentElement.previousElementSibling.textContent.trim();
       t.replaceWith(sp); sp.append(t);
     });
+    // A marker that landed inside escaped text (e.g. a button label) shows as code: keep just its value.
+    { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) if (n.nodeValue.includes('<span data-rb-token')) n.nodeValue = n.nodeValue.replace(/<span data-rb-token[^>]*>(.*?)<\/span>/g, '$1'); }
     const main = document.querySelector('main#main-content > div');
     // The footer (added by the site script) brings its own bottom space, so the row keeps only top padding.
     const rowClass = cls(main).replace(/(^|\s)((?:\w+:)?)py-(\S+)/g, '$1$2pt-$3').replace(/\bmin-h-full\b|\bflex-col\b|(^|\s)flex(?=\s|$)/g, ' ').replace(/\s+/g, ' ').trim();
