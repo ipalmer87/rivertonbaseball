@@ -40,7 +40,7 @@
 .fl-row.rb-row .fl-row-content { max-width: none !important; }
 .fl-row.rb-row .fl-module-content { margin: 0 !important; }
 .fl-row.rb-row .fl-col { float: none !important; }
-.fl-row.rb-row .fl-col:not(.md\:w-64) { width: auto !important; }
+.fl-row.rb-row .fl-col:not(.md\:w-64) { width: 100% !important; }
 /* A column's stack classes (space-y-*) become a gap between its modules. */
 .fl-row.rb-row .fl-col > .fl-col-content { display: flex; flex-direction: column; gap: inherit; min-height: 0; }
 .fl-row.rb-row .fl-col-group { display: flex; flex-direction: column; gap: 2rem; }
