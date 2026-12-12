@@ -1,7 +1,7 @@
 {
  "slug": "home",
  "title": "Riverton Baseball",
- "rowClass": "container mx-auto px-4 py-8 md:px-8 md:py-12 min-h-full flex flex-col",
+ "rowClass": "container mx-auto px-4 pt-8 md:px-8 md:pt-12",
  "cols": [
   {
    "cls": "gap-8 pb-12 transition-colors",

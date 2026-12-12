@@ -1,7 +1,7 @@
 {
  "slug": "fields",
  "title": "Field Locations",
- "rowClass": "container mx-auto px-4 py-8 md:px-8 md:py-12 min-h-full flex flex-col",
+ "rowClass": "container mx-auto px-4 pt-8 md:px-8 md:pt-12",
  "section": "max-w-screen-2xl mx-auto flex flex-col md:flex-row gap-8 lg:gap-12",
  "cols": [
   {

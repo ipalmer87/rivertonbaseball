@@ -25,7 +25,8 @@ for (const pg of pages) {
     };
     const cls = (el) => [...el.classList].filter((x) => !/^(is-layout|wp-block|entry-content|flex-1$)/.test(x)).join(' ');
     const main = document.querySelector('main#main-content > div');
-    const rowClass = cls(main);
+    // The footer (added by the site script) brings its own bottom space, so the row keeps only top padding.
+    const rowClass = cls(main).replace(/(^|\s)((?:\w+:)?)py-(\S+)/g, '$1$2pt-$3').replace(/\bmin-h-full\b|\bflex-col\b|(^|\s)flex(?=\s|$)/g, ' ').replace(/\s+/g, ' ').trim();
     const entry = main.querySelector('.entry-content');
     const column = (root) => {
       const kids = [...root.children];

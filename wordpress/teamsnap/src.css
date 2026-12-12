@@ -90,3 +90,14 @@
 .rb-root .rb-tab-btn[aria-selected="true"] { @apply bg-riverton-purple text-white shadow-lg hover:bg-riverton-purple hover:text-white dark:hover:bg-riverton-purple; }
 .rb-root .rb-tab-panel > details { margin-bottom: 1rem; }
 .rb-root .rb-icon { flex-shrink: 0; }
+
+/* Site chrome: hide the theme's header, top bar and footer once our script has taken over. */
+html.rb-chrome .fl-page-header, html.rb-chrome .fl-page-bar, html.rb-chrome .fl-page-footer-wrap, html.rb-chrome .fl-page-nav-mobile, html.rb-chrome .fl-page-nav-toggle-button .fl-page-nav-collapse { display: none !important; }
+html.rb-chrome body { background: #fff !important; color: #111827; }
+html.rb-chrome.dark body { background: var(--color-riverton-black) !important; color: #fff; }
+html.rb-chrome .fl-page, html.rb-chrome .fl-page-content { background: transparent !important; box-shadow: none !important; }
+html.rb-chrome .rb-sidebar { position: fixed; top: 0; left: 0; bottom: 0; z-index: 40; }
+html.rb-chrome body.admin-bar .rb-sidebar { top: 32px; }
+@media (min-width: 768px) { html.rb-chrome .fl-page { padding-left: 16rem; } }
+@media (max-width: 767px) { html.rb-chrome body { padding-bottom: 5rem; } html.rb-chrome body.admin-bar .rb-mhead { top: 46px; } }
+html.rb-chrome ::selection { background: var(--color-riverton-purple); color: #fff; }
