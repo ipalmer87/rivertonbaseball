@@ -6,6 +6,7 @@ const pages = JSON.parse(fs.readFileSync(new URL('./pages.json', import.meta.url
 fs.mkdirSync(new URL('./layouts/', import.meta.url), { recursive: true });
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
 await p.addInitScript(() => localStorage.setItem('theme', 'light'));
+const media = JSON.parse(fs.readFileSync(new URL('./media.json', import.meta.url)));
 const all = {};
 for (const pg of pages) {
   await p.goto('http://localhost:8080' + pg.path, { waitUntil: 'networkidle' });
@@ -39,6 +40,9 @@ for (const pg of pages) {
     }
     return { rowClass, cols: [column(entry)] };
   });
+  // Point uploads at the copies in the TeamSnap site's media library.
+  let js = JSON.stringify(r).replace(/\/wp-content\/uploads\/\d{4}\/\d{2}\/([\w.-]+)/g, (m, f) => media[f] || m);
+  Object.assign(r, JSON.parse(js));
   const title = await p.evaluate(() => document.title.split(' | ')[0]);
   all[pg.slug] = { slug: pg.slug, title, ...r };
   fs.writeFileSync(new URL(`./layouts/${pg.slug}.json`, import.meta.url), JSON.stringify(all[pg.slug], null, 1));

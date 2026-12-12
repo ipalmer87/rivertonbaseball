@@ -51,7 +51,7 @@
 .fl-content-full.container:has(.rb-row), .fl-content:has(.rb-row) { width: 100% !important; max-width: none !important; padding: 0 !important; margin: 0 !important; }
 .fl-content-full:has(.rb-row) > .row { margin: 0 !important; }
 
-.rb-hero { background-size: cover; background-position: center; }
+.rb-hero { background: url("/wp-content/uploads/sites/1781/2026/12/rb-fields.jpg") center / cover no-repeat; }
 .rb-li-dot, .rb-li-dot-sm { display: flex; align-items: flex-start; gap: 0.75rem; }
 .rb-li-dot::before, .rb-li-dot-sm::before { content: ""; flex-shrink: 0; border-radius: 9999px; background: var(--color-riverton-purple); margin-top: 0.5rem; }
 .rb-li-dot::before { width: 0.5rem; height: 0.5rem; }
