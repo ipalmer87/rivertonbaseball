@@ -1,0 +1,19 @@
+[
+ {"slug":"home","path":"/"},
+ {"slug":"about","path":"/about/"},
+ {"slug":"snack-shack","path":"/about/snack-shack/"},
+ {"slug":"umpires","path":"/about/umpires/"},
+ {"slug":"fields","path":"/about/fields/"},
+ {"slug":"contact","path":"/about/contact/"},
+ {"slug":"aaacentral","path":"/aaacentral/"},
+ {"slug":"free-agents","path":"/aaacentral/free-agents/"},
+ {"slug":"tryouts","path":"/aaacentral/tryouts/"},
+ {"slug":"coachs-corner","path":"/coachs-corner/"},
+ {"slug":"divisions","path":"/divisions/"},
+ {"slug":"faq","path":"/faq/"},
+ {"slug":"registration","path":"/registration/"},
+ {"slug":"rules","path":"/rules/"},
+ {"slug":"social-media","path":"/social-media/"},
+ {"slug":"sponsors","path":"/sponsors/"},
+ {"slug":"tournament","path":"/tournament/"}
+]

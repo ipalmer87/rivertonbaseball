@@ -1,0 +1,20 @@
+{
+ "slug": "coachs-corner",
+ "title": "Coach’s Corner",
+ "rowClass": "container mx-auto px-4 pt-8 md:px-8 md:pt-12",
+ "cols": [
+  {
+   "cls": "max-w-4xl mx-auto gap-12 pb-12",
+   "modules": [
+    {
+     "type": "rich-text",
+     "html": "<div class=\"text-center mb-10 flex flex-col items-center\">\n<div class=\"bg-riverton-purple/10 dark:bg-riverton-purple/20 p-4 rounded-full mb-6\"><i class=\"rb-ic rb-ic-0d665806 rb-icon w-12 h-12 text-riverton-purple\" aria-hidden=\"true\"> </i></div>\n<h1 class=\"text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white mb-4\">Coach’s Corner</h1>\n</div>"
+    },
+    {
+     "type": "rich-text",
+     "html": "<section class=\"bg-white dark:bg-[#151515] border border-gray-200 dark:border-[#2a2a2a] rounded-3xl overflow-hidden shadow-xl transition-all\">\n<div class=\"bg-riverton-purple p-6 text-white text-center\">\n<h2 class=\"text-2xl font-black uppercase tracking-tight\">Practice Field Sign-Ups</h2>\n<p class=\"text-purple-100 font-bold mt-1\">SELECT ONE TIME SLOT PER TEAM</p>\n</div>\n<div class=\"p-8 space-y-8\">\n<div class=\"grid md:grid-cols-2 gap-8\">\n<div class=\"space-y-4\">\n<div class=\"flex items-start gap-3\">\n<div class=\"bg-riverton-purple/10 p-2 rounded-lg shrink-0\"><i class=\"rb-ic rb-ic-3ae1e32b rb-icon w-5 h-5 text-riverton-purple\" aria-hidden=\"true\"> </i></div>\n<div>\n<h4 class=\"font-bold text-gray-900 dark:text-white\">Active Dates</h4>\n<p class=\"text-sm text-gray-600 dark:text-riverton-silver mt-1\">Practices can start <span class=\"font-bold text-gray-900 dark:text-white\">right after tryouts have finished</span> and run until the <span class=\"font-bold text-gray-900 dark:text-white\">start of the <span data-rb-token=\"season\" data-rb-key=\"\">2027</span> season</span>.</p>\n</div>\n</div>\n<div class=\"flex items-start gap-3\">\n<div class=\"bg-riverton-purple/10 p-2 rounded-lg shrink-0\"><i class=\"rb-ic rb-ic-6c32b405 rb-icon w-5 h-5 text-riverton-purple\" aria-hidden=\"true\"> </i></div>\n<div>\n<h4 class=\"font-bold text-gray-900 dark:text-white\">Light Schedule</h4>\n<p class=\"text-sm text-gray-600 dark:text-riverton-silver mt-1\">LIGHTS GO OFF AT <span class=\"font-bold text-gray-900 dark:text-white\">10 PM</span> FOR PRACTICES.</p>\n</div>\n</div>\n<div class=\"flex items-start gap-3\">\n<div class=\"bg-amber-500/10 p-2 rounded-lg shrink-0\"><i class=\"rb-ic rb-ic-61cef765 rb-icon w-5 h-5 text-amber-500\" aria-hidden=\"true\"> </i></div>\n<div>\n<h4 class=\"font-bold text-gray-900 dark:text-white\">Tournament Closures</h4>\n<p class=\"text-sm text-gray-600 dark:text-riverton-silver mt-1 italic\">Fields will be closed when Riverton hosts their umpire training tournaments.</p>\n</div>\n</div>\n</div>\n<div class=\"bg-gray-50 dark:bg-[#1a1a1a] p-6 rounded-2xl border border-dashed border-gray-300 dark:border-[#333]\">\n<h4 class=\"font-bold text-gray-900 dark:text-white mb-3\">SignUp Instructions</h4>\n<ul class=\"space-y-3 text-sm text-gray-600 dark:text-riverton-silver\">\n<li class=\"flex gap-2\"><span class=\"text-riverton-purple font-black\">1.</span>Sign up with your team name and division (e.g. Marlins PeeWee).</li>\n<li class=\"flex gap-2\"><span class=\"text-riverton-purple font-black\">2.</span>Ensure you are only selecting one slot per week to allow all teams access.</li>\n<li class=\"flex gap-2\"><span class=\"text-riverton-purple font-black\">3.</span>Contact a board member for the sign-up sheet.</li>\n</ul>\n</div>\n</div>\n</div>\n</section>"
+    }
+   ]
+  }
+ ]
+}
