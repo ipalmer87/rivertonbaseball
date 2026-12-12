@@ -12,7 +12,7 @@
     },
     {
      "type": "rich-text",
-     "html": "<div class=\"flex flex-col sm:flex-row justify-center gap-4\"><a class=\"px-6 py-3 rounded-xl bg-[#1877F2] text-white font-semibold hover:bg-[#166fe5] transition-colors flex items-center justify-center gap-3 shadow-lg hover:shadow-[#1877F2]/25\" href=\"https://www.facebook.com/rivertonbaseballleague\" target=\"_blank\" rel=\"noopener noreferrer\"><i class=\"rb-ic rb-ic-308ebdf3 rb-icon w-5 h-5\" aria-hidden=\"true\"> </i>Follow on Facebook</a><a class=\"px-6 py-3 rounded-xl bg-gradient-to-tr from-yellow-400 via-pink-500 to-purple-600 text-white font-semibold hover:opacity-90 transition-opacity flex items-center justify-center gap-3 shadow-lg hover:shadow-pink-500/25\" href=\"https://www.instagram.com/riverton_baseball/\" target=\"_blank\" rel=\"noopener noreferrer\"><i class=\"rb-ic rb-ic-696bb786 rb-icon w-5 h-5\" aria-hidden=\"true\"> </i>Follow on Instagram</a></div>"
+     "html": "<div class=\"flex flex-col sm:flex-row justify-center gap-4\"><a class=\"px-6 py-3 rounded-xl bg-[#1877F2] text-white font-semibold hover:bg-[#166fe5] transition-colors flex items-center justify-center gap-3 shadow-lg hover:shadow-[#1877F2]/25\" href=\"https://www.facebook.com/rivertonbaseballleague\" target=\"_blank\" rel=\"noopener noreferrer\"><i class=\"rb-ic rb-ic-308ebdf3 rb-icon w-5 h-5\" aria-hidden=\"true\"> </i>Follow on Facebook</a></div>"
     },
     {
      "type": "html",
