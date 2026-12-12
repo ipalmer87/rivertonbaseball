@@ -1,6 +1,6 @@
 /*
  * Go-live (and switch-back) for the TeamSnap site, run in a logged-in wp-admin tab.
- *   await rbGoLive({ keep: [1371, 548, 1827], dryRun: true })   -> prints the plan, changes nothing
+ *   await rbGoLive({ keep: [], dryRun: true })   -> prints the plan, changes nothing
  *   await rbGoLive({ keep: [...], dryRun: false })              -> pages only (Customizer is a separate step)
  *   await rbSwitchBack({ dryRun: true|false })                   -> undo the page changes
  * keep = ids of old pages that stay public unchanged (Ian's pick).
@@ -15,6 +15,7 @@
 		[ 2194, 'home', 'Home', null ],
 		[ 2195, 'about', 'About Us', null ],
 		[ 2196, 'umpires', 'Umpires', 2195 ],
+		[ 2318, 'snack-shack', 'Snack Shack', 2195 ],
 		[ 2197, 'fields', 'Field Locations', 2195 ],
 		[ 2198, 'contact', 'Contact Us', 2195 ],
 		[ 2199, 'aaacentral', 'AAA Central', null ],
