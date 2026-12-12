@@ -108,3 +108,12 @@ html.rb-chrome ::selection { background: var(--color-riverton-purple); color: #f
 .fl-builder-edit .rb-root .rb-slot { display: block; padding: 0.75rem 1rem; border: 2px dashed var(--color-riverton-purple); border-radius: 0.75rem; font-size: 0; }
 .fl-builder-edit .rb-root .rb-slot::before { content: "Interactive part (shows here on the site, not editable as text)"; font-size: 0.875rem; color: var(--color-riverton-purple); }
 .rb-root .rb-t { display: inline; }
+
+/* Footer sits at the bottom of the window on short pages. */
+html.rb-chrome .fl-page { display: flex; flex-direction: column; min-height: 100vh; }
+html.rb-chrome .fl-page-content { flex: 1 0 auto; }
+html.rb-chrome body.admin-bar .fl-page { min-height: calc(100vh - 32px); }
+@media (max-width: 767px) {
+  html.rb-chrome .fl-page { min-height: calc(100vh - 5rem); }
+  html.rb-chrome body.admin-bar .fl-page { min-height: calc(100vh - 5rem - 46px); }
+}
