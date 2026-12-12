@@ -33,7 +33,8 @@
 .rb-root :where(button) { cursor: pointer; text-transform: none; box-shadow: none; }
 .rb-root :where(table) { border-collapse: collapse; border-color: inherit; text-indent: 0; margin: 0; }
 .rb-root :where(summary) { display: list-item; }
-.rb-root [hidden]:where(:not([hidden="until-found"])) { display: none !important; }
+/* In the base layer: for !important, an earlier layer beats the utilities layer, so "hidden" wins over flex/grid classes. */
+@layer base { .rb-root [hidden]:where(:not([hidden="until-found"])) { display: none !important; } }
 
 /* Beaver Builder wrappers should not add space around our content. */
 .fl-row.rb-row > .fl-row-content-wrap { padding: 0 !important; margin: 0 !important; background: transparent !important; }
