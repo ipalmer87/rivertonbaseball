@@ -85,9 +85,9 @@ cta = ('<div class="bg-gray-900 dark:bg-black p-8 rounded-3xl border border-gray
        '<h3 class="text-2xl font-bold text-white uppercase tracking-tight">Snack Shack &amp; Grill</h3>'
        '<div class="flex items-center justify-center md:justify-start gap-4 text-purple-200"><div class="flex items-center gap-2">'
        + icon('circle-check-big', 'w-5 h-5 text-green-500') + '<p><span class="font-semibold">Minimum Age: 14</span></p></div></div>'
-       '<p class="text-gray-400 max-w-md">Fill out our online application to join the team.</p></div>'
-       '<a href="https://forms.gle/S5nNwTvdzBorjcbB8" target="_blank" rel="noopener noreferrer" class="bg-riverton-purple text-white px-8 py-4 rounded-2xl font-black text-center hover:bg-purple-700 transition-all shadow-lg flex items-center gap-2 shrink-0">'
-       'Apply Now' + icon('external-link', 'w-5 h-5') + '</a></div></div>')
+       '<p class="text-gray-400 max-w-md">Snack shack applications for the upcoming season are coming soon.</p></div>'
+       # Same grey, non-clickable badge as the Umpires page. Application form (for later): https://forms.gle/S5nNwTvdzBorjcbB8
+       '<span class="bg-gray-700 text-gray-200 px-8 py-4 rounded-2xl font-black text-center shadow-lg cursor-default">Taking Applications Soon</span></div></div>')
 
 snack = {'slug': 'snack-shack', 'title': 'Snack Shack', 'rowClass': ump['rowClass'], 'section': ump['section'],
          'cols': [{'cls': ump['cols'][0]['cls'], 'modules': [nav]},
