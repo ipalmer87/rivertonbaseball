@@ -3,5 +3,6 @@
 import fs from 'fs';
 const f = new URL('./build/rb.css', import.meta.url);
 const css = fs.readFileSync(f, 'utf8').replace(/(-?\d*\.?\d+)rem\b/g, (m, n) => `${+(parseFloat(n) * 16).toFixed(3)}px`);
-fs.writeFileSync(f, css);
+// WordPress refuses CSS containing "<word" (looks like markup), so use the catch-all @property syntax.
+fs.writeFileSync(f, css.replace(/syntax:"<[^"]*>"/g, 'syntax:"*"'));
 console.log('rem left:', (css.match(/\drem\b/g) || []).length);
