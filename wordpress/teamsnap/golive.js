@@ -29,6 +29,7 @@
 		[ 2206, 'social-media', 'Social Media', null ],
 		[ 2207, 'sponsors', 'Sponsors', null ],
 		[ 2208, 'tournament', 'Tournaments', null ],
+		[ 2328, 'pitchingcalculator', 'Pitching Calculator', null ], // redirect to /rules/?open=pitching-calculator
 	];
 	const LISTS = 2281; // League Lists: must be public so visitors' pages can read dates and sponsors.
 	const DRAFT_SLUG = ( s ) => 'new-' + s + '-draft';
