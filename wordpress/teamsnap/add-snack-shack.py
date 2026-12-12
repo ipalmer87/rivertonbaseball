@@ -87,7 +87,7 @@ cta = ('<div class="bg-gray-900 dark:bg-black p-8 rounded-3xl border border-gray
        + icon('circle-check-big', 'w-5 h-5 text-green-500') + '<p><span class="font-semibold">Minimum Age: 14</span></p></div></div>'
        '<p class="text-gray-400 max-w-md">Snack shack applications for the upcoming season are coming soon.</p></div>'
        # Same grey, non-clickable badge as the Umpires page. Application form (for later): https://forms.gle/S5nNwTvdzBorjcbB8
-       '<span class="bg-gray-700 text-gray-200 px-8 py-4 rounded-2xl font-black text-center shadow-lg cursor-default">Taking Applications Soon</span></div></div>')
+       '<span class="bg-gray-700 text-gray-200 px-8 py-4 rounded-2xl font-black text-center shadow-lg cursor-default">Coming Soon</span></div></div>')
 
 snack = {'slug': 'snack-shack', 'title': 'Snack Shack', 'rowClass': ump['rowClass'], 'section': ump['section'],
          'cols': [{'cls': ump['cols'][0]['cls'], 'modules': [nav]},
