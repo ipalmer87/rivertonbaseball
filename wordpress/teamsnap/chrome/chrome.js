@@ -48,7 +48,7 @@
 		const cur = items.find( ( i ) => i.active );
 		let trail = [];
 		if ( cur ) { trail.push( cur.title ); const s = cur.subs.find( ( x ) => x.active ); if ( s ) trail.push( s.title ); }
-		else trail.push( document.title.split( / [–|-] / )[ 0 ].replace( /^DRAFT \(new site\) [–-] /, '' ) );
+		else trail.push( document.title.replace( /^DRAFT \(new site\) [–-] /, '' ).split( / [–|] / )[ 0 ] );
 		const crumbs = trail.map( ( n, k ) => ( k ? '<span class="text-gray-300 dark:text-gray-600">/</span>' : '' ) + '<span class="' + ( k === trail.length - 1 ? 'text-gray-900 dark:text-white font-bold' : 'text-gray-500 dark:text-gray-400 font-medium' ) + '">' + esc( n ) + '</span>' ).join( '' );
 		const headers = '<div class="rb-root"><header class="rb-mhead sticky top-0 z-50 bg-[#f9f9f9]/80 dark:bg-[#1a1a1a]/80 backdrop-blur-md border-b border-gray-200 dark:border-[#2a2a2a] md:hidden transition-colors duration-300">'
 			+ '<div class="flex justify-between items-center p-4"><a href="' + esc( home ) + '" class="flex items-center gap-3" aria-label="Riverton Baseball home">' + logo( 'h-8 w-auto transition-transform active:scale-95' ) + '</a>' + toggle + '</div></header>'
