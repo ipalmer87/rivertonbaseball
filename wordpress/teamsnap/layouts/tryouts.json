@@ -1,0 +1,14 @@
+{
+ "slug": "tryouts",
+ "title": "Team Tryouts",
+ "rowClass": "container mx-auto px-4 py-8 md:px-8 md:py-12 min-h-full flex flex-col",
+ "cols": [
+  {
+   "cls": "max-w-5xl mx-auto space-y-8",
+   "modules": [
+    "<div class=\"text-center mb-10\"><h1 class=\"text-4xl font-extrabold text-gray-900 dark:text-white mb-4\">AAA Central</h1><p class=\"text-gray-600 dark:text-riverton-silver text-lg\">The dedicated hub for the competitive AAA Drafted Division.</p></div>",
+    "<div class=\"bg-white dark:bg-[#151515] p-8 rounded-2xl border border-gray-200 dark:border-[#2a2a2a] text-center min-h-[400px] flex flex-col justify-center shadow-sm\"><h2 class=\"text-2xl font-bold text-gray-900 dark:text-white mb-4\">Open Team Tryouts</h2><p class=\"text-gray-600 dark:text-gray-400\">Listings are currently closed for the off-season. Check back in February.</p><p class=\"mt-8\"><a class=\"text-riverton-purple hover:underline font-medium\" href=\"/aaacentral/\" data-discover=\"true\">← Back to AAA Central</a></p></div>"
+   ]
+  }
+ ]
+}

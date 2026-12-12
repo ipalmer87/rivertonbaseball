@@ -1,0 +1,92 @@
+/*
+ * Site-wide CSS for the new Riverton pages inside the TeamSnap (Beaver Builder) theme.
+ * Build: npm run build  (from wordpress/teamsnap, uses ../riverton/node_modules)
+ * No Tailwind preflight: the theme keeps its own base styles; .rb-root gets a scoped reset instead.
+ * Utilities are !important and layered, so they beat the theme's (unlayered) rules.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) important;
+
+@source "./layouts";
+@source "./chrome";
+
+@theme {
+  --color-riverton-purple: #582C83;
+  --color-riverton-black: #121212;
+  --color-riverton-silver: #A5A9B4;
+}
+@variant dark (&:where(.dark, .dark *));
+
+/* Scoped reset (what Tailwind's preflight would do), only inside our content. */
+.rb-root, .rb-root *, .rb-root ::before, .rb-root ::after { box-sizing: border-box; border: 0 solid; }
+.rb-root { font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"; line-height: 1.5; -webkit-font-smoothing: antialiased; color: inherit; }
+.rb-root :where(h1, h2, h3, h4, h5, h6) { font-size: inherit !important; font-weight: inherit !important; margin: 0 !important; padding: 0; color: inherit; font-family: inherit !important; line-height: inherit !important; letter-spacing: inherit; text-transform: none; }
+.rb-root :where(p, blockquote, figure, dl, dd, pre, hr) { margin: 0 !important; }
+.rb-root :where(ul, ol, menu) { list-style: none; margin: 0 !important; padding: 0 !important; }
+.rb-root :where(a) { color: inherit; text-decoration: inherit; }
+.rb-root :where(a:hover, a:focus) { color: inherit; text-decoration: inherit; }
+.rb-root :where(b, strong) { font-weight: bolder; }
+.rb-root :where(img, svg, video, iframe, object) { display: block; vertical-align: middle; }
+.rb-root :where(img, video) { max-width: 100%; height: auto; }
+.rb-root :where(button, input, select, textarea) { font: inherit; color: inherit; background-color: transparent; border-radius: 0; margin: 0; padding: 0; letter-spacing: inherit; line-height: inherit; }
+.rb-root :where(button) { cursor: pointer; text-transform: none; box-shadow: none; }
+.rb-root :where(table) { border-collapse: collapse; border-color: inherit; text-indent: 0; margin: 0; }
+.rb-root :where(summary) { display: list-item; }
+.rb-root [hidden]:where(:not([hidden="until-found"])) { display: none !important; }
+
+/* Beaver Builder wrappers should not add space around our content. */
+.fl-row.rb-row > .fl-row-content-wrap { padding: 0 !important; margin: 0 !important; background: transparent !important; }
+.fl-row.rb-row .fl-row-content { max-width: none !important; }
+.fl-row.rb-row .fl-module-content { margin: 0 !important; }
+.fl-row.rb-row .fl-col { float: none !important; }
+.fl-row.rb-row .fl-col:not(.md\:w-64) { width: auto !important; }
+/* A column's stack classes (space-y-*) become a gap between its modules. */
+.fl-row.rb-row .fl-col > .fl-col-content { display: flex; flex-direction: column; gap: inherit; min-height: 0; }
+.fl-row.rb-row .fl-col-group { display: flex; flex-direction: column; gap: 2rem; }
+@media (min-width: 768px) { .fl-row.rb-row.rb-section .fl-col-group { flex-direction: row; } }
+@media (min-width: 1024px) { .fl-row.rb-row.rb-section .fl-col-group { gap: 3rem; } }
+.fl-row.rb-row .fl-col-group::before, .fl-row.rb-row .fl-col-group::after { display: none; }
+/* Theme's page wrapper: let our container set the width. */
+.fl-content-full.container:has(.rb-row), .fl-content:has(.rb-row) { width: 100% !important; max-width: none !important; padding: 0 !important; margin: 0 !important; }
+.fl-content-full:has(.rb-row) > .row { margin: 0 !important; }
+
+.rb-hero { background-size: cover; background-position: center; }
+.rb-li-dot, .rb-li-dot-sm { display: flex; align-items: flex-start; gap: 0.75rem; }
+.rb-li-dot::before, .rb-li-dot-sm::before { content: ""; flex-shrink: 0; border-radius: 9999px; background: var(--color-riverton-purple); margin-top: 0.5rem; }
+.rb-li-dot::before { width: 0.5rem; height: 0.5rem; }
+.rb-li-dot-sm::before { width: 0.375rem; height: 0.375rem; }
+.rb-root figure.wp-block-image { margin: 0; overflow: hidden; }
+.rb-root figure.wp-block-image > img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+
+.rb-root details.rb-accordion > summary { @apply flex justify-between items-center p-5 text-left text-lg font-bold text-gray-900 dark:text-white cursor-pointer list-none transition-colors hover:bg-gray-50 dark:hover:bg-[#1a1a1a]; }
+.rb-root details.rb-accordion > summary::-webkit-details-marker { display: none; }
+.rb-root details.rb-accordion > summary::after {
+  content: ""; flex-shrink: 0; width: 1.25rem; height: 1.25rem; margin-left: 1rem;
+  background-color: var(--color-riverton-purple);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.rb-root details.rb-accordion[open] > summary::after { transform: rotate(180deg); }
+.rb-root details.rb-accordion { scroll-margin-top: 6rem; }
+.rb-root details.rb-accordion > :not(summary) > :where(p, ul, ol) + :where(p, ul, ol) { margin-top: 1em !important; }
+.rb-root details.rb-accordion :where(ul:not([class*="list-"])) { list-style: disc; padding-left: 1.25rem !important; }
+.rb-root details.rb-accordion :where(ol:not([class*="list-"])) { list-style: decimal; padding-left: 1.5rem !important; }
+.rb-root details.rb-accordion strong { @apply text-gray-900 dark:text-white font-bold; }
+
+.rb-root .wp-block-table.is-style-riverton { @apply mt-4 overflow-x-auto border border-gray-200 dark:border-[#2a2a2a] rounded-xl bg-white dark:bg-[#151515] shadow-sm; margin-bottom: 1rem !important; }
+.rb-root .wp-block-table.is-style-riverton table { @apply w-full text-center border-collapse whitespace-nowrap; }
+.rb-root .wp-block-table.is-style-riverton :where(thead, th, td) { border: 0; }
+.rb-root .wp-block-table.is-style-riverton thead tr { @apply bg-gray-50 dark:bg-[#111] border-b border-gray-200 dark:border-[#2a2a2a]; }
+.rb-root .wp-block-table.is-style-riverton th { @apply py-3 px-4 font-bold text-gray-500 dark:text-gray-400 border-r border-gray-200 dark:border-[#2a2a2a]; }
+.rb-root .wp-block-table.is-style-riverton th:first-child { @apply text-gray-900 dark:text-white text-left; }
+.rb-root .wp-block-table.is-style-riverton :where(th, td):last-child { border-right: 0 !important; }
+.rb-root .wp-block-table.is-style-riverton tbody tr { @apply border-t border-gray-200 dark:border-[#2a2a2a] transition-colors hover:bg-gray-50 dark:hover:bg-[#1a1a1a]/50; }
+.rb-root .wp-block-table.is-style-riverton tbody tr:first-child { border-top: 0 !important; }
+.rb-root .wp-block-table.is-style-riverton td { @apply py-2 px-4 text-gray-600 dark:text-gray-300 font-medium border-r border-gray-200 dark:border-[#2a2a2a]; }
+.rb-root .wp-block-table.is-style-riverton td:first-child { @apply font-bold text-gray-900 dark:text-white text-left bg-riverton-purple/5 dark:bg-riverton-purple/10; }
+
+.rb-root .rb-tabs:not(.rb-ready) .rb-tab-panel ~ .rb-tab-panel { display: none; }
+.rb-root .rb-tab-btn { @apply text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-white dark:hover:bg-[#1a1a1a]; }
+.rb-root .rb-tab-btn[aria-selected="true"] { @apply bg-riverton-purple text-white shadow-lg hover:bg-riverton-purple hover:text-white dark:hover:bg-riverton-purple; }
+.rb-root .rb-tab-panel > details { margin-bottom: 1rem; }
+.rb-root .rb-icon { flex-shrink: 0; }
