@@ -1,6 +1,7 @@
 [
  {"slug":"home","path":"/"},
  {"slug":"about","path":"/about/"},
+ {"slug":"snack-shack","path":"/about/snack-shack/"},
  {"slug":"umpires","path":"/about/umpires/"},
  {"slug":"fields","path":"/about/fields/"},
  {"slug":"contact","path":"/about/contact/"},
