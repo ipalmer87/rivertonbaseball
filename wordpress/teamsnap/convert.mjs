@@ -70,6 +70,11 @@ await browser.close();
 function prep(html, slotBase) {
   const d = document.createElement('div');
   d.innerHTML = html;
+  // Anchor for /pitchingcalculator/ (old address) -> /rules/?open=pitching-calculator.
+  d.querySelectorAll('details').forEach((x) => {
+    const sm = x.querySelector('summary');
+    if (sm && /^\s*Pitching Rest Calculator\s*$/.test(sm.textContent) && !x.id) x.id = 'pitching-calculator';
+  });
   // Leftover React-style links (#/page) -> real addresses.
   d.querySelectorAll('a[href^="#/"]').forEach((a) => {
     const [p, q] = a.getAttribute('href').slice(1).split('?');
