@@ -1,0 +1,41 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": false,
+		"useRootPaddingAwareAlignments": false,
+		"layout": { "contentSize": "none", "wideSize": "none" },
+		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"defaultDuotone": false,
+			"custom": false,
+			"customGradient": false,
+			"palette": [
+				{ "slug": "riverton-purple", "color": "#582C83", "name": "Riverton purple" },
+				{ "slug": "riverton-black", "color": "#121212", "name": "Riverton black" },
+				{ "slug": "riverton-silver", "color": "#A5A9B4", "name": "Riverton silver" },
+				{ "slug": "white", "color": "#ffffff", "name": "White" }
+			]
+		},
+		"typography": {
+			"customFontSize": false,
+			"defaultFontSizes": false,
+			"dropCap": false,
+			"fontSizes": []
+		},
+		"spacing": { "blockGap": null, "margin": false, "padding": false, "customSpacingSize": false, "defaultSpacingSizes": false }
+	},
+	"styles": {
+		"spacing": { "blockGap": "0px", "padding": { "top": "0px", "right": "0px", "bottom": "0px", "left": "0px" } },
+		"elements": {
+			"link": { "color": { "text": "inherit" }, "typography": { "textDecoration": "none" } }
+		}
+	},
+	"customTemplates": [
+		{ "name": "page-section", "title": "Section page (with side menu)", "postTypes": [ "page" ] }
+	],
+	"templateParts": [
+		{ "name": "footer", "title": "Footer", "area": "footer" }
+	]
+}

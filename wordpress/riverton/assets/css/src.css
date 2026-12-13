@@ -1,0 +1,88 @@
+/*
+ * Source for site.css. Rebuild after changing classes in the theme or plugin:
+ *   cd wordpress/riverton && npm install && npm run build
+ * Utilities are marked !important so they win over WordPress's own block styles.
+ */
+@import "tailwindcss" important;
+
+@source "../../templates";
+@source "../../parts";
+@source "../../functions.php";
+@source "../../../riverton-league/inc";
+@source "../../../riverton-league/content";
+@source "../../../riverton-league/assets";
+
+@theme {
+  --color-riverton-purple: #582C83;
+  --color-riverton-black: #121212;
+  --color-riverton-silver: #A5A9B4;
+}
+
+@variant dark (&:where(.dark, .dark *));
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  @apply bg-white dark:bg-riverton-black text-gray-900 dark:text-white transition-colors duration-300;
+}
+
+/* WordPress wrappers that should not change the layout. */
+.wp-site-blocks { padding: 0; }
+.wp-site-blocks > * + * { margin-block-start: 0; }
+.rb-app :where(.wp-block-post-content, .wp-block-template-part) { margin: 0; }
+.rb-app .wp-block-post-content > * + * { margin-block-start: 0; }
+a { text-decoration: none; }
+
+/* Pictures: the picture fills its box; the box carries the size and rounding. */
+figure.wp-block-image { margin: 0; overflow: hidden; }
+figure.wp-block-image > img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.rb-hero { background-size: cover; background-position: center; }
+
+/* Bulleted list items with a purple dot. */
+.rb-li-dot, .rb-li-dot-sm { display: flex; align-items: flex-start; gap: 0.75rem; }
+.rb-li-dot::before, .rb-li-dot-sm::before { content: ""; flex-shrink: 0; border-radius: 9999px; background: var(--color-riverton-purple); margin-top: 0.5rem; }
+.rb-li-dot::before { width: 0.5rem; height: 0.5rem; }
+.rb-li-dot-sm::before { width: 0.375rem; height: 0.375rem; }
+
+/* Collapsible items (FAQ and rules), built on the Details block. */
+details.rb-accordion > summary {
+  @apply flex justify-between items-center p-5 text-left text-lg font-bold text-gray-900 dark:text-white cursor-pointer list-none transition-colors hover:bg-gray-50 dark:hover:bg-[#1a1a1a];
+}
+details.rb-accordion > summary::-webkit-details-marker { display: none; }
+details.rb-accordion > summary::after {
+  content: ""; flex-shrink: 0; width: 1.25rem; height: 1.25rem; margin-left: 1rem;
+  background-color: var(--color-riverton-purple);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+details.rb-accordion[open] > summary::after { transform: rotate(180deg); }
+details.rb-accordion { scroll-margin-top: 6rem; }
+details.rb-accordion > :not(summary) > :where(p, ul, ol) + :where(p, ul, ol) { margin-top: 1em; }
+details.rb-accordion :where(ul:not([class*="list-"])) { list-style: disc; padding-left: 1.25rem; }
+details.rb-accordion :where(ol:not([class*="list-"])) { list-style: decimal; padding-left: 1.5rem; }
+details.rb-accordion strong { @apply text-gray-900 dark:text-white font-bold; }
+
+/* Tables people edit in the editor (Table block, "Riverton" style). */
+.wp-block-table.is-style-riverton { @apply mt-4 overflow-x-auto border border-gray-200 dark:border-[#2a2a2a] rounded-xl bg-white dark:bg-[#151515] shadow-sm; margin-bottom: 1rem; }
+.wp-block-table.is-style-riverton table { @apply w-full text-center border-collapse whitespace-nowrap; }
+.wp-block-table.is-style-riverton thead { border: 0; }
+.wp-block-table.is-style-riverton :where(th, td) { border: 0; }
+.wp-block-table.is-style-riverton thead tr { @apply bg-gray-50 dark:bg-[#111] border-b border-gray-200 dark:border-[#2a2a2a]; }
+.wp-block-table.is-style-riverton th { @apply py-3 px-4 font-bold text-gray-500 dark:text-gray-400 border-r border-gray-200 dark:border-[#2a2a2a]; }
+.wp-block-table.is-style-riverton th:first-child { @apply text-gray-900 dark:text-white text-left; }
+.wp-block-table.is-style-riverton :where(th, td):last-child { border-right: 0; }
+.wp-block-table.is-style-riverton tbody tr { @apply border-t border-gray-200 dark:border-[#2a2a2a] transition-colors hover:bg-gray-50 dark:hover:bg-[#1a1a1a]/50; }
+.wp-block-table.is-style-riverton tbody tr:first-child { border-top: 0; }
+.wp-block-table.is-style-riverton td { @apply py-2 px-4 text-gray-600 dark:text-gray-300 font-medium border-r border-gray-200 dark:border-[#2a2a2a]; }
+.wp-block-table.is-style-riverton td:first-child { @apply font-bold text-gray-900 dark:text-white text-left bg-riverton-purple/5 dark:bg-riverton-purple/10; }
+
+/* Tabs (Rules page). Until the script runs, only the first tab shows. */
+.rb-tabs:not(.rb-ready) .rb-tab-panel ~ .rb-tab-panel { display: none; }
+.rb-tab-btn { @apply text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-white dark:hover:bg-[#1a1a1a]; }
+.rb-tab-btn[aria-selected="true"] { @apply bg-riverton-purple text-white shadow-lg hover:bg-riverton-purple hover:text-white dark:hover:bg-riverton-purple; }
+.rb-tab-panel > details { margin-bottom: 1rem; }
+.rb-icon { flex-shrink: 0; }
+
+/* Editor only: labels on boxes that hold other blocks, and a fully visible tab set. */
+.rb-editor-label { font: 600 11px/1.4 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .05em; color: #582C83; background: #f3eef8; padding: 4px 8px; border-radius: 4px; margin: 4px 0; }
+.editor-styles-wrapper .rb-ssr { display: contents; }

@@ -1,0 +1,8 @@
+{
+  "name": "riverton-teamsnap",
+  "private": true,
+  "scripts": {
+    "build": "../riverton/node_modules/.bin/tailwindcss -i src.css -o build/rb.css --minify && cat icons.css >> build/rb.css && node px.mjs && node make-js.mjs",
+    "convert": "node convert.mjs"
+  }
+}

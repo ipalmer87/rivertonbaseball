@@ -1,0 +1,17 @@
+{
+ "slug": "pitchingcalculator",
+ "title": "Pitching Calculator",
+ "rowClass": "container mx-auto px-4 pt-8 md:px-8 md:pt-12",
+ "cols": [
+  {
+   "cls": "max-w-4xl mx-auto",
+   "modules": [
+    {
+     "type": "html",
+     "html": "<div class=\"text-center py-16 space-y-4\"><h1 class=\"text-3xl font-extrabold text-gray-900 dark:text-white\">The Pitching Calculator has moved</h1><p class=\"text-gray-600 dark:text-riverton-silver\">It is now part of the Rules page. Taking you there&hellip;</p><p><a href=\"/rules/?open=pitching-calculator\" class=\"inline-block px-6 py-3 rounded-full bg-riverton-purple text-white font-semibold\">Open the Pitching Calculator</a></p></div><script>if (!/[?&]fl_builder/.test(location.search)) location.replace(\"/rules/?open=pitching-calculator\");</script>",
+     "why": "redirect"
+    }
+   ]
+  }
+ ]
+}

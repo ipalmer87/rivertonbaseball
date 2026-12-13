@@ -1,0 +1,494 @@
+{
+  "settings": {
+    "season": "2027",
+    "registration_link": "",
+    "umpire_link": "",
+    "contact_email": "contact@rivertonbaseball.org",
+    "show_gamechanger": false
+  },
+  "dates": [
+    {
+      "slug": "open-registration",
+      "title": "Open Registration",
+      "date": "1/1/2027 at 10 AM",
+      "desc": "For Spring Season (Rec League)",
+      "show_on_home": true
+    },
+    {
+      "slug": "tryouts",
+      "title": "Tryouts",
+      "date": "TBA",
+      "desc": "Weather depending",
+      "show_on_home": true
+    },
+    {
+      "slug": "umpire-training1",
+      "title": "Spring Training / Umpire Training #1",
+      "date": "3/12 – 3/13/2027",
+      "desc": "Umpire training tournament at Riverton Fields",
+      "show_on_home": true
+    },
+    {
+      "slug": "umpire-training2",
+      "title": "Spring Training / Umpire Training #2",
+      "date": "3/19 – 3/20/2027",
+      "desc": "Umpire training tournament at Riverton Fields",
+      "show_on_home": true
+    },
+    {
+      "slug": "fall-ball-registration-city",
+      "title": "Fall Ball Registration (Riverton City)",
+      "date": "4/1/2027",
+      "desc": "Ages 3–8 (8-year-olds can choose either program)",
+      "show_on_home": true
+    },
+    {
+      "slug": "opening-week",
+      "title": "Games Begin",
+      "date": "4/5/2027",
+      "desc": "First week of regular season games",
+      "show_on_home": true
+    },
+    {
+      "slug": "opening-day",
+      "title": "Opening Day Celebration",
+      "date": "4/10/2027",
+      "desc": "Official Opening Day Ceremonies",
+      "show_on_home": true
+    },
+    {
+      "slug": "picture-day",
+      "title": "Picture Day",
+      "date": "4/10/2027",
+      "desc": "Riverton Baseball Team and Individual picture day",
+      "show_on_home": true
+    },
+    {
+      "slug": "fall-ball-registration-riverton",
+      "title": "Fall Ball Registration (Riverton Baseball)",
+      "date": "6/1/2027",
+      "desc": "Ages 8 and up (8-year-olds can choose either program)",
+      "show_on_home": true
+    },
+    {
+      "slug": "end-of-season-tournament",
+      "title": "Riverton Baseball End of Season Tournament",
+      "date": "June (dates TBA)",
+      "desc": "Divisions: Rookie 6, PeeWee, Minors, Majors (dates may change)",
+      "show_on_home": true
+    },
+    {
+      "slug": "aaa-end-of-season-tournament",
+      "title": "AAA End of Season Tournament",
+      "date": "6/8 – 6/18/2027",
+      "desc": "Double Elimination (dates may change)",
+      "show_on_home": true
+    },
+    {
+      "slug": "walk-off-tournament",
+      "title": "Wasatch Walkoff",
+      "date": "6/11 – 6/15/2027",
+      "desc": "Top recreation teams play other leagues (dates may change)",
+      "show_on_home": true
+    },
+    {
+      "slug": "all-star-tournament",
+      "title": "All Star Tournament",
+      "date": "6/22 – 6/27/2027",
+      "desc": "Top recreation players are selected and play all stars from other leagues (dates may change)",
+      "show_on_home": true
+    },
+    {
+      "slug": "fall-ball-season",
+      "title": "Fall Ball Season (Riverton City)",
+      "date": "TBA",
+      "desc": "Two evening games per week at the CR Hamilton Sports Complex",
+      "show_on_home": false
+    }
+  ],
+  "divisions": [
+    {
+      "title": "Tee Ball 3",
+      "short_name": "",
+      "min_age": 3,
+      "max_age": 3,
+      "gc_widget_id": "",
+      "gc_org_id": ""
+    },
+    {
+      "title": "Tee Ball 4",
+      "short_name": "",
+      "min_age": 4,
+      "max_age": 4,
+      "gc_widget_id": "",
+      "gc_org_id": ""
+    },
+    {
+      "title": "Coach Pitch 5",
+      "short_name": "",
+      "min_age": 5,
+      "max_age": 5,
+      "gc_widget_id": "",
+      "gc_org_id": ""
+    },
+    {
+      "title": "Rookie 6",
+      "short_name": "",
+      "min_age": 6,
+      "max_age": 6,
+      "gc_widget_id": "",
+      "gc_org_id": ""
+    },
+    {
+      "title": "PeeWee (7-8)",
+      "short_name": "PeeWee",
+      "min_age": 7,
+      "max_age": 8,
+      "gc_widget_id": "bfe3285b-08bc-4f64-a936-d637cdc5e892",
+      "gc_org_id": "Ad80gLupCQe8",
+      "pitch_max": 50,
+      "pitch_r0": 19,
+      "pitch_r1": 35,
+      "bases": "60'",
+      "mound": "42'",
+      "innings": "6",
+      "runs": "6",
+      "drop3": "No",
+      "lead": "No",
+      "balks": "No",
+      "slash": "No",
+      "speed_up": "C ONLY",
+      "metal": "No"
+    },
+    {
+      "title": "Minor (9-10)",
+      "short_name": "Minor",
+      "min_age": 9,
+      "max_age": 10,
+      "gc_widget_id": "57b4a099-1d93-4d76-80c4-2487b6a4437f",
+      "gc_org_id": "GsSt0MLHnNXZ",
+      "pitch_max": 65,
+      "pitch_r0": 29,
+      "pitch_r1": 45,
+      "bases": "60'",
+      "mound": "46'",
+      "innings": "6",
+      "runs": "6",
+      "drop3": "No",
+      "lead": "No",
+      "balks": "No",
+      "slash": "No",
+      "speed_up": "C ONLY",
+      "metal": "No"
+    },
+    {
+      "title": "Major (11-12)",
+      "short_name": "Major",
+      "min_age": 11,
+      "max_age": 12,
+      "gc_widget_id": "38a93d18-1997-4494-ba70-7c87a26d2f7d",
+      "gc_org_id": "WapNRfmI1lX0",
+      "pitch_max": 75,
+      "pitch_r0": 34,
+      "pitch_r1": 55,
+      "bases": "70'",
+      "mound": "50'",
+      "innings": "6",
+      "runs": "7",
+      "drop3": "Yes",
+      "lead": "Yes",
+      "balks": "Yes",
+      "slash": "No",
+      "speed_up": "C ONLY",
+      "metal": "No"
+    },
+    {
+      "title": "13U",
+      "short_name": "13U",
+      "min_age": 13,
+      "max_age": 13,
+      "gc_widget_id": "",
+      "gc_org_id": "",
+      "pitch_max": 80,
+      "pitch_r0": 44,
+      "pitch_r1": 59,
+      "bases": "80'",
+      "mound": "54'",
+      "innings": "7",
+      "runs": "7",
+      "drop3": "Yes",
+      "lead": "Yes",
+      "balks": "Yes",
+      "slash": "Yes",
+      "speed_up": "P & C",
+      "metal": "Yes"
+    },
+    {
+      "title": "14u/15u",
+      "short_name": "14u/15u",
+      "min_age": 14,
+      "max_age": 15,
+      "gc_widget_id": "",
+      "gc_org_id": "",
+      "pitch_max": 95,
+      "pitch_r0": 49,
+      "pitch_r1": 65,
+      "bases": "90'",
+      "mound": "60' 6\"",
+      "innings": "7",
+      "runs": "7",
+      "drop3": "Yes",
+      "lead": "Yes",
+      "balks": "Yes",
+      "slash": "Yes",
+      "speed_up": "P & C",
+      "metal": "Yes"
+    },
+    {
+      "title": "16u/18u",
+      "short_name": "16u/18u",
+      "min_age": 16,
+      "max_age": 18,
+      "gc_widget_id": "",
+      "gc_org_id": "",
+      "pitch_max": 95,
+      "pitch_r0": 49,
+      "pitch_r1": 65,
+      "bases": "90'",
+      "mound": "60' 6\"",
+      "innings": "7",
+      "runs": "No",
+      "drop3": "Yes",
+      "lead": "Yes",
+      "balks": "Yes",
+      "slash": "Yes",
+      "speed_up": "P & C",
+      "metal": "Yes"
+    }
+  ],
+  "tournaments": [
+    {
+      "title": "Spring Training / Umpire Training #1",
+      "date_slug": "umpire-training1",
+      "location": "Riverton Fields",
+      "cost": "$375",
+      "details": "4 games, 1:20 game time. Training focus for umpires and game reps for players. WBL League Rules.",
+      "link": ""
+    },
+    {
+      "title": "Spring Training / Umpire Training #2",
+      "date_slug": "umpire-training2",
+      "location": "Riverton Fields",
+      "cost": "$375",
+      "details": "4 games, 1:20 game time. Training focus for umpires and game reps for players. WBL League Rules.",
+      "link": ""
+    },
+    {
+      "title": "Riverton Baseball End of Season Tournament",
+      "date_slug": "end-of-season-tournament",
+      "location": "TBD",
+      "cost": "",
+      "details": "League championship tournament for Rookie 6, PeeWee, Minors, and Majors divisions.",
+      "link": ""
+    },
+    {
+      "title": "AAA End of Season Tournament",
+      "date_slug": "aaa-end-of-season-tournament",
+      "location": "TBD",
+      "cost": "",
+      "details": "Double Elimination tournament for our AAA Intact divisions.",
+      "link": ""
+    },
+    {
+      "title": "Wasatch Walkoff",
+      "date_slug": "walk-off-tournament",
+      "location": "TBD",
+      "cost": "",
+      "details": "Top recreation teams play against other leagues in a competitive format.",
+      "link": ""
+    },
+    {
+      "title": "All Star Tournament",
+      "date_slug": "all-star-tournament",
+      "location": "TBD",
+      "cost": "",
+      "details": "Top recreation players are selected to represent Riverton against all stars from other leagues.",
+      "link": ""
+    }
+  ],
+  "sponsors": [
+    {
+      "title": "South Hills Dental Specialists",
+      "logo": "south-hills-dental.webp",
+      "website": "https://www.southhillsdentalspecialists.com/",
+      "show_on_home": true,
+      "description": "South Hills Dental Specialists are proud to offer the convenience of pediatric dental care and orthodontic care for children, teens, and adults at our conveniently located office in Riverton, Utah."
+    },
+    {
+      "title": "Dicks Sporting Goods",
+      "logo": "dicks-sporting-goods.svg",
+      "website": "https://www.dickssportinggoods.com/",
+      "show_on_home": true,
+      "description": "At DICK'S Sporting Goods and the DICK’S Sporting Goods Foundation, we believe Sports Matter because participation in sports makes people better. Sports increase confidence and motivate kids to stay in the classroom and aim for higher education. They help build character and teach life lessons that extend well beyond the playing field. That's why we've made it the mission of our Foundation, Community, and Sports Matter programs to give young athletes opportunities to play. DICK'S Sporting Goods Community Program proudly supports leagues, teams, athletes, and outdoor enthusiasts."
+    },
+    {
+      "title": "Utah Marshall's Baseball",
+      "logo": "mgf-marshalls.webp",
+      "website": "https://www.mgfmarshalls.com/",
+      "show_on_home": true,
+      "description": "Riverton Baseball is thrilled to share an exciting partnership between Riverton Baseball and the MGF Marshalls for the upcoming [season] season. This collaboration opens up amazing opportunities for our community, giving us exceptional access to high-level baseball and fun-filled events."
+    }
+  ],
+  "board": [
+    {
+      "title": "Randy Smith",
+      "role": "League President",
+      "email": "randy.smith@rivertonbaseball.org"
+    },
+    {
+      "title": "Jenny Hendricks",
+      "role": "General Manager",
+      "email": "jenny.hendricks@rivertonbaseball.org"
+    },
+    {
+      "title": "Amber Elkins",
+      "role": "Secretary",
+      "email": "amber.elkins@rivertonbaseball.org"
+    },
+    {
+      "title": "McKade Christensen",
+      "role": "Assistant Schedule/Tournament Director",
+      "email": "mckade.christensen@rivertonbaseball.org"
+    },
+    {
+      "title": "Caton Hansen",
+      "role": "Legal Counsel",
+      "email": "caton.hansen@rivertonbaseball.org"
+    },
+    {
+      "title": "Jeff Warner",
+      "role": "Rules Manager",
+      "email": "jeff.warner@rivertonbaseball.org"
+    },
+    {
+      "title": "Zach Bawden",
+      "role": "AAA Commissioner",
+      "email": "zach.bawden@rivertonbaseball.org"
+    },
+    {
+      "title": "Kelsie Bawden",
+      "role": "Social Media Manager",
+      "email": "kelsie.bawden@rivertonbaseball.org"
+    },
+    {
+      "title": "Mitch Wanlass",
+      "role": "Umpire In Chief",
+      "email": "mitch.wanlass@rivertonbaseball.org"
+    },
+    {
+      "title": "Amber Christensen",
+      "role": "",
+      "email": "amber.christensen@rivertonbaseball.org"
+    },
+    {
+      "title": "Scott Mullins",
+      "role": "Commissioner 7-12yr",
+      "email": "scott.mullins@rivertonbaseball.org"
+    },
+    {
+      "title": "Dustin Tycksen",
+      "role": "Asst. Commissioner 7-12yr",
+      "email": "dustin.tycksen@rivertonbaseball.org"
+    },
+    {
+      "title": "Kayla Penman",
+      "role": "TeamSnap Registration Manager",
+      "email": "kayla.penman@rivertonbaseball.org"
+    },
+    {
+      "title": "Nate Elkins",
+      "role": "Equipment Manager",
+      "email": "nate.elkins@rivertonbaseball.org"
+    },
+    {
+      "title": "Austin Dansie",
+      "role": "Asst. Equipment Manager",
+      "email": "austin.dansie@rivertonbaseball.org"
+    },
+    {
+      "title": "Marissa Dansie",
+      "role": "Schedule Manager",
+      "email": "marissa.dansie@rivertonbaseball.org"
+    },
+    {
+      "title": "Lars Lundberg",
+      "role": "Commissioner 3-6yr",
+      "email": "lars.lundberg@rivertonbaseball.org"
+    },
+    {
+      "title": "Alex Harrison",
+      "role": "Team Manager Coordinator",
+      "email": "alex.harrison@rivertonbaseball.org"
+    },
+    {
+      "title": "Scott Harrison",
+      "role": "Team Manager Coordinator",
+      "email": "scott.harrison@rivertonbaseball.org"
+    },
+    {
+      "title": "Jaime Sieverts",
+      "role": "Snack Shack Manager",
+      "email": "jamie.sieverts@rivertonbaseball.org"
+    },
+    {
+      "title": "Angelo DeJesus",
+      "role": "Fall Ball Commissioner",
+      "email": "angelo.deJesus@rivertonbaseball.org"
+    },
+    {
+      "title": "Laurel Penman",
+      "role": "Community Partner Manager",
+      "email": "laurel.penman@rivertonbaseball.org"
+    },
+    {
+      "title": "Jenny Ambrose",
+      "role": "Apparel Manager",
+      "email": "jenny.ambrose@rivertonbaseball.org"
+    },
+    {
+      "title": "Ben Pearson",
+      "role": "13U-18U Commissioner",
+      "email": "ben.pearson@rivertonbaseball.org"
+    },
+    {
+      "title": "Brad Thorup",
+      "role": "13U-18U Asst. Commissioner",
+      "email": "brad.thorup@rivertonbaseball.org"
+    },
+    {
+      "title": "Ian Palmer",
+      "role": "Fall Ball Asst. Commissioner",
+      "email": "ian.palmer@rivertonbaseball.org"
+    },
+    {
+      "title": "Justin Whitney",
+      "role": "Fall Ball Asst. Commissioner",
+      "email": "justin.whitney@rivertonbaseball.org"
+    },
+    {
+      "title": "Joey Roberts",
+      "role": "Fall Ball Support",
+      "email": "joey.roberts@rivertonbaseball.org"
+    },
+    {
+      "title": "Bridgette Turner",
+      "role": "Communications Manager",
+      "email": "bridgette.turner@rivertonbaseball.org"
+    },
+    {
+      "title": "Mark Urry",
+      "role": "",
+      "email": "mark.urry@rivertonbaseball.org"
+    }
+  ]
+}
