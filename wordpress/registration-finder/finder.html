@@ -1,0 +1,144 @@
+<!--
+  Registration finder (home page, registration season only).
+  Goes in one Beaver Builder HTML module, in place of the welcome photo section.
+  To change a link, date or fee, edit the settings at the top of the script.
+  The data-test attribute adds the "Test page" bar for previewing before/after opening. Leave it off the public page.
+-->
+<section class="rf" data-test="1" aria-label="Registration">
+<style>
+.rf,.rf *{box-sizing:border-box}
+.rf{position:relative;overflow:hidden;border-radius:24px;margin:0 0 48px;color:#fff;background:#1f2937 url("/wp-content/uploads/sites/1781/2026/12/rb-fields.jpg") center/cover no-repeat;font-family:ui-sans-serif,system-ui,sans-serif;font-size:16px;line-height:1.5}
+.rf::before{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.82),rgba(0,0,0,.35))}
+.rf [hidden]{display:none!important}
+.rf-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:40px;align-items:center;padding:44px}
+.rf h1{margin:0 0 16px!important;padding:0;font:800 48px/1.08 ui-sans-serif,system-ui,sans-serif!important;letter-spacing:-.02em;color:#fff!important;text-transform:none}
+.rf p{margin:0!important}
+.rf .rf-lead{font-size:18px;line-height:1.55;color:#f3f4f6;max-width:460px}
+.rf a.rf-ts{display:inline-flex;align-items:center;min-height:48px;margin-top:24px;padding:10px 24px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(0,0,0,.45);color:#fff!important;font-weight:600;text-decoration:none}
+.rf-card{background:#fff;color:#111827;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:18px}
+.rf-card label{display:block;margin:0 0 8px;font-size:15px;font-weight:600;color:#374151}
+.rf-card input{display:block;width:100%;height:52px;margin:0;padding:0 16px;border:1px solid #9ca3af;border-radius:12px;background:#fff;color:#111827;font:18px ui-sans-serif,system-ui,sans-serif;box-shadow:none;color-scheme:light}
+.rf-card .rf-box{padding:18px;border-radius:12px;background:#f3f4f6;color:#4b5563;text-align:center}
+.rf-card .rf-bad{padding:16px;border-radius:12px;background:#fef2f2;color:#991b1b}
+.rf-card .rf-sm{font-size:15px;color:#4b5563}
+.rf-card .rf-name{font-size:32px;line-height:1.15;font-weight:800;color:#582C83;margin:2px 0 4px!important}
+.rf-card a.rf-go,.rf-card .rf-wait{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:16px;padding:12px 16px;border-radius:999px;font-weight:600;text-align:center;text-decoration:none}
+.rf-card a.rf-go{background:#582C83;color:#fff!important}
+.rf-card a.rf-go:hover{background:#6f3aa3}
+.rf-card .rf-wait{background:#f3f4f6;color:#374151}
+.rf a:focus-visible,.rf input:focus-visible,.rf button:focus-visible{outline:3px solid #b98ae6;outline-offset:2px}
+html.dark .rf-card{background:#1a1a1a;color:#fff}
+html.dark .rf-card label{color:#e5e7eb}
+html.dark .rf-card input{background:#262626;color:#fff;border-color:#6b7280;color-scheme:dark}
+html.dark .rf-card .rf-sm{color:#d1d5db}
+html.dark .rf-card .rf-name{color:#c9a3ee}
+html.dark .rf-card .rf-box,html.dark .rf-card .rf-wait{background:#2a2a2a;color:#e5e7eb}
+html.dark .rf-card .rf-bad{background:#3b1518;color:#fecaca}
+.rf-test{position:relative;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;background:#fde68a;color:#111827;font-size:14px;font-weight:600}
+.rf-test button{min-height:36px;padding:4px 14px;border:1px solid #111827;border-radius:8px;background:#fff;color:#111827;font:600 14px ui-sans-serif,system-ui,sans-serif;cursor:pointer}
+.rf-test button[aria-pressed=true]{background:#111827;color:#fff}
+@media(max-width:1023px){.rf-in{grid-template-columns:minmax(0,1fr);gap:24px;padding:28px 16px 16px}.rf h1{font-size:34px!important}.rf-card{padding:20px}}
+</style>
+<div class="rf-test" hidden><span>Test page. Show it as:</span><button type="button" data-rf-sim="before">Before Jan 1, 10 AM</button><button type="button" data-rf-sim="after">After it opens</button></div>
+<div class="rf-in">
+<div>
+<h1>Spring 2027 registration</h1>
+<p class="rf-lead">Enter your player's birthdate and we'll take you to the right division's sign-up form.</p>
+<a class="rf-ts" href="https://www.teamsnap.com/" target="_blank" rel="noopener noreferrer">TeamSnap Login</a>
+</div>
+<div class="rf-card">
+<div><label for="rf-dob">Player's birthdate</label><input id="rf-dob" type="date"></div>
+<div aria-live="polite">
+<p class="rf-box" data-rf="empty">Your division and sign-up link will show here.</p>
+<p class="rf-bad" data-rf="bad" hidden>Riverton Baseball is for players who are 3 to 18 on April 30, 2027. Please check the birthdate.</p>
+<div data-rf="found" hidden>
+<p class="rf-sm">Your player's division</p>
+<p class="rf-name" data-rf="name"></p>
+<p class="rf-sm" data-rf="age"></p>
+<p class="rf-sm" data-rf="fee"></p>
+<a class="rf-go" data-rf="go" target="_blank" rel="noopener noreferrer" hidden></a>
+<p class="rf-wait" data-rf="wait" hidden></p>
+</div>
+</div>
+</div>
+</div>
+<script>
+( function () {
+	/* ---- Settings ---- */
+	const SEASON = 2027;
+	const OPENS = '2027-01-01T10:00:00-07:00'; // January 1, 10 AM Mountain
+	const OPENS_TEXT = 'Opens January 1 at 10 AM';
+	const CLOSES = ''; // e.g. '2027-02-15T23:59:00-07:00'. Empty = stays open.
+	const FORM = 'https://registration.teamsnap.com/form/';
+	// name, youngest age, oldest age, fee, TeamSnap form number
+	const DIVISIONS = [
+		[ 'Tee Ball 3', 3, 3, 125, 92280 ],
+		[ 'Tee Ball 4', 4, 4, 125, 92278 ],
+		[ 'Coach Pitch 5', 5, 5, 125, 92277 ],
+		[ 'Rookie 6', 6, 6, 125, 92274 ],
+		[ 'PeeWee (7-8)', 7, 8, 200, 91947 ],
+		[ 'Minor (9-10)', 9, 10, 200, 91949 ],
+		[ 'Major (11-12)', 11, 12, 200, 92272 ],
+		[ '13U', 13, 13, 215, 92281 ],
+		[ '14u/15u', 14, 15, 215, 92282 ],
+		[ '16u/18u', 16, 18, 215, 92283 ],
+	];
+	const TRYOUTS_FROM = 7; // divisions from this age up hold tryouts
+	/* ---- End of settings ---- */
+
+	const root = document.currentScript.closest( '.rf' );
+	const $ = ( k ) => root.querySelector( '[data-rf="' + k + '"]' );
+	const input = root.querySelector( 'input' );
+	const test = root.dataset.test === '1';
+	let sim = null;
+
+	const phase = () => {
+		if ( test && sim ) return sim === 'after' ? 'open' : 'before';
+		const now = Date.now();
+		if ( now < Date.parse( OPENS ) ) return 'before';
+		return CLOSES && now > Date.parse( CLOSES ) ? 'closed' : 'open';
+	};
+
+	function show() {
+		const [ y, m ] = ( input.value || '0-0' ).split( '-' ).map( Number );
+		const ready = y >= 1950; // ignore years that are still being typed
+		// League age is the player's age on April 30 of the season year.
+		const age = SEASON - y - ( m >= 5 ? 1 : 0 );
+		const d = ready && DIVISIONS.find( ( x ) => age >= x[ 1 ] && age <= x[ 2 ] );
+		$( 'empty' ).hidden = ready;
+		$( 'bad' ).hidden = ! ready || !! d;
+		$( 'found' ).hidden = ! d;
+		if ( ! d ) return;
+		const p = phase();
+		$( 'name' ).textContent = d[ 0 ];
+		$( 'age' ).textContent = 'Age ' + age + ' on April 30, ' + SEASON;
+		$( 'fee' ).textContent = '$' + d[ 3 ] + ' fee' + ( d[ 1 ] >= TRYOUTS_FROM ? ', tryouts required' : '' );
+		$( 'go' ).hidden = p !== 'open';
+		$( 'wait' ).hidden = p === 'open';
+		$( 'wait' ).textContent = p === 'closed' ? 'Registration is closed' : OPENS_TEXT;
+		if ( p === 'open' ) {
+			$( 'go' ).href = FORM + d[ 4 ];
+			$( 'go' ).textContent = 'Register for ' + d[ 0 ];
+		} else {
+			$( 'go' ).removeAttribute( 'href' );
+		}
+	}
+
+	if ( test ) {
+		const bar = root.querySelector( '.rf-test' );
+		bar.hidden = false;
+		const press = ( s ) => {
+			sim = s;
+			bar.querySelectorAll( 'button' ).forEach( ( b ) => b.setAttribute( 'aria-pressed', String( b.dataset.rfSim === s ) ) );
+			show();
+		};
+		bar.querySelectorAll( 'button' ).forEach( ( b ) => b.addEventListener( 'click', () => press( b.dataset.rfSim ) ) );
+		press( 'before' );
+	}
+	input.addEventListener( 'input', show );
+	input.addEventListener( 'change', show );
+	setInterval( show, 5000 ); // unlocks a page left open past the opening time
+	show();
+} )();
+</script>
+</section>
