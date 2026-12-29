@@ -1,7 +1,9 @@
 <!--
   Registration finder (home page, registration season only).
   Goes in one Beaver Builder HTML module, in place of the welcome photo section.
-  To change a link, date or fee, edit the settings at the top of the script.
+  To change a date or fee, edit the settings at the top of the script.
+  The TeamSnap links are NOT in this file. They are on the WordPress page named in LINKS_PAGE, which is
+  scheduled to publish at the opening time, so nobody can read them from the site before then.
   The data-test attribute adds the "Test page" bar for previewing before/after opening. Leave it off the public page.
 -->
 <section class="rf" data-test="1" aria-label="Registration">
@@ -74,19 +76,19 @@ html.dark .rf-card .rf-bad{background:#3b1518;color:#fecaca}
 	const OPENS = '2027-01-01T10:00:00-07:00'; // January 1, 10 AM Mountain
 	const OPENS_TEXT = 'Opens January 1 at 10 AM';
 	const CLOSES = ''; // e.g. '2027-02-15T23:59:00-07:00'. Empty = stays open.
-	const FORM = 'https://registration.teamsnap.com/form/';
-	// name, youngest age, oldest age, fee, TeamSnap form number (0 here: this repo is public, so the real numbers stay out until registration opens)
+	const LINKS_PAGE = 'spring-2027-registration-links'; // scheduled page: one link per division, link text = division name
+	// name, youngest age, oldest age, fee
 	const DIVISIONS = [
-		[ 'Tee Ball 3', 3, 3, 150, 0 ],
-		[ 'Tee Ball 4', 4, 4, 150, 0 ],
-		[ 'Coach Pitch 5', 5, 5, 150, 0 ],
-		[ 'Rookie 6', 6, 6, 150, 0 ],
-		[ 'PeeWee (7-8)', 7, 8, 230, 0 ],
-		[ 'Minor (9-10)', 9, 10, 230, 0 ],
-		[ 'Major (11-12)', 11, 12, 230, 0 ],
-		[ '13U', 13, 13, 250, 0 ],
-		[ '14u/15u', 14, 15, 250, 0 ],
-		[ '16u/18u', 16, 18, 250, 0 ],
+		[ 'Tee Ball 3', 3, 3, 150 ],
+		[ 'Tee Ball 4', 4, 4, 150 ],
+		[ 'Coach Pitch 5', 5, 5, 150 ],
+		[ 'Rookie 6', 6, 6, 150 ],
+		[ 'PeeWee (7-8)', 7, 8, 230 ],
+		[ 'Minor (9-10)', 9, 10, 230 ],
+		[ 'Major (11-12)', 11, 12, 230 ],
+		[ '13U', 13, 13, 250 ],
+		[ '14u/15u', 14, 15, 250 ],
+		[ '16u/18u', 16, 18, 250 ],
 	];
 	/* ---- End of settings ---- */
 
@@ -95,12 +97,44 @@ html.dark .rf-card .rf-bad{background:#3b1518;color:#fecaca}
 	const input = root.querySelector( 'input' );
 	const test = root.dataset.test === '1';
 	let sim = null;
+	let links = null; // division name -> form address, once WordPress has published them
+	let tries = 0;
+	let next = 0;
+	let busy = false;
+
+	const key = ( name ) => name.toLowerCase().replace( /[^a-z0-9]/g, '' );
+	const read = ( pages ) => {
+		const found = {};
+		const html = pages && pages[ 0 ] && pages[ 0 ].content ? pages[ 0 ].content.rendered : '';
+		new DOMParser().parseFromString( html, 'text/html' ).querySelectorAll( 'a[href]' ).forEach( ( a ) => {
+			if ( /^https:\/\/registration\.teamsnap\.com\/form\/\d+$/.test( a.href ) ) found[ key( a.textContent ) ] = a.href;
+		} );
+		return Object.keys( found ).length ? found : null;
+	};
+	const API = '/wp-json/wp/v2/pages?_fields=content&slug=' + LINKS_PAGE;
+
+	// Ask WordPress for the links. The server's clock decides when they exist, not the visitor's.
+	async function check() {
+		if ( links || busy || Date.now() < next ) return;
+		busy = true;
+		tries++;
+		// Visitors share an address for each 10 seconds, so the site's cache takes the load. Now and then skip the cache.
+		const stamp = tries % 4 ? Math.floor( Date.now() / 10000 ) : Math.random().toString( 36 ).slice( 2 );
+		try {
+			const res = await fetch( API + '&t=' + stamp, { credentials: 'omit' } );
+			if ( res.ok ) links = read( await res.json() );
+		} catch ( e ) {} // try again below
+		busy = false;
+		// Every 10 seconds from 15 minutes before opening, otherwise every 5 minutes.
+		next = Date.now() + ( Date.now() > Date.parse( OPENS ) - 900000 ? 9000 + Math.random() * 2000 : 300000 );
+		if ( links ) show();
+	}
 
 	const phase = () => {
 		if ( test && sim ) return sim === 'after' ? 'open' : 'before';
 		const now = Date.now();
-		if ( now < Date.parse( OPENS ) ) return 'before';
-		return CLOSES && now > Date.parse( CLOSES ) ? 'closed' : 'open';
+		if ( CLOSES && now > Date.parse( CLOSES ) ) return 'closed';
+		return links || now >= Date.parse( OPENS ) ? 'open' : 'before';
 	};
 
 	function show() {
@@ -114,18 +148,30 @@ html.dark .rf-card .rf-bad{background:#3b1518;color:#fecaca}
 		$( 'found' ).hidden = ! d;
 		if ( ! d ) return;
 		const p = phase();
+		const link = links && links[ key( d[ 0 ] ) ];
 		$( 'name' ).textContent = d[ 0 ];
 		$( 'age' ).textContent = 'Age ' + age + ' on April 30, ' + SEASON;
 		$( 'fee' ).textContent = '$' + d[ 3 ] + ' fee';
-		$( 'go' ).hidden = p !== 'open';
-		$( 'wait' ).hidden = p === 'open';
-		$( 'wait' ).textContent = p === 'closed' ? 'Registration is closed' : OPENS_TEXT;
-		if ( p === 'open' ) {
-			$( 'go' ).href = FORM + d[ 4 ];
+		const go = p === 'open' && !! link;
+		$( 'go' ).hidden = ! go;
+		$( 'wait' ).hidden = go;
+		$( 'wait' ).textContent = p === 'closed' ? 'Registration is closed' : p === 'open' ? 'Opening now. Your link will show here.' : OPENS_TEXT;
+		if ( go ) {
+			$( 'go' ).href = link;
 			$( 'go' ).textContent = 'Register for ' + d[ 0 ];
 		} else {
 			$( 'go' ).removeAttribute( 'href' );
 		}
+	}
+
+	// Test page only: a signed-in editor may read the links before they are published.
+	async function preview() {
+		try {
+			const nonce = await ( await fetch( '/wp-admin/admin-ajax.php?action=rest-nonce' ) ).text();
+			const res = await fetch( API + '&status=future,publish', { headers: { 'X-WP-Nonce': nonce }, cache: 'no-store' } );
+			links = read( await res.json() );
+		} catch ( e ) {}
+		show();
 	}
 
 	if ( test ) {
@@ -133,6 +179,7 @@ html.dark .rf-card .rf-bad{background:#3b1518;color:#fecaca}
 		bar.hidden = false;
 		const press = ( s ) => {
 			sim = s;
+			if ( s === 'after' && ! links ) preview();
 			bar.querySelectorAll( 'button' ).forEach( ( b ) => b.setAttribute( 'aria-pressed', String( b.dataset.rfSim === s ) ) );
 			show();
 		};
@@ -141,7 +188,8 @@ html.dark .rf-card .rf-bad{background:#3b1518;color:#fecaca}
 	}
 	input.addEventListener( 'input', show );
 	input.addEventListener( 'change', show );
-	setInterval( show, 5000 ); // unlocks a page left open past the opening time
+	setInterval( () => { if ( ! test ) check(); show(); }, 1000 ); // unlocks a page left open past the opening time
+	if ( ! test ) check();
 	show();
 } )();
 </script>
