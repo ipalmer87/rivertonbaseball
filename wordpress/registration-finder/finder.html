@@ -168,7 +168,7 @@ html.dark .rf-card .rf-bad{background:#3b1518;color:#fecaca}
 	async function preview() {
 		try {
 			const nonce = await ( await fetch( '/wp-admin/admin-ajax.php?action=rest-nonce' ) ).text();
-			const res = await fetch( API + '&status=future,publish', { headers: { 'X-WP-Nonce': nonce }, cache: 'no-store' } );
+			const res = await fetch( API + '&status=draft,future,publish', { headers: { 'X-WP-Nonce': nonce }, cache: 'no-store' } );
 			links = read( await res.json() );
 		} catch ( e ) {}
 		show();
