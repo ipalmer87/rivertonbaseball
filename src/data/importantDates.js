@@ -26,6 +26,12 @@ export const dates = {
     desc: "Weather depending",
     showOnHome: true,
   },
+  registrationDeadline: {
+    title: "Registration Deadline",
+    date: "2/28/2027",
+    desc: "Last day to register before a late fee is added. Divisions may fill up before this date.",
+    showOnHome: true,
+  },
   umpireTraining1: {
     title: "Spring Training / Umpire Training #1",
     date: "3/12 – 3/13/2027",
