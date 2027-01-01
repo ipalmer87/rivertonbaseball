@@ -21,7 +21,7 @@ const page = [ { content: { rendered: '<ul>' + D.map( ( d ) => '<li><a href="' +
 	const ok = ( a, e, m ) => { assert.deepStrictEqual( a, e, m ); n++; };
 	ok( /teamsnap\.com\/form\/\d|\b9\d{4}\b/.test( src ), false, 'no form numbers in the finder code' );
 	// at = the visitor's clock. server.live = has WordPress published the links page yet.
-	const load = async ( { at, live = true, width = 1100, dark, timezoneId = 'America/Denver', server } ) => {
+	const load = async ( { at, ios, live = true, width = 1100, dark, timezoneId = 'America/Denver', server } ) => {
 		const c = await b.newContext( { viewport: { width, height: 760 }, timezoneId } );
 		const p = await c.newPage();
 		p.on( 'pageerror', ( e ) => { throw e; } );
@@ -36,7 +36,7 @@ const page = [ { content: { rendered: '<ul>' + D.map( ( d ) => '<li><a href="' +
 				if ( server.down ) return r.fulfill( { status: 503, body: 'busy' } );
 				return r.fulfill( { json: server.live || r.request().headers()[ 'x-wp-nonce' ] ? page : [] } );
 			}
-			return r.fulfill( { contentType: 'text/html', body: '<!doctype html><html class="' + ( dark ? 'dark' : '' ) + '" style="font-size:10px"><meta name=viewport content="width=device-width"><body style="margin:16px;background:' + ( dark ? '#121212' : '#fff' ) + '">' + ( live ? src.replace( ' data-test="1"', '' ) : src ) } );
+			return r.fulfill( { contentType: 'text/html', body: '<!doctype html><html class="' + ( dark ? 'dark' : '' ) + '" style="font-size:10px"><meta name=viewport content="width=device-width"><body style="margin:16px;background:' + ( dark ? '#121212' : '#fff' ) + '">' + ( live ? src.replace( ' data-test="1"', '' ) : src ).replace( ios ? '@supports (-webkit-touch-callout:none)' : '~', '@supports (display:flex)' ) } );
 		} );
 		await p.goto( 'http://site.test/' );
 		return p;
@@ -90,11 +90,15 @@ const page = [ { content: { rendered: '<ul>' + D.map( ( d ) => '<li><a href="' +
 	ok( await vis( t, 'go' ), false, 'test page starts locked' );
 	await t.click( '[data-rf-sim=after]' ); await t.locator( '.rf-go' ).waitFor( { timeout: 5000 } ); ok( await vis( t, 'go' ), true, 'test switch opens it' );
 	await t.click( '[data-rf-sim=before]' ); ok( await vis( t, 'go' ), false, 'test switch locks it' );
-	for ( const [ name, o ] of Object.entries( { desktop: { width: 1100 }, phone: { width: 390 }, 'phone-dark': { width: 390, dark: true } } ) ) {
+	for ( const [ name, o ] of Object.entries( { desktop: { width: 1100 }, phone: { width: 390 }, 'phone-dark': { width: 390, dark: true }, 'ios-rules': { width: 390, ios: true }, 'ios-rules-dark': { width: 390, dark: true, ios: true } } ) ) {
 		const p = await load( { at: open + 1000, server: { live: name !== 'phone' }, ...o } );
 		await p.fill( '#rf-dob', '2015-06-14' ); await p.waitForTimeout( 200 );
 		ok( await p.evaluate( () => document.documentElement.scrollWidth <= innerWidth ), true, 'no sideways scroll ' + name );
 		ok( await p.locator( '.rf-up a' ).getAttribute( 'href' ), '/about/contact/', 'play-up note ' + name );
+		ok( await p.evaluate( () => {
+			const i = document.querySelector( '#rf-dob' ), b = i.getBoundingClientRect(), box = i.parentElement.getBoundingClientRect(), c = getComputedStyle( i );
+			return [ b.left === box.left, b.right === box.right, b.height, c.display, c.boxSizing ];
+		} ), [ true, true, 52, o.ios ? 'flex' : 'block', 'border-box' ], 'date box fits its card ' + name );
 		ok( await p.locator( '.rf-fr' ).isVisible(), true, 'friend line ' + name );
 		for ( const a of [ '.rf-fr a', '.rf-up a' ] ) ok( await p.locator( a ).evaluate( ( e ) => getComputedStyle( e ).color ), o.dark ? 'rgb(201, 163, 238)' : 'rgb(88, 44, 131)', 'link color ' + a + name );
 		if ( shots ) await p.screenshot( { path: path.join( shots, name + '.png' ) } );

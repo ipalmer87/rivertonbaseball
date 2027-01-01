@@ -34,6 +34,11 @@
 .rf-card .rf-fr a,.rf-card .rf-up a{color:#582C83!important;font-weight:600;text-decoration:underline}
 html.dark .rf-card .rf-up{border-color:#404040;color:#d1d5db}
 html.dark .rf-card .rf-fr a,html.dark .rf-card .rf-up a{color:#c9a3ee!important}
+/* iPhones and iPads only: they otherwise center the date and make the box wider than its card */
+@supports (-webkit-touch-callout:none){
+.rf-card input{-webkit-appearance:none;appearance:none;display:flex;align-items:center;min-width:0;max-width:100%;text-align:left}
+.rf-card input::-webkit-date-and-time-value{margin:0;text-align:left}
+}
 html.dark .rf-card{background:#1a1a1a;color:#fff}
 html.dark .rf-card label{color:#e5e7eb}
 html.dark .rf-card input{background:#262626;color:#fff;border-color:#6b7280;color-scheme:dark}
