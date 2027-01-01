@@ -63,7 +63,7 @@ html.dark .rf-card .rf-bad{background:#3b1518;color:#fecaca}
 <p class="rf-name" data-rf="name"></p>
 <p class="rf-sm" data-rf="age"></p>
 <p class="rf-sm" data-rf="fee"></p>
-<p class="rf-sm rf-fr">Hoping to play with friends? <a href="/faq/#:~:text=Can%20my%20child%20register%20with%20friends">See friend requests in the FAQ</a>.</p>
+<p class="rf-sm rf-fr" data-rf="friends" hidden>Hoping to play with friends? <a href="/faq/#:~:text=Can%20my%20child%20register%20with%20friends">See friend requests in the FAQ</a>.</p>
 <a class="rf-go" data-rf="go" target="_blank" rel="noopener noreferrer" hidden></a>
 <p class="rf-wait" data-rf="wait" hidden></p>
 </div>
@@ -92,6 +92,7 @@ html.dark .rf-card .rf-bad{background:#3b1518;color:#fecaca}
 		[ '14u/15u', 14, 15, 250 ],
 		[ '16u/18u', 16, 18, 250 ],
 	];
+	const FRIENDS_FROM = 7; // divisions from this age up (PeeWee) show the friend request line
 	/* ---- End of settings ---- */
 
 	const root = document.currentScript.closest( '.rf' );
@@ -154,6 +155,7 @@ html.dark .rf-card .rf-bad{background:#3b1518;color:#fecaca}
 		$( 'name' ).textContent = d[ 0 ];
 		$( 'age' ).textContent = 'Age ' + age + ' on April 30, ' + SEASON;
 		$( 'fee' ).textContent = '$' + d[ 3 ] + ' fee';
+		$( 'friends' ).hidden = d[ 1 ] < FRIENDS_FROM;
 		const go = p === 'open' && !! link;
 		$( 'go' ).hidden = ! go;
 		$( 'wait' ).hidden = go;

@@ -61,6 +61,7 @@ const page = [ { content: { rendered: '<ul>' + D.map( ( d ) => '<li><a href="' +
 		for ( const [ a, z, name, fee, href ] of D ) for ( const dob of [ a, z ] ) {
 			await p.fill( '#rf-dob', dob );
 			ok( [ await txt( p, 'name' ), await txt( p, 'fee' ), await p.locator( '.rf-go' ).getAttribute( 'href' ), await vis( p, 'wait' ) ], [ name, fee, href, false ], 'open ' + dob );
+			ok( await vis( p, 'friends' ), fee !== '$150 fee', 'friend line only from PeeWee up ' + dob );
 		}
 		for ( const dob of [ '2024-05-01', '2008-04-30' ] ) { await p.fill( '#rf-dob', dob ); ok( [ await vis( p, 'bad' ), await vis( p, 'go' ) ], [ true, false ], 'out of range ' + dob ); }
 		await p.fill( '#rf-dob', '' ); ok( await vis( p, 'empty' ), true, 'empty' );
