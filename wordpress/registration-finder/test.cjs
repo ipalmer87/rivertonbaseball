@@ -94,6 +94,7 @@ const page = [ { content: { rendered: '<ul>' + D.map( ( d ) => '<li><a href="' +
 		await p.fill( '#rf-dob', '2015-06-14' ); await p.waitForTimeout( 200 );
 		ok( await p.evaluate( () => document.documentElement.scrollWidth <= innerWidth ), true, 'no sideways scroll ' + name );
 		ok( await p.locator( '.rf-up a' ).getAttribute( 'href' ), '/about/contact/', 'play-up note ' + name );
+		ok( await p.locator( '.rf-fr' ).isVisible(), true, 'friend line ' + name );
 		if ( shots ) await p.screenshot( { path: path.join( shots, name + '.png' ) } );
 	}
 	console.log( n + ' checks passed' );
