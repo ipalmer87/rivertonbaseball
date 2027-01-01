@@ -95,6 +95,7 @@ const page = [ { content: { rendered: '<ul>' + D.map( ( d ) => '<li><a href="' +
 		ok( await p.evaluate( () => document.documentElement.scrollWidth <= innerWidth ), true, 'no sideways scroll ' + name );
 		ok( await p.locator( '.rf-up a' ).getAttribute( 'href' ), '/about/contact/', 'play-up note ' + name );
 		ok( await p.locator( '.rf-fr' ).isVisible(), true, 'friend line ' + name );
+		for ( const a of [ '.rf-fr a', '.rf-up a' ] ) ok( await p.locator( a ).evaluate( ( e ) => getComputedStyle( e ).color ), o.dark ? 'rgb(201, 163, 238)' : 'rgb(88, 44, 131)', 'link color ' + a + name );
 		if ( shots ) await p.screenshot( { path: path.join( shots, name + '.png' ) } );
 	}
 	console.log( n + ' checks passed' );
